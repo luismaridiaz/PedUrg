@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#064E3B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PedURG">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>PedURG · Urgencias Pediátricas HRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --grn:#064E3B;--grn2:#065F46;--eme:#10B981;--eme2:#059669;
+  --amb:#F59E0B;--amb2:#D97706;--red:#DC2626;--blu:#0284C7;
+  --bg:#ECFDF5;--card:#fff;--txt:#1A2E25;--muted:#6B7280;
+  --brd:#D1FAE5;--brd2:#E5E7EB;
+  --fd:'Outfit',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+  --r:14px;--rs:9px;--sh:0 2px 12px rgba(6,78,59,.08);--shl:0 8px 32px rgba(6,78,59,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--fb);background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+
+/* ── HEADER ── */
+.hdr{background:var(--grn);padding:calc(var(--st)+14px) 18px 14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.25)}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;background:rgba(16,185,129,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.logo-name{font-family:var(--fd);font-size:22px;font-weight:900;color:#fff;letter-spacing:-.5px;line-height:1}
+.logo-sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px;text-transform:uppercase;letter-spacing:1px}
+.hdr-badge{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.35);color:#FCD34D;font-size:9px;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.8px;white-space:nowrap}
+.srch{position:relative}
+.srch-i{width:100%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:9px 14px 9px 38px;color:#fff;font-family:var(--fb);font-size:14px;outline:none;transition:.2s}
+.srch-i::placeholder{color:rgba(255,255,255,.35)}
+.srch-i:focus{background:rgba(255,255,255,.14);border-color:rgba(16,185,129,.5)}
+.srch-ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.4);font-size:15px;pointer-events:none}
+
+/* ── TABS ── */
+.tabs-wrap{background:var(--grn);border-bottom:1px solid rgba(255,255,255,.07)}
+.tabs-scroll{display:flex;gap:5px;padding:8px 18px 10px;overflow-x:auto;scrollbar-width:none}
+.tabs-scroll::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;display:flex;align-items:center;gap:5px;padding:6px 13px;border-radius:20px;border:1px solid rgba(255,255,255,.13);background:transparent;color:rgba(255,255,255,.5);font-family:var(--fb);font-size:12px;font-weight:500;cursor:pointer;transition:.18s;white-space:nowrap}
+.tab.on{background:var(--eme2);border-color:var(--eme2);color:#fff;font-weight:600}
+.tab:not(.on):hover{background:rgba(255,255,255,.09);color:rgba(255,255,255,.85)}
+
+/* ── GRID ── */
+.content{padding:14px;max-width:620px;margin:0 auto}
+.count-bar{font-size:11px;color:var(--muted);margin-bottom:10px;padding:0 2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(min-width:420px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border-radius:var(--r);padding:13px;cursor:pointer;box-shadow:var(--sh);border:1.5px solid transparent;transition:.18s;display:flex;flex-direction:column;gap:7px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--cc,var(--eme));border-radius:2px 2px 0 0}
+.card:active{transform:scale(.96)}
+.card:hover{border-color:var(--eme);box-shadow:var(--shl)}
+.c-emoji{font-size:20px;line-height:1}
+.c-name{font-family:var(--fd);font-size:12.5px;font-weight:700;color:var(--txt);line-height:1.2}
+.c-desc{font-size:11px;color:var(--muted);line-height:1.4}
+.c-range{font-family:var(--fm);font-size:10px;color:var(--muted);background:var(--bg);padding:2px 7px;border-radius:4px;display:inline-block;align-self:flex-start}
+.c-age{font-size:10px;color:var(--eme2);font-weight:600;background:#D1FAE5;padding:2px 7px;border-radius:4px;display:inline-block;align-self:flex-start}
+.no-res{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted);font-size:14px}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(6,78,59,.6);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.on{opacity:1;pointer-events:all}
+.sheet{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:20px 20px 0 0;max-height:93vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);padding-bottom:calc(var(--sb)+20px)}
+.overlay.on .sheet{transform:translateY(0)}
+.handle{width:36px;height:4px;background:#D1FAE5;border-radius:2px;margin:12px auto 0}
+.m-hdr{padding:14px 18px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.m-title{font-family:var(--fd);font-size:19px;font-weight:800;color:var(--grn);line-height:1.2}
+.m-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.m-age{font-size:11px;color:var(--eme2);font-weight:600;background:#D1FAE5;padding:2px 8px;border-radius:4px;display:inline-block;margin-top:4px}
+.m-close{background:var(--bg);border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:17px;color:var(--muted);transition:.15s}
+.m-close:hover{background:var(--brd)}
+.m-body{padding:14px 18px}
+
+/* ── FORM FIELDS ── */
+.fgrp{margin-bottom:13px}
+.flbl{font-size:12.5px;font-weight:600;color:var(--txt);margin-bottom:7px;display:block;line-height:1.4}
+.fopts{display:flex;flex-direction:column;gap:5px}
+.fopt{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1.5px solid var(--brd2);border-radius:var(--rs);cursor:pointer;transition:.15s;background:#fff;user-select:none}
+.fopt:hover{border-color:var(--eme);background:#F0FDF4}
+.fopt.sel{border-color:var(--eme2);background:#ECFDF5}
+.odot{width:15px;height:15px;border-radius:50%;border:2px solid var(--brd2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.15s}
+.fopt.sel .odot{border-color:var(--eme2);background:var(--eme2)}
+.fopt.sel .odot::after{content:'';width:5px;height:5px;border-radius:50%;background:#fff}
+.otxt{font-size:12.5px;color:var(--txt);flex:1;line-height:1.3}
+.oval{font-family:var(--fm);font-size:11px;color:var(--muted);background:var(--bg);padding:2px 7px;border-radius:4px;white-space:nowrap}
+.fchk{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1.5px solid var(--brd2);border-radius:var(--rs);cursor:pointer;transition:.15s;background:#fff;user-select:none}
+.fchk:hover{border-color:var(--eme);background:#F0FDF4}
+.fchk.on{border-color:var(--eme2);background:#ECFDF5}
+.cbox{width:17px;height:17px;border-radius:5px;border:2px solid var(--brd2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;transition:.15s}
+.fchk.on .cbox{background:var(--eme2);border-color:var(--eme2);color:#fff}
+.ctxt{font-size:12.5px;color:var(--txt);flex:1;line-height:1.3}
+.cpts{font-family:var(--fm);font-size:11px;color:var(--muted);background:var(--bg);padding:2px 7px;border-radius:4px;white-space:nowrap}
+.numgrp{display:flex;align-items:center;gap:10px}
+.numinp{flex:1;padding:10px 12px;border:1.5px solid var(--brd2);border-radius:var(--rs);font-family:var(--fm);font-size:16px;color:var(--txt);background:#fff;outline:none;transition:.15s}
+.numinp:focus{border-color:var(--eme2)}
+.numunit{font-size:12px;color:var(--muted);white-space:nowrap}
+.sv{font-family:var(--fd);font-size:40px;font-weight:900;color:var(--grn);text-align:center;margin-bottom:6px}
+input[type=range]{width:100%;height:6px;border-radius:3px;background:var(--bg);outline:none;cursor:pointer;accent-color:var(--eme2);margin:4px 0}
+.slbls{display:flex;justify-content:space-between;margin-top:5px;font-size:11px;color:var(--muted)}
+
+/* ── RESULT ── */
+.rbox{margin-top:18px;padding:16px;border-radius:var(--r);display:none;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rbox.show{display:block}
+.rscore{font-family:var(--fd);font-size:40px;font-weight:900;line-height:1;margin-bottom:4px}
+.rlabel{font-size:15px;font-weight:700;margin-bottom:6px}
+.rdetail{font-size:12.5px;line-height:1.6;opacity:.9}
+.rbox.low{background:#F0FDF4;color:#15803D;border:1.5px solid #86EFAC}
+.rbox.medium{background:#FFFBEB;color:#B45309;border:1.5px solid #FCD34D}
+.rbox.high{background:#FEF2F2;color:#DC2626;border:1.5px solid #FCA5A5}
+.rbox.info{background:#EFF9FF;color:#0284C7;border:1.5px solid #BAE6FD}
+.rbox.warn{background:#FFF7ED;color:#C2410C;border:1.5px solid #FDBA74}
+
+/* ── BUTTONS ── */
+.cbtn{width:100%;padding:14px;background:var(--grn);color:#fff;border:none;border-radius:var(--r);font-family:var(--fd);font-size:14px;font-weight:700;cursor:pointer;margin-top:18px;transition:.2s;letter-spacing:.3px}
+.cbtn:hover{background:var(--grn2)}
+.cbtn:active{transform:scale(.98)}
+.resetbtn{width:100%;padding:10px;background:transparent;color:var(--muted);border:1.5px solid var(--brd2);border-radius:var(--rs);font-family:var(--fb);font-size:13px;cursor:pointer;margin-top:8px;transition:.15s}
+.resetbtn:hover{border-color:var(--eme2);color:var(--eme2)}
+.minfo{margin-top:14px;padding:11px 14px;background:#F0FDF4;border-radius:var(--rs);border-left:3px solid var(--eme2)}
+.minfo p{font-size:11px;color:#065F46;line-height:1.6}
+
+/* ── FACES PAIN ── */
+.faces{display:flex;gap:6px;flex-wrap:wrap}
+.face{flex:1;min-width:44px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1.5px solid var(--brd2);border-radius:var(--rs);cursor:pointer;transition:.15s;user-select:none}
+.face:hover{border-color:var(--eme)}
+.face.sel{border-color:var(--eme2);background:#ECFDF5}
+.face-ico{font-size:24px;line-height:1}
+.face-lbl{font-size:9px;color:var(--muted);text-align:center;line-height:1.2}
+.face-val{font-family:var(--fm);font-size:10px;font-weight:600;color:var(--grn)}
+
+/* ── SECTION HEADER ── */
+.rbox.warn{background:#FFF7ED;color:#C2410C;border:1.5px solid #FDBA74}
+.fgrp.miss .flbl{color:var(--red)}
+.fgrp.miss .fopt,.fgrp.miss .numinp,.fgrp.miss .face{border-color:#FCA5A5}
+.copybtn{width:100%;padding:10px;background:rgba(255,255,255,.55);color:inherit;border:1.5px solid currentColor;border-radius:var(--rs);font-family:var(--fb);font-size:13px;font-weight:600;cursor:pointer;margin-top:12px}
+.disc{margin:16px 0 4px;padding:10px 12px;font-size:10.5px;line-height:1.5;color:var(--muted);background:#fff;border-radius:var(--rs);text-align:center}
+.src{margin-top:8px;padding:9px 12px;font-size:10.5px;line-height:1.5;color:var(--muted);background:#fff;border-radius:var(--rs)}
+.sec-hdr{font-family:var(--fd);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:14px 0 7px;padding:0 2px}
+
+.hdr-r{display:flex;align-items:center;gap:8px}
+.sem{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:20px;padding:4px 10px;font:600 11px var(--fb);display:flex;align-items:center;gap:6px;cursor:pointer}
+.sem i,.sp-v i{width:11px;height:11px;border-radius:50%;background:#94A3B8;display:inline-block;flex:none}
+.sem.red i,.sp-v.red i{background:#EF4444}.sem.yellow i,.sp-v.yellow i{background:#FACC15}.sem.green i,.sp-v.green i{background:#22C55E}
+#semp{position:fixed;inset:0;background:rgba(11,37,69,.55);z-index:400;display:none;align-items:flex-end;justify-content:center}
+#semp.on{display:flex}
+.sp-card{background:#fff;width:100%;max-width:760px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + var(--sb));font-size:12.5px;line-height:1.5}
+.sp-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sp-hd b{font-family:var(--fd);font-size:16px}
+.sp-hd button{border:0;background:#EDF2F7;border-radius:50%;width:30px;height:30px;font-size:14px;cursor:pointer}
+.sp-v{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:#F8FAFC;border:1px solid var(--brd)}
+.sp-v div{display:flex;flex-direction:column}.sp-v span{color:var(--muted)}
+.sp-btns{display:flex;gap:8px;margin:10px 0}
+.sp-btns button{flex:1;padding:8px;border:1px solid var(--brd);background:#fff;border-radius:8px;font:600 12px var(--fb);cursor:pointer}
+#sp-body h4{margin:14px 0 4px;font-family:var(--fd);font-size:13px}
+.sp-fail{background:#FEF2F2;color:#991B1B;border:1px solid #FCA5A5;border-radius:8px;padding:8px;margin:6px 0;font-size:11.5px}
+.sp-list{margin-top:6px;font-size:11px;max-height:300px;overflow:auto}
+.sp-list .ok{color:#166534}.sp-list .ko{color:#991B1B;font-weight:600}.sp-list em{color:var(--muted);font-style:normal}
+.sp-t{border-collapse:collapse;width:100%;margin:6px 0;font-size:11px}
+.sp-t th,.sp-t td{border:1px solid var(--brd);padding:4px 6px;text-align:left;vertical-align:top}
+.sp-t tr.es td:last-child{color:#B45309;font-weight:600}.sp-t tr.ec td:last-child{color:#166534}
+.sp-sc{color:var(--muted);font-size:11px}
+details summary{cursor:pointer;font-weight:600;margin-top:4px}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="logo">
+      <div class="logo-icon">🏥</div>
+      <div>
+        <div class="logo-name">PedURG</div>
+        <div class="logo-sub">HVN · Urgencias Pediátricas</div>
+      </div>
+    </div>
+    <div class="hdr-r"><button class="sem gray" id="sem" aria-label="Autotest"><i></i><b>…</b></button><div class="hdr-badge">Pediatría</div></div>
+  </div>
+  <div class="srch">
+    <span class="srch-ic">🔍</span>
+    <input class="srch-i" type="search" placeholder="Buscar escala..." id="si" autocomplete="off" autocorrect="off">
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs-scroll" id="tabs">
+    <button class="tab on" data-c="all">🏥 Todas</button>
+    <button class="tab" data-c="triaje">🚨 Triaje</button>
+    <button class="tab" data-c="sepsis">🦠 Sepsis/Fiebre</button>
+    <button class="tab" data-c="resp">🫁 Respiratorio</button>
+    <button class="tab" data-c="trauma">💥 Trauma</button>
+    <button class="tab" data-c="digest">🤢 Digestivo</button>
+    <button class="tab" data-c="dolor">💊 Dolor</button>
+    <button class="tab" data-c="cronico">🔬 Crónico</button>
+  </div>
+</div>
+
+<div class="content">
+  <div class="count-bar" id="cb"></div>
+  <div class="grid" id="grid"></div>
+  <div class="disc" id="dsc"></div>
+</div>
+
+<div class="overlay" id="ov">
+  <div class="sheet" id="sh">
+    <div class="handle"></div>
+    <div class="m-hdr">
+      <div>
+        <div class="m-title" id="mt"></div>
+        <div class="m-sub" id="ms"></div>
+        <div class="m-age" id="ma" style="display:none"></div>
+      </div>
+      <button class="m-close" id="mc">✕</button>
+    </div>
+    <div class="m-body" id="mb"></div>
+  </div>
+</div>
+
+<div id="semp"><div class="sp-card"><div class="sp-hd"><b>Autotest</b><button id="sp-x" aria-label="Cerrar">✕</button></div><div id="sp-body"></div></div></div>
+
+<script id="motor">
+const SC = [
+
+// ═══════════════════════════════════════════
+// TRIAJE
+// ═══════════════════════════════════════════
+{id:'tep',name:'TEP',cat:'triaje',e:'👁',d:'Triángulo de Evaluación Pediátrica',r:'8 patrones',c:'#DC2626',age:'Todas las edades',
+ F:[
+  {id:'t1',l:'👁 APARIENCIA — Tono muscular, interactividad, consolabilidad, mirada/llanto',t:'r',o:[
+   {l:'Normal: activo, alerta, responde, llanto fuerte o sin llanto',v:0},
+   {l:'Anormal: hipotonía, no responde, inconsolable, mirada perdida',v:1},
+  ]},
+  {id:'t2',l:'💨 TRABAJO RESPIRATORIO — Postura, ruidos, uso de músculos accesorios',t:'r',o:[
+   {l:'Normal: sin trabajo extra, sin ruidos anormales, sin tiraje',v:0},
+   {l:'Anormal: postura anómala, tiraje, aleteo, estridor, sibilancias, quejido',v:1},
+  ]},
+  {id:'t3',l:'🩷 CIRCULACIÓN CUTÁNEA — Color de piel y mucosas',t:'r',o:[
+   {l:'Normal: color rosado en piel y mucosas',v:0},
+   {l:'Anormal: palidez, moteado, cianosis, piel cenicienta',v:1},
+  ]},
+ ],
+ sc:v=>(v.t1||0)*4+(v.t2||0)*2+(v.t3||0),
+ in:(s,v)=>{
+  const a=v.t1===0,b=v.t2===0,c=v.t3===0; // true = normal
+  if(a&&b&&c)return{lv:'low',sc:'ESTABLE',lb:'TEP Normal — Niño estable',dt:'Sin urgencia vital inmediata. Continuar evaluación habitual.'};
+  if(!a&&b&&c)return{lv:'medium',sc:'DISFUNCIÓN SNC',lb:'Disfunción del SNC / metabólica',dt:'Evaluar glucemia, tóxicos, convulsión. Soporte inmediato.'};
+  if(a&&!b&&c)return{lv:'medium',sc:'DIF. RESPIRATORIA',lb:'Dificultad respiratoria',dt:'O₂ suplementario. Broncodilatadores si procede. Evaluar SpO₂.'};
+  if(!a&&!b&&c)return{lv:'high',sc:'FALLO RESP.',lb:'Fallo respiratorio',dt:'Soporte ventilatorio urgente. Preparar intubación si precisa.'};
+  if(a&&b&&!c)return{lv:'high',sc:'SHOCK COMP.',lb:'Shock compensado',dt:'Acceso IV/IO. Si el shock es séptico o hipovolémico: bolos de 10–20 mL/kg de cristaloide isotónico, reevaluando tras cada bolo (perfusión y signos de sobrecarga de volumen). Si se sospecha shock cardiogénico, valorar antes de dar líquidos.'};
+  if(!a&&b&&!c)return{lv:'high',sc:'SHOCK DESCOMP.',lb:'Shock descompensado (hipotensivo)',dt:'Acceso IV/IO (IO si no se logra IV en ≤5 min). Bolos de 10–20 mL/kg de cristaloide isotónico en ≤20 min, reevaluando tras cada bolo (perfusión y signos de sobrecarga de volumen). Si no responde, inotrópico precoz por vía periférica: adrenalina en shock frío, noradrenalina en shock caliente. RCP si no hay pulso central o la FC es <60/min con mala perfusión pese a oxigenación y ventilación eficaces. Si se sospecha shock cardiogénico, valorar antes de dar líquidos.'};
+  if(!a&&!b&&!c)return{lv:'high',sc:'FALLO CARD.-PULM.',lb:'Fallo cardiopulmonar',dt:'Oxigenación, ventilación y soporte circulatorio inmediatos. RCP si la FC es <60/min con mala perfusión pese a oxigenación y ventilación eficaces. Activar equipo de reanimación.'};
+  return{lv:'high',sc:'NO CONTEMPLADO',lb:'Combinación no recogida en la tabla 4 de Dieckmann 2010',dt:'Apariencia normal con trabajo respiratorio y circulación anormales no figura entre las categorías del TEP. Tratar como situación grave: reevaluar apariencia y circulación y actuar según ABCDE.'};
+ },
+ info:'El TEP es una herramienta visual: se evalúa en 30–60 segundos ANTES de tomar constantes. Primer paso obligatorio en todo triaje pediátrico. Las categorías siguen la tabla 4 de Dieckmann 2010 (Pediatr Emerg Care 26:312). Los textos de actuación de shock compensado y fallo cardiopulmonar siguen las guías AHA 2020 de SVA pediátrico (Topjian, Circulation 2020;142(suppl 2):S469-S523; abiertas): bolos de 10–20 mL/kg con reevaluación en shock séptico o hipovolémico, y RCP si FC <60/min con mala perfusión pese a oxigenación y ventilación eficaces. Los demás textos son coherentes con SEUP 2024 (Protocolos de urgencias de pediatría, 4.ª ed.: «Aproximación y estabilización inicial. TEP. ABCDE» y «Shock»; PDF aportados), aunque más escuetos: SEUP detalla oxígeno a alta concentración con mascarilla con reservorio y retirada posterior con SpO₂ 94–98%, broncodilatadores en broncoespasmo, ventilación con bolsa y mascarilla antes de la intubación, glucemia y tratamiento de convulsiones en el lado de apariencia, acceso IV o intraóseo en ≤5 min y, en el shock sin respuesta a líquidos, inotrópicos precoces (adrenalina en shock frío, noradrenalina en shock caliente). ERC 2021 recoge la RCP en bradicardia <60/min con mala perfusión. La tabla 1 de SEUP tiene las mismas 7 categorías; la combinación «no contemplada» es decisión de la app. Desde v2.3.18 el texto de shock descompensado incluye acceso IV/IO en ≤5 min, bolos de 10–20 mL/kg en ≤20 min y, sin respuesta, inotrópico precoz (SEUP 2024), y la RCP con FC <60/min y mala perfusión (ERC 2021).'
+},
+
+{id:'pews',name:'PEWS',cat:'triaje',e:'📊',d:'Pediatric Early Warning Score',r:'0–13',c:'#DC2626',age:'1 mes – 16 años',
+ F:[
+  {id:'beh',l:'🧠 Comportamiento',t:'r',o:[
+   {l:'Jugando / apropiado',v:0},{l:'Dormido',v:1},{l:'Irritable',v:2},
+   {l:'Letárgico / confuso, o respuesta reducida al dolor',v:3},
+  ]},
+  {id:'cv',l:'❤️ Cardiovascular (color, relleno capilar, FC)',t:'r',o:[
+   {l:'Rosado, o relleno capilar 1–2 s',v:0},
+   {l:'Pálido, o relleno capilar 3 s',v:1},
+   {l:'Gris, o relleno capilar 4 s, o taquicardia 20 lpm por encima de lo normal',v:2},
+   {l:'Gris y moteado, o relleno capilar ≥5 s, o taquicardia 30 lpm por encima de lo normal, o bradicardia',v:3},
+  ]},
+  {id:'resp',l:'🫁 Respiratorio (FR, trabajo respiratorio, FiO₂)',t:'r',o:[
+   {l:'Dentro de parámetros normales, sin tiraje ni tiraje traqueal',v:0},
+   {l:'FR >10 por encima de lo normal, o músculos accesorios, o FiO₂ ≥30 %',v:1},
+   {l:'FR >20 por encima de lo normal, o tiraje / tiraje traqueal, o FiO₂ ≥40 %',v:2},
+   {l:'FR 5 por debajo de lo normal con retracciones esternales, tiraje traqueal o quejido, o FiO₂ ≥50 %',v:3},
+  ]},
+  {id:'neb',l:'💊 ¿Nebulizaciones / broncodilatadores cada 15 min?',t:'c',p:2},
+  {id:'vom',l:'🤢 ¿Vómitos persistentes tras cirugía?',t:'c',p:2},
+ ],
+ sc:(v,F)=>(v.beh||0)+(v.cv||0)+(v.resp||0)+(v.neb?2:0)+(v.vom?2:0),
+ in:(s,v)=>{
+  const r0=PEWS_BANDA(s);
+  const roja=!!v&&((v.beh||0)>=3||(v.cv||0)>=3||(v.resp||0)>=3);
+  if(roja&&r0.lv!=='high')return{lv:'high',sc:s,lb:'Columna roja — Actuar',dt:'Columna roja (un ítem en 3): llamar al equipo médico completo y al equipo de críticos (Monaghan 2005). Evaluar de inmediato.'};
+  return r0;
+  function PEWS_BANDA(s){
+  if(s<=2)return{lv:'low',sc:s,lb:'Bajo riesgo',dt:'Monitorización rutinaria. Reevaluar según protocolo de planta.'};
+  if(s<=4)return{lv:'medium',sc:s,lb:'Riesgo moderado — Vigilar',dt:'Aumentar frecuencia de observación. Informar a médico responsable.'};
+  if(s<=6)return{lv:'high',sc:s,lb:'Riesgo elevado — Actuar',dt:'Evaluar de inmediato. Valorar traslado a área de mayor cuidado. Monaghan 2005: una puntuación mayor de 4 implica llamar al equipo médico completo y al equipo de críticos.'};
+  return{lv:'high',sc:s,lb:'Riesgo ALTO — Urgencia',dt:'Intervención médica inmediata. Valorar UCI pediátrica. Original (Monaghan 2005): puntuación mayor de 4 o columna roja = llamar al equipo médico completo y al equipo de críticos.'};
+  }
+ },
+ info:'PEWS ≥7 = alerta crítica. Validado en hospitalización pediátrica y urgencias como predictor de deterioro. Niveles 0–3 y sumandos de +2 según Brighton PEWS (Monaghan 2005), transcritos de fuentes secundarias (medicalalgorithms.com, PEWS escocés); el artículo original no se abrió. Los flujos de O₂ de cada nivel varían entre versiones y no se incluyen. Original abierto (Monaghan 2005): los ítems coinciden con la figura 1, pero el artículo no da bandas de riesgo; solo indica que el total determina una de cuatro acciones y que una puntuación mayor de 4 o la columna roja requiere llamar al equipo completo. Las bandas ≤2 / 3–4 son propias de la app; desde v2.3.5 las puntuaciones 5–6 se muestran en nivel alto para respetar el umbral «mayor de 4» del original. Desde v2.3.6, un ítem en 3 (columna roja de la figura 1) sube el nivel a alto aunque el total sea menor.'
+},
+
+{id:'gcs_ped',name:'GCS Pediátrico',cat:'triaje',e:'🧠',d:'Glasgow adaptado a la edad',r:'3–15',c:'#DC2626',age:'<5 años (verbal adaptado)',
+ F:[
+  {id:'eye',l:'👁 Apertura ocular',t:'r',o:[
+   {l:'Espontánea',v:4},{l:'A la voz',v:3},{l:'Al dolor',v:2},{l:'Ninguna',v:1},
+  ]},
+  {id:'vrb',l:'💬 Respuesta verbal (adaptada a la edad)',t:'r',o:[
+   {l:'Orientada / palabras apropiadas / arrullos, balbuceo',v:5},
+   {l:'Confusa / irritable, llora',v:4},
+   {l:'Palabras inapropiadas / llora al dolor',v:3},
+   {l:'Sonidos incomprensibles / gime al dolor',v:2},
+   {l:'Ninguna respuesta',v:1},
+  ]},
+  {id:'mot',l:'✋ Respuesta motora',t:'r',o:[
+   {l:'Obedece órdenes / movimiento espontáneo normal',v:6},
+   {l:'Localiza el dolor / retira al tacto',v:5},
+   {l:'Retirada al dolor',v:4},
+   {l:'Flexión anormal (decorticación)',v:3},
+   {l:'Extensión anormal (descerebración)',v:2},
+   {l:'Ninguna',v:1},
+  ]},
+ ],
+ sc:v=>(v.eye||0)+(v.vrb||0)+(v.mot||0),
+ in:s=>{
+  if(!s)return null;
+  if(s>=13)return{lv:'low',sc:s,lb:'TCE Leve / Alerta',dt:'Observación. Evaluar criterios PECARN para TC.'};
+  if(s>=9)return{lv:'medium',sc:s,lb:'TCE Moderado',dt:'TC craneal urgente. Monitorización estrecha. Acceso IV.'};
+  return{lv:'high',sc:s,lb:'TCE Grave',dt:'Estabilización vía aérea urgente. TC tras estabilizar. UCI pediátrica.'};
+ },
+ info:'En niños sin lenguaje: arrullos y balbuceo = verbal 5, irritable y llora = 4, llora al dolor = 3, gime al dolor = 2; el llanto no puntúa 5. «Obedece órdenes» se sustituye por movimiento espontáneo normal (6) y «localiza» por retirada al tacto (5). Estas opciones son la escala pediátrica de James (tabla 2 de Holmes 2005, Acad Emerg Med 12:814; PDF aportado), que Holmes aplicó a niños de 2 años o menos; el capítulo original de James y Trauner (1985) no se ha abierto, y la extensión a menores de 5 años no tiene fuente. Bandas de gravedad (desde v2.3.14) según NICE NG232, Head injury (2023; PDF aportado): leve 13–15, moderado 9–12, grave ≤8; NICE las define para el traumatismo craneoencefálico y recomienda la versión pediátrica de la escala (con «mueca» en el verbal) en niños sin lenguaje. Aplicarlas fuera del trauma no tiene fuente. Hasta v2.3.13 eran 14–15 / 9–13 / ≤8. Sin fuente contrastada: la extensión de esta escala a menores de 5 años. Teasdale y Jennett 1974 (abierto) define los niveles de cada respuesta (ojos 4, verbal 5, motor 5 sin separar flexión normal y anormal) sin números ni suma. Teasdale y Jennett 1976 (Acta Neurochir 34:45-55, abierto, figura 1) da la numeración que usa la app: ojos 4–1, verbal 5–1, motor 6–1 con retirada (4) y flexión anormal (3) separadas, total 3–15; define coma como ausencia de apertura ocular, de obediencia y de palabras comprensibles, y no establece bandas leve, moderada y grave. Ninguno de los dos trata población pediátrica. Reilly 1988 (Child\'s Nerv Syst 4:30-33; abierto) propone otra escala pediátrica (Adelaida): la verbal depende de la edad esperada (llanto 0–6 meses, sonidos 6–12 meses, palabras 1–5 años, orientada >5 años), el motor tiene 5 niveles y el total normal es 9 al nacer y 14 a los 5 años. No es la adaptación de esta pantalla, que sigue sin fuente.'
+},
+
+{id:'avpu',name:'AVPU',cat:'triaje',e:'⚡',d:'Nivel de consciencia rápido',r:'A/V/P/U',c:'#DC2626',age:'Todas las edades',
+ F:[{id:'av',l:'Estado de consciencia del paciente',t:'r',o:[
+  {l:'A – Alert: alerta y orientado',v:4},
+  {l:'V – Voice: responde a la voz',v:3},
+  {l:'P – Pain: solo responde al dolor',v:2},
+  {l:'U – Unresponsive: sin respuesta',v:1},
+ ]}],
+ sc:v=>v.av||0,
+ in:s=>{
+  if(!s)return null;
+  if(s===4)return{lv:'low',sc:'A',lb:'Alerta',dt:'Nivel de consciencia normal.'};
+  if(s===3)return{lv:'medium',sc:'V',lb:'Responde a la voz',dt:'En niños, GCS mediano 14 (<5 años) o 13 (≥5 años), con rango muy amplio. Evaluación neurológica completa. Glucemia.'};
+  if(s===2)return{lv:'high',sc:'P',lb:'Solo responde al dolor',dt:'En niños, GCS mediano 8 (<5 años) u 11 (≥5 años), con rango muy amplio (4–12). Riesgo de pérdida de vía aérea. Preparar intubación.'};
+  return{lv:'high',sc:'U',lb:'Sin respuesta',dt:'Parada o pre-parada. Iniciar soporte vital pediátrico inmediato.'};
+ },
+ info:'P en escala AVPU = aproximadamente GCS 8 solo en menores de 5 años. Todo niño con V, P o U requiere evaluación urgente. Equivalencia con el GCS según Nuttall 2018 (BMJ Open 8:e023216; texto completo; traumatismo craneal, n=2300 con ambas escalas): mediana de GCS en <5 años A 15, V 14 (RIC 13–15), P 8 (6–9), U 3 (3–6); en ≥5 años A 15, V 13 (12–14), P 11 (8–12), U 3 (3–5). Su tabla 4 recoge otros estudios: Kelly (adultos intoxicados, todas las edades) V 13, P 8; Raman (UCIP, 2 meses–12 años) V 11, P 6; Hoffmann (prehospitalario, <10 años) V 12, P 8,5. La cifra «V ≈13, P ≈8» procede de adultos. Los autores concluyen que AVPU sirve para la valoración inicial pero no para seguir la evolución. Sin fuente contrastada: las pautas de actuación de cada nivel no tienen fuente.'
+},
+
+// ═══════════════════════════════════════════
+// SEPSIS / FIEBRE
+// ═══════════════════════════════════════════
+{id:'phoenix',name:'Phoenix 2024 (sepsis pediátrica)',cat:'sepsis',e:'🔴',d:'Criterios Phoenix de sepsis y shock séptico',r:'0–13',c:'#EF4444',age:'<18 años (no neonatos <37 sem. posconcepcionales)',
+ src:'Schlapbach LJ, Watson RS et al. International Consensus Criteria for Pediatric Sepsis and Septic Shock. JAMA 2024;331(8):665-674; Sanchez-Pinto LN et al. Development and Validation of the Phoenix Criteria for Pediatric Sepsis and Septic Shock. JAMA 2024;331(8):675-686.',
+ F:[
+  {id:'res',l:'🫁 Respiratorio',t:'r',o:[
+   {l:'PaO₂/FiO₂ ≥400 o SpO₂/FiO₂ ≥292 (o sin datos)',v:0},
+   {l:'PaO₂/FiO₂ <400 o SpO₂/FiO₂ <292, con cualquier soporte respiratorio',v:1},
+   {l:'Ventilación mecánica invasiva con PaO₂/FiO₂ 100–200 o SpO₂/FiO₂ 148–220',v:2},
+   {l:'Ventilación mecánica invasiva con PaO₂/FiO₂ <100 o SpO₂/FiO₂ <148',v:3},
+  ]},
+  {id:'ageg',l:'👶 Grupo de edad (para la presión arterial media)',t:'r',nv:true,o:[
+   {l:'<1 mes',v:0},{l:'1–11 meses',v:1},{l:'1 a <2 años',v:2},{l:'2 a <5 años',v:3},{l:'5 a <12 años',v:4},{l:'12–17 años',v:5},
+  ]},
+  {id:'map',l:'🩸 Presión arterial media (mmHg) — opcional. PAM = (PAS + 2×PAD)/3. Se redondea al entero. Puntúa 1 si está en 17–30 (<1 mes), 25–38 (1–11 m), 31–43 (1–<2 a), 32–44 (2–<5 a), 36–48 (5–<12 a) o 38–51 (12–17 a); puntúa 2 si es menor',t:'n',opt:true,min:0,max:200,unit:'mmHg',ph:'p. ej. 52'},
+  {id:'vaso',l:'💉 Fármacos vasoactivos (adrenalina, noradrenalina, dopamina, dobutamina, milrinona, vasopresina)',t:'r',o:[
+   {l:'Ninguno',v:0},{l:'Uno',v:1},{l:'Dos o más',v:2},
+  ]},
+  {id:'lac',l:'🧪 Lactato (mmol/L) — opcional. Puntúa 1 entre 5 y 10,9; 2 si ≥11',t:'n',opt:true,min:0,max:40,unit:'mmol/L',ph:'p. ej. 3,2'},
+  {id:'co1',l:'🩸 Plaquetas <100 ×10³/µL (coagulación: máximo 2 puntos en total)',t:'c',p:1},
+  {id:'co2',l:'🩸 INR >1,3',t:'c',p:1},
+  {id:'co3',l:'🩸 Dímero D >2 mg/L FEU',t:'c',p:1},
+  {id:'co4',l:'🩸 Fibrinógeno <100 mg/dL',t:'c',p:1},
+  {id:'neu',l:'🧠 Neurológico',t:'r',o:[
+   {l:'GCS >10 y pupilas reactivas',v:0},{l:'GCS ≤10',v:1},{l:'Pupilas fijas bilaterales',v:2},
+  ]},
+ ],
+ sc:v=>{
+  const T=[[17,30],[25,38],[31,43],[32,44],[36,48],[38,51]][v.ageg||0];
+  const m=Math.round(N(v.map));
+  const pm=isFinite(m)?(m<T[0]?2:(m<=T[1]?1:0)):0;
+  const l=N(v.lac);
+  const pl=isFinite(l)?(l>=11?2:(l>=5?1:0)):0;
+  const co=Math.min(2,(v.co1?1:0)+(v.co2?1:0)+(v.co3?1:0)+(v.co4?1:0));
+  return (v.res||0)+pm+(v.vaso||0)+pl+co+(v.neu||0);
+ },
+ in:(s,v)=>{
+  const T=[[17,30],[25,38],[31,43],[32,44],[36,48],[38,51]][v.ageg||0];
+  const m=Math.round(N(v.map));
+  const pm=isFinite(m)?(m<T[0]?2:(m<=T[1]?1:0)):0;
+  const l=N(v.lac);
+  const pl=isFinite(l)?(l>=11?2:(l>=5?1:0)):0;
+  const cv=pm+(v.vaso||0)+pl;
+  if(s>=2&&cv>=1)return{lv:'high',sc:s,lb:'Criterios Phoenix: SHOCK SÉPTICO',dt:'Sepsis con disfunción cardiovascular. Activar protocolo de shock séptico del centro y avisar a UCIP.'};
+  if(s>=2)return{lv:'high',sc:s,lb:'Criterios Phoenix: SEPSIS PEDIÁTRICA',dt:'Activar protocolo de sepsis del centro y avisar a UCIP.'};
+  return{lv:'low',sc:s,lb:'No cumple criterios Phoenix (<2 puntos)',dt:'No descarta infección grave: la puntuación detecta disfunción orgánica ya establecida, no sirve de cribado precoz. Complementar con TEP y juicio clínico.'};
+ },
+ info:'Aplicar solo con infección sospechada o confirmada. Sepsis = Phoenix ≥2; shock séptico = sepsis con ≥1 punto cardiovascular (PAM, vasoactivos o lactato). Las variables no medidas no puntúan. No aplicable a neonatos <37 semanas posconcepcionales, hospitalización de nacimiento ni ≥18 años. Sustituye al qSOFA pediátrico de la versión 2.1, que no tenía fuente. Tabla transcrita del texto abierto del artículo de consenso (JAMA 2024); no se contrastó con el PDF maquetado.'
+},
+
+{id:'rochester',name:'Criterios de Rochester',cat:'sepsis',e:'🌡️',d:'Fiebre sin foco en lactante <3 meses',r:'Bajo / Alto riesgo',c:'#EF4444',age:'<3 meses',
+ F:[
+  {id:'r1',l:'Buen estado general (no tóxico, activo, consolable)',t:'c',p:1},
+  {id:'r2',l:'Sin enfermedad de base (no prematuro, no hospitalización previa, sin antibiótico previo, no ictericia no tratada)',t:'c',p:1},
+  {id:'r3',l:'Sin foco infeccioso aparente (no otitis, no absceso, no partes blandas)',t:'c',p:1},
+  {id:'r4',l:'Analítica: leucocitos 5.000–15.000/µL',t:'c',p:1},
+  {id:'r5',l:'Analítica: cayados <1.500/µL',t:'c',p:1},
+  {id:'r6',l:'Sedimento urinario: ≤10 leucocitos/campo',t:'c',p:1},
+  {id:'r7',l:'Si diarrea: <5 leucocitos/campo en heces',t:'c',p:1},
+ ],
+ sc:v=>Object.values(v).filter(Boolean).length,
+ in:(s,v)=>{
+  const all7=v.r1&&v.r2&&v.r3&&v.r4&&v.r5&&v.r6;
+  if(all7)return{lv:'low',sc:'BAJO RIESGO',lb:'Bajo riesgo de infección bacteriana grave',dt:'Riesgo de IBG ~1%. Valorar alta con seguimiento en 24h. Discutir con adjunto/jefe de guardia.'};
+  return{lv:'high',sc:'ALTO RIESGO',lb:'Alto riesgo de infección bacteriana grave',dt:'Ingreso hospitalario. Hemocultivo + urocultivo + PL según protocolo. Antibiótico empírico.'};
+ },
+ info:'TODOS los criterios deben cumplirse para considerar "bajo riesgo". Cualquier criterio ausente = alto riesgo. Siempre individualizar con el adjunto.'
+},
+
+{id:'yale',name:'Yale Observation Scale',cat:'sepsis',e:'👶',d:'Riesgo de infección grave en lactante febril',r:'6–30',c:'#EF4444',age:'3–36 meses',
+ F:[
+  {id:'y1',l:'😢 Calidad del llanto',t:'r',o:[
+   {l:'Fuerte + tono normal, o no llora',v:1},
+   {l:'Gimoteo o llanto agudo',v:3},
+   {l:'Llanto débil, gemido o agudo y continuo',v:5},
+  ]},
+  {id:'y2',l:'😊 Reacción a los padres',t:'r',o:[
+   {l:'Llora brevemente y se detiene, o estaba contento',v:1},
+   {l:'Llora intermitentemente',v:3},
+   {l:'Llanto continuo sin mejoría',v:5},
+  ]},
+  {id:'y3',l:'👀 Variación del estado',t:'r',o:[
+   {l:'Si está despierto, permanece alerta, o si estaba dormido, se despierta rápido',v:1},
+   {l:'Se despierta con estimulación prolongada',v:3},
+   {l:'No puede activarse, o se duerme durante la exploración',v:5},
+  ]},
+  {id:'y4',l:'🎨 Color',t:'r',o:[
+   {l:'Rosado',v:1},{l:'Palidez acral o acrocianosis',v:3},{l:'Palidez, cianosis o moteado difuso',v:5},
+  ]},
+  {id:'y5',l:'💧 Hidratación',t:'r',o:[
+   {l:'Piel y ojos normales, mucosas húmedas',v:1},
+   {l:'Piel y ojos normales, boca ligeramente seca',v:3},
+   {l:'Piel pastosa, ojos hundidos, boca seca',v:5},
+  ]},
+  {id:'y6',l:'😄 Respuesta social (sonrisa, comunicación)',t:'r',o:[
+   {l:'Sonríe o está alerta (<2 meses)',v:1},
+   {l:'Sonrisa breve o alerta breve (<2 meses)',v:3},
+   {l:'No sonríe, cara ansiosa, embotada o no alerta',v:5},
+  ]},
+ ],
+ sc:v=>(v.y1||0)+(v.y2||0)+(v.y3||0)+(v.y4||0)+(v.y5||0)+(v.y6||0),
+ in:s=>{
+  if(s<=10)return{lv:'low',sc:s,lb:'Bajo riesgo de infección grave (<3%)',dt:'Observación. Alta si buen estado y foco identificado. Seguimiento en 24h.'};
+  if(s<=15)return{lv:'medium',sc:s,lb:'Riesgo intermedio (~26%)',dt:'Analítica completa. Decisión individualizada de ingreso.'};
+  return{lv:'high',sc:s,lb:'Alto riesgo de infección grave (~92%)',dt:'Ingreso hospitalario. Hemocultivo + PL. Antibiótico empírico urgente.'};
+ },
+ info:'Validada en 3–36 meses. Evaluar ANTES de antipiréticos para no enmascarar el estado real. Los porcentajes (<3 %, ~26 %, ~92 %) y las bandas 11–15 y ≥16: el resumen de McCarthy 1982 respalda ≤10 (2,7 % con enfermedad grave) y ≥16 (92,3 %). La banda 11–15 (~26 %) solo figura en una guía secundaria (AEPap) que la sitúa como «11–15» y «entre 10 y 15»: el límite inferior no está confirmado. El artículo original no se ha consultado.'
+},
+
+{id:'gorelick',name:'Gorelick (Deshidratación)',cat:'sepsis',e:'💧',d:'Deshidratación — versión ADAPTADA de Gorelick 1997',r:'0–10',c:'#EF4444',age:'1 mes – 5 años',
+ F:[
+  {id:'g1',l:'Apariencia general anormal (decaído, irritable, letárgico)',t:'c',p:1},
+  {id:'g2',l:'Ojos hundidos',t:'c',p:1},
+  {id:'g3',l:'Mucosas secas',t:'c',p:1},
+  {id:'g4',l:'Ausencia de lágrimas al llorar',t:'c',p:1},
+  {id:'g5',l:'Taquicardia (FC >150 lpm en <2a, >120 en 2-5a)',t:'c',p:1},
+  {id:'g6',l:'Taquipnea (FR >40 rpm en <2a, >30 en 2-5a)',t:'c',p:1},
+  {id:'g7',l:'Fontanela deprimida (en lactantes)',t:'c',p:1},
+  {id:'g8',l:'Tiempo de relleno capilar >2 segundos',t:'c',p:1},
+  {id:'g9',l:'Turgor cutáneo disminuido (pliegue)',t:'c',p:1},
+  {id:'g10',l:'Diuresis disminuida (últimas 4–6h)',t:'c',p:1},
+ ],
+ sc:v=>Object.values(v).filter(Boolean).length,
+ in:s=>{
+  if(s<=2)return{lv:'low',sc:s,lb:'Deshidratación leve (<5%)',dt:'SRO vía oral. Tolerancia progresiva. Alta con instrucciones. Revisión en 24h.'};
+  if(s<=6)return{lv:'medium',sc:s,lb:'Deshidratación moderada (5–10%)',dt:'SRO oral intensiva o SNG. Si falla tolerar: SF 20 mL/kg IV. Observación.'};
+  return{lv:'high',sc:s,lb:'Deshidratación grave (>10%)',dt:'Fluidoterapia IV urgente: SF 20 mL/kg en 20 min. Analítica. Ingreso.'};
+ },
+ info:'≥3 criterios = moderada. ≥7 criterios = grave. En <3 meses, siempre valorar con criterios de Rochester si hay fiebre asociada. VERSIÓN ADAPTADA de Gorelick 1997 (Pediatrics 99:E6), no es el instrumento validado. Diferencias con la fuente: (1) incluye «fontanela deprimida», que la fuente no tiene, y no incluye la calidad del pulso radial; (2) puntúa la taquipnea por frecuencia, y la fuente puntúa la calidad de la respiración (normal / profunda / profunda y rápida); (3) la taquicardia usa >150 lpm en <2 años y >120 en 2–5 años, y la fuente usa un único umbral de 150 lpm; (4) rotula 3–6 signos como 5–10 % y ≥7 como >10 %, y la fuente da ≥3 signos → déficit ≥5 % y ≥7 → ≥10 %. Uso orientativo.'
+},
+
+{id:'vesikari',name:'Vesikari (GEA)',cat:'sepsis',e:'🦠',d:'Gravedad de gastroenteritis aguda',r:'2–20',c:'#EF4444',age:'Cualquier edad pediátrica',
+ F:[
+  {id:'v1',l:'⏱ Duración de la diarrea',t:'r',o:[{l:'1–4 días',v:1},{l:'5 días',v:2},{l:'≥6 días',v:3}]},
+  {id:'v2',l:'📊 Frecuencia máxima de deposiciones/día',t:'r',o:[{l:'1–3',v:1},{l:'4–5',v:2},{l:'≥6',v:3}]},
+  {id:'v4',l:'⏱ Duración de los vómitos',t:'r',o:[{l:'Sin vómitos',v:0},{l:'1 día',v:1},{l:'2 días',v:2},{l:'≥3 días',v:3}]},
+  {id:'v5',l:'📊 Frecuencia máxima de vómitos/día',t:'r',o:[{l:'Sin vómitos',v:0},{l:'1',v:1},{l:'2–4',v:2},{l:'≥5',v:3}]},
+  {id:'v6',l:'🌡 Temperatura máxima',t:'r',o:[{l:'<37.1°C',v:0},{l:'37.1–38.4°C',v:1},{l:'38.5–38.9°C',v:2},{l:'≥39°C',v:3}]},
+  {id:'v7',l:'💧 Deshidratación',t:'r',o:[{l:'Ninguna',v:0},{l:'1–5 %',v:2},{l:'≥6 %',v:3}]},
+    {id:'v8',l:'🏥 Necesidad de tratamiento',t:'r',o:[{l:'Ninguno',v:0},{l:'Rehidratación',v:1},{l:'Hospitalización',v:2}]},
+ ],
+ sc:v=>(v.v1||0)+(v.v2||0)+(v.v4||0)+(v.v5||0)+(v.v6||0)+(v.v7||0)+(v.v8||0),
+ in:s=>{
+  if(s<=6)return{lv:'low',sc:s,lb:'GEA leve',dt:'Manejo ambulatorio. SRO oral. Instrucciones de retorno.'};
+  if(s<=10)return{lv:'medium',sc:s,lb:'GEA moderada',dt:'Valorar SRO intensiva o rehidratación IV breve. Observación.'};
+  return{lv:'high',sc:s,lb:'GEA grave (Vesikari ≥11)',dt:'Ingreso hospitalario. Fluidoterapia IV. Analítica si precisa.'};
+ },
+ info:'Vesikari ≥11 = GEA grave. Útil también para valorar indicación de rotavirus y para estudios epidemiológicos. Ítems, puntos y bandas (leve <7, moderada 7–10, grave ≥11) según los anexos de los protocolos NCT03483116 y NCT05281094, que citan a Ruuska y Vesikari 1990; el artículo original no se abrió. Original abierto (Ruuska y Vesikari 1990): ítems y niveles de la columna de 20 puntos coinciden; el artículo no define leve/moderada/grave (esas bandas vienen de los anexos de ensayos). Deshidratación: la tabla dice ≥6 % y el texto «≥5 %».'
+},
+
+// ═══════════════════════════════════════════
+// RESPIRATORIO
+// ═══════════════════════════════════════════
+{id:'pulmscore',name:'Pulmonary Score',cat:'resp',e:'🫁',d:'Gravedad de la crisis asmática',r:'0–9',c:'#0284C7',age:'<14 años',
+ F:[
+  {id:'fr',l:'🌬️ Frecuencia respiratoria',t:'r',o:[
+   {l:'<6a: <30 rpm · ≥6a: <20 rpm',v:0},
+   {l:'<6a: 31–45 rpm · ≥6a: 21–35 rpm',v:1},
+   {l:'<6a: 46–60 rpm · ≥6a: 36–50 rpm',v:2},
+   {l:'<6a: >60 rpm · ≥6a: >50 rpm',v:3},
+  ]},
+  {id:'sib',l:'🔊 Sibilancias (sin sibilancias y ECM aumentado → marcar 3)',t:'r',o:[
+   {l:'No sibilancias',v:0},
+   {l:'Espiratorias finales con estetoscopio',v:1},
+   {l:'Toda la espiración con estetoscopio',v:2},
+   {l:'Inspiración + espiración, sin estetoscopio',v:3},
+  ]},
+  {id:'mus',l:'💪 Uso del esternocleidomastoideo (ECM)',t:'r',o:[
+   {l:'No',v:0},
+   {l:'Incremento leve',v:1},
+   {l:'Aumentado',v:2},
+   {l:'Actividad máxima',v:3},
+  ]},
+ ],
+ sc:v=>(v.fr||0)+(v.sib||0)+(v.mus||0),
+ in:s=>{
+  if(s<=3)return{lv:'low',sc:s,lb:'Crisis leve',dt:'Con SpO₂ >94% (GEMA 5.0: si la SpO₂ da mayor gravedad, manda la SpO₂). Salbutamol 2 puff cada 20 min x3. Alta si mejoría tras 1h.'};
+  if(s<=6)return{lv:'medium',sc:s,lb:'Crisis moderada',dt:'Con SpO₂ 91–94% (GEMA 5.0: si la SpO₂ da mayor gravedad, manda la SpO₂). Salbutamol NBZ + ipratropio. O₂ si SpO₂ <94%. Corticoide sistémico. Observación 1-4h.'};
+  return{lv:'high',sc:s,lb:'Crisis grave',dt:'Con SpO₂ <91% (GEMA 5.0: si la SpO₂ da mayor gravedad, manda la SpO₂). O₂ alto flujo. NBZ continua. Corticoide IV. MgSO₄ IV. Valorar VMNI/intubación. UCIP.'};
+ },
+ info:'Ítems, FR por edad y bandas según la Tabla I y II de GEMA 5.0 reproducidas en Pellegrini 2021 (Pediatr Integral XXV(2):67-75; PDF aportado) y la Tabla 2 de Smith 2002 (Acad Emerg Med 9:99-104; PDF aportado). Bandas: leve 0–3 con SpO₂ >94%; moderada 4–6 con SpO₂ 91–94%; grave 7–9 con SpO₂ <91%; si la puntuación y la SpO₂ discrepan se usa la de mayor gravedad. La app no pide la SpO₂: aplicarla a mano. Regla de GEMA: sin sibilancias y con ECM aumentado, puntuar sibilancias 3 (no automática: marcarlo a mano). Errata del artículo de Pellegrini: en <6 años, puntuación 1, figura «31-35»; se usa 31–45 (Smith 2002; el 36–45 no estaría cubierto). Las pautas de actuación de cada banda no tienen fuente.'
+},
+
+{id:'westley',name:'Westley (Laringitis/Croup)',cat:'resp',e:'🐺',d:'Gravedad del croup/laringitis',r:'0–17',c:'#0284C7',age:'6 meses – 6 años',
+ F:[
+  {id:'str',l:'🔊 Estridor',t:'r',o:[
+   {l:'Ninguno',v:0},{l:'Al agitarse o llorar',v:1},{l:'En reposo',v:2},
+  ]},
+  {id:'ret',l:'💪 Retracción / Tiraje',t:'r',o:[
+   {l:'Ninguno',v:0},{l:'Leve',v:1},{l:'Moderado',v:2},{l:'Grave',v:3},
+  ]},
+  {id:'air',l:'🌬️ Entrada de aire',t:'r',o:[
+   {l:'Normal',v:0},{l:'Disminuida',v:1},{l:'Muy disminuida',v:2},
+  ]},
+  {id:'cya',l:'🔵 Cianosis',t:'r',o:[
+   {l:'Ninguna',v:0},{l:'Al agitarse',v:4},{l:'En reposo',v:5},
+  ]},
+  {id:'con',l:'🧠 Nivel de consciencia',t:'r',o:[
+   {l:'Normal — alerta',v:0},{l:'Desorientado / deprimido',v:5},
+  ]},
+ ],
+ sc:v=>(v.str||0)+(v.ret||0)+(v.air||0)+(v.cya||0)+(v.con||0),
+ in:s=>{
+  if(s<=2)return{lv:'low',sc:s,lb:'Croup leve',dt:'Dexametasona oral 0.15 mg/kg (máx. 10 mg). Educación familiar. Alta.'};
+  if(s<=7)return{lv:'medium',sc:s,lb:'Croup moderado',dt:'Dexametasona oral/IM + NBZ adrenalina racémica. Observación 2–4h.'};
+  return{lv:'high',sc:s,lb:'Croup grave',dt:'NBZ adrenalina urgente + dexametasona IV + O₂. Preparar vía aérea. UCIP.'};
+ },
+ info:'Westley ≥8 = grave. La adrenalina nebulizada tiene efecto en 10–15 min pero recurre a las 2h (efecto rebote). Siempre observar ≥2h tras adrenalina.'
+},
+
+{id:'tal',name:'Tal modificada (bronquiolitis)',cat:'resp',e:'🍼',d:'Gravedad de la bronquiolitis aguda',r:'0–12',c:'#0284C7',age:'Lactantes (hasta 24 meses)',
+ F:[
+  {id:'fr',l:'🌬️ Frecuencia respiratoria',t:'r',o:[
+   {l:'<6m: ≤40 rpm · >6m: ≤30 rpm',v:0},
+   {l:'<6m: 41–55 rpm · >6m: 31–45 rpm',v:1},
+   {l:'<6m: 56–69 rpm · >6m: 46–59 rpm',v:2},
+   {l:'<6m: ≥70 rpm · >6m: ≥60 rpm',v:3},
+  ]},
+  {id:'sib',l:'🔊 Sibilancias / crepitantes',t:'r',o:[
+   {l:'No',v:0},
+   {l:'Sibilancias solo en espiración',v:1},
+   {l:'Inspiratorias/espiratorias audibles con fonendoscopio',v:2},
+   {l:'Inspiratorias/espiratorias audibles sin fonendoscopio',v:3},
+  ]},
+  {id:'ret',l:'💪 Retracciones',t:'r',o:[
+   {l:'No',v:0},
+   {l:'Leves: subcostal, intercostal',v:1},
+   {l:'Moderadas: intercostales',v:2},
+   {l:'Intensas: intercostales y supraesternales; cabeceo',v:3},
+  ]},
+  {id:'sat',l:'🩸 SpO₂',t:'r',o:[
+   {l:'≥95%',v:0},{l:'92–94%',v:1},{l:'90–91%',v:2},{l:'≤89%',v:3},
+  ]},
+ ],
+ sc:v=>(v.fr||0)+(v.sib||0)+(v.ret||0)+(v.sat||0),
+ in:s=>{
+  if(s<=4)return{lv:'low',sc:s,lb:'Bronquiolitis leve',dt:'Domicilio. Medidas generales: hidratación, tomas breves y frecuentes, lavados nasales, posición semisentada 30°. Control en 24–48 h con signos de alarma.'};
+  if(s<=8)return{lv:'medium',sc:s,lb:'Bronquiolitis moderada',dt:'Reevaluación clínica repetida. Valorar oxigenoterapia si SpO₂ <92%, hidratación y ingreso/derivación según criterios de riesgo.'};
+  return{lv:'high',sc:s,lb:'Bronquiolitis grave',dt:'Traslado al hospital. Oxigenoterapia e hidratación.'};
+ },
+ info:'Tabla IV de Ridao Redondo, Pediatr Integral 2021;XXV(1):21-28 (PDF aportado), que la atribuye a la escala de Tal modificada (Golan-Tripto 2018, Pediatr Pulmonol; el original no se ha abierto). Cuatro ítems de 0 a 3, total 0–12. La fuente es incoherente: la tabla dice leve <5, moderada 6–8, grave >8 (la puntuación 5 queda sin banda), y el algoritmo del mismo artículo da leve 0–3, moderada 4–7, grave >8 (queda sin banda el 8). Decisión de la app: leve ≤4, moderada 5–8, grave ≥9 (el 5 y el 8 se tratan como moderada, para no infravalorar). En la FR, los valores 70 (<6 m) y 60 (>6 m) aparecen en dos categorías de la tabla; la app los asigna a la más alta. Las pautas de actuación son las generales del artículo, sin umbral propio por banda. No usar como único criterio: el artículo la combina con SpO₂, estado general, hidratación y factores de riesgo.'
+},
+{id:'wooddownes',name:'Wood-Downes-Ferrés',cat:'resp',e:'👶',d:'Gravedad en bronquiolitis y broncoespasmo',r:'0–14',c:'#0284C7',age:'<2 años (bronquiolitis)',
+ F:[
+  {id:'sib',l:'🔊 Sibilancias',t:'r',o:[
+   {l:'No',v:0},{l:'Final de la espiración',v:1},{l:'Toda la espiración',v:2},{l:'Inspiración y espiración',v:3},
+  ]},
+  {id:'ret',l:'💪 Tiraje',t:'r',o:[
+   {l:'No',v:0},{l:'Subcostal e intercostal inferior',v:1},{l:'+ supraclavicular y aleteo nasal',v:2},{l:'+ intercostal superior y supraesternal',v:3},
+  ]},
+  {id:'ent',l:'🌬️ Entrada de aire',t:'r',o:[
+   {l:'Buena, simétrica',v:0},{l:'Regular, simétrica',v:1},{l:'Muy disminuida',v:2},{l:'Tórax silente (sin sibilancias)',v:3},
+  ]},
+  {id:'cya',l:'🔵 Cianosis',t:'r',o:[
+   {l:'No',v:0},{l:'Sí',v:1},
+  ]},
+  {id:'fc',l:'💓 Frecuencia cardíaca',t:'r',o:[
+   {l:'<120 lpm',v:0},{l:'>120 lpm',v:1},
+  ]},
+  {id:'fr',l:'🌬️ Frecuencia respiratoria',t:'r',o:[
+   {l:'≤30 rpm',v:0},{l:'31–45 rpm',v:1},{l:'46–60 rpm',v:2},{l:'>60 rpm',v:3},
+  ]},
+ ],
+ sc:v=>(v.sib||0)+(v.ret||0)+(v.ent||0)+(v.cya||0)+(v.fc||0)+(v.fr||0),
+ in:s=>{
+  if(s<=3)return{lv:'low',sc:s,lb:'Leve',dt:'Manejo ambulatorio. Lavados nasales. Postura. Instrucciones de retorno.'};
+  if(s<=7)return{lv:'medium',sc:s,lb:'Moderado',dt:'O₂ si SpO₂ <92%. Soporte nutricional si precisa. Valorar ingreso.'};
+  return{lv:'high',sc:s,lb:'Grave',dt:'Ingreso hospitalario. O₂ + soporte. Valorar VMNI y UCIP.'};
+ },
+ info:'Tabla y bandas (leve 1–3, moderada 4–7, grave 8–14) según Ferrés Mataró 1987 (An Esp Pediatr 27:37), tal como la reproducen Rivas-Juesas 2018, el suplemento de Critical Care Science 2025 y González Caballero 2001; el original de 1987 no se ha abierto. Ferrés la publicó en crisis asmática infantil; su uso en bronquiolitis es posterior. Con 0 puntos la fuente no define banda (aquí se muestra como leve). La FR ≤30 une el «<30» de la tabla con el hueco de 30 rpm. En bronquiolitis no están indicados broncodilatadores de rutina. Las pautas de actuación de cada banda no tienen fuente.'
+},
+
+// ═══════════════════════════════════════════
+// TRAUMA
+// ═══════════════════════════════════════════
+{id:'pecarn_lt2',name:'PECARN (<2 años)',cat:'trauma',e:'👶',d:'TCE leve — ¿TC craneal?',r:'Alto/Bajo riesgo',c:'#B45309',age:'<2 años',
+ F:[
+  {id:'ph1',l:'🔴 ALTO RIESGO — GCS <15',t:'c',p:2},
+  {id:'ph2',l:'🔴 ALTO RIESGO — Estado mental alterado (agitado, somnoliento, respuesta lenta)',t:'c',p:2},
+  {id:'ph3',l:'🔴 ALTO RIESGO — Fractura craneal palpable',t:'c',p:2},
+  {id:'pm1',l:'🟡 RIESGO INTERMEDIO — Hematoma subgaleal occipital, temporal o parietal',t:'c',p:1},
+  {id:'pm2',l:'🟡 RIESGO INTERMEDIO — Pérdida de consciencia ≥5 segundos',t:'c',p:1},
+  {id:'pm3',l:'🟡 RIESGO INTERMEDIO — Mecanismo grave (accidente de tráfico con eyección, muerte de otro pasajero o vuelco; peatón o ciclista sin casco atropellado por vehículo a motor; caída >0,9 m; golpe en la cabeza con objeto de alto impacto)',t:'c',p:1},
+  {id:'pm4',l:'🟡 RIESGO INTERMEDIO — No actúa con normalidad según los padres',t:'c',p:1},
+ ],
+ sc:v=>Object.values(v).filter(Boolean).length,
+ in:(s,v)=>{
+  const hi=(v.ph1||v.ph2||v.ph3);
+  const med=(v.pm1||v.pm2||v.pm3||v.pm4);
+  if(hi)return{lv:'high',sc:'TC indicada',lb:'Factor de ALTO RIESGO presente',dt:'TC craneal urgente. Riesgo de lesión intracraneal clínicamente importante (LICci).'};
+  if(med)return{lv:'medium',sc:'Observar',lb:'Factor de RIESGO INTERMEDIO',dt:'Observación hospitalaria 4–6h o TC según experiencia del clínico y contexto familiar. Discutir con adjunto.'};
+  return{lv:'low',sc:'TC no indicada',lb:'Bajo riesgo de LICci',dt:'Alta con instrucciones de retorno detalladas. Sensibilidad PECARN ~100% para LICci.'};
+ },
+ info:'PECARN tiene sensibilidad ~100% para lesión intracraneal clínicamente importante. Se aplica a TCE de menos de 24 h con GCS 14–15, excluido el mecanismo trivial (caída a nivel del suelo o choque contra un objeto fijo sin más signos que abrasiones o laceraciones). El resto de criterios de exclusión del estudio está en Kuppermann 2009.'
+},
+
+{id:'pecarn_gt2',name:'PECARN (≥2 años)',cat:'trauma',e:'🧒',d:'TCE leve — ¿TC craneal?',r:'Alto/Bajo riesgo',c:'#B45309',age:'≥2 años',
+ F:[
+  {id:'ph1',l:'🔴 ALTO RIESGO — GCS <15',t:'c',p:2},
+  {id:'ph2',l:'🔴 ALTO RIESGO — Estado mental alterado (agitado, somnoliento, preguntas repetitivas, respuesta lenta)',t:'c',p:2},
+  {id:'ph3',l:'🔴 ALTO RIESGO — Signos de fractura de base de cráneo (hemotímpano, ojos de mapache, Battle, LCR oído/nariz)',t:'c',p:2},
+  {id:'pm1',l:'🟡 RIESGO INTERMEDIO — Pérdida de consciencia',t:'c',p:1},
+  {id:'pm2',l:'🟡 RIESGO INTERMEDIO — Vómitos (cualquier número)',t:'c',p:1},
+  {id:'pm3',l:'🟡 RIESGO INTERMEDIO — Mecanismo grave (accidente de tráfico con eyección, muerte de otro pasajero o vuelco; peatón o ciclista sin casco atropellado por vehículo a motor; caída >1,5 m; golpe en la cabeza con objeto de alto impacto)',t:'c',p:1},
+  {id:'pm4',l:'🟡 RIESGO INTERMEDIO — Cefalea grave',t:'c',p:1},
+ ],
+ sc:v=>Object.values(v).filter(Boolean).length,
+ in:(s,v)=>{
+  const hi=(v.ph1||v.ph2||v.ph3);
+  const med=(v.pm1||v.pm2||v.pm3||v.pm4);
+  if(hi)return{lv:'high',sc:'TC indicada',lb:'Factor de ALTO RIESGO presente',dt:'TC craneal urgente.'};
+  if(med)return{lv:'medium',sc:'Observar',lb:'Factor de RIESGO INTERMEDIO',dt:'Observación 4–6h o TC según clínico. Discutir con adjunto.'};
+  return{lv:'low',sc:'TC no indicada',lb:'Bajo riesgo de lesión intracraneal',dt:'Alta con instrucciones de retorno detalladas.'};
+ },
+ info:'Se aplica a TCE de menos de 24 h con GCS 14–15, excluido el mecanismo trivial (caída a nivel del suelo o choque contra un objeto fijo sin más signos que abrasiones o laceraciones). Si hay algún factor de alto riesgo → TC directa sin observación previa.'
+},
+
+{id:'nexus_ped',name:'NEXUS Pediátrico',cat:'trauma',e:'🦴',d:'Liberación cervical en trauma',r:'Clearance / Imagen',c:'#B45309',age:'<18 años (datos limitados en <9 años)',
+ F:[
+  {id:'n1',l:'Dolor o sensibilidad en línea media posterior cervical',t:'c',p:1},
+  {id:'n2',l:'Evidencia de intoxicación',t:'c',p:1},
+  {id:'n3',l:'Nivel de alerta alterado (GCS <15 o AVPU≠A)',t:'c',p:1},
+  {id:'n4',l:'Déficit neurológico focal',t:'c',p:1},
+  {id:'n5',l:'Lesión dolorosa distractora significativa',t:'c',p:1},
+  {id:'n6',l:'No puede colaborar con la exploración cervical (lactante, discapacidad)',t:'c',p:1},
+ ],
+ sc:v=>Object.values(v).filter(Boolean).length,
+ in:s=>{
+  if(s===0)return{lv:'low',sc:'Clearance',lb:'Columna cervical liberada',dt:'Todos los criterios negativos → bajo riesgo. No precisa imagen cervical.'};
+  return{lv:'high',sc:s+' criterio'+(s>1?'s':''),lb:'Imagen cervical indicada',dt:'Radiografía cervical o TC según sospecha clínica.'};
+ },
+ info:'En lactantes y niños pequeños que no colaboran, siempre considerar imagen si mecanismo significativo. Sensibilidad pediátrica 100 % (IC95 % 87,8–100 %) en Viccellio 2001; en 0–8 años solo hubo 4 lesiones y ninguna en <2 años (88 niños): validación limitada en niños pequeños.'
+},
+
+// ═══════════════════════════════════════════
+// DIGESTIVO
+// ═══════════════════════════════════════════
+{id:'cds',name:'CDS — Deshidratación',cat:'digest',e:'🏜️',d:'Clinical Dehydration Scale (validada en niños)',r:'0–8',c:'#BE123C',age:'1 mes – 5 años',
+ F:[
+  {id:'c1',l:'👀 Apariencia general',t:'r',o:[
+   {l:'Normal',v:0},{l:'Sediento, inquieto, irritable',v:1},{l:'Somnoliento, letárgico, sin tono',v:2},
+  ]},
+  {id:'c2',l:'👁 Ojos',t:'r',o:[
+   {l:'Normales',v:0},{l:'Ligeramente hundidos',v:1},{l:'Muy hundidos',v:2},
+  ]},
+  {id:'c3',l:'💧 Mucosas (lengua)',t:'r',o:[
+   {l:'Húmedas',v:0},{l:'Pegajosas',v:1},{l:'Secas',v:2},
+  ]},
+  {id:'c4',l:'😢 Lágrimas al llorar',t:'r',o:[
+   {l:'Presentes',v:0},{l:'Disminuidas',v:1},{l:'Ausentes',v:2},
+  ]},
+ ],
+ sc:v=>(v.c1||0)+(v.c2||0)+(v.c3||0)+(v.c4||0),
+ in:s=>{
+  if(s===0)return{lv:'low',sc:s,lb:'Sin deshidratación',dt:'Sin pérdidas clínicas detectables. Mantenimiento oral habitual.'};
+  if(s<=4)return{lv:'medium',sc:s,lb:'Deshidratación leve-moderada',dt:'SRO oral 50 mL/kg en 4h + pérdidas. Si vomita: NBZ ondansetrón 0.15 mg/kg.'};
+  return{lv:'high',sc:s,lb:'Deshidratación grave',dt:'Fluidoterapia IV urgente. SF 20 mL/kg en 20 min. Analítica + electrolitos. Ingreso.'};
+ },
+ info:'CDS validada en urgencias pediátricas. Más sencilla que Gorelick para uso rápido. Score 0 = no deshidratación. Nota: en la fuente (Friedman 2004) 5–8 puntos es «deshidratación moderada/grave»; la app lo rotula «grave» y otra fuente consultada (Jauregui 2014) usa «moderada». Se mantiene sin cambios.'
+},
+
+// ═══════════════════════════════════════════
+// DOLOR
+// ═══════════════════════════════════════════
+{id:'flacc',name:'FLACC',cat:'dolor',e:'😣',d:'Dolor en niño no comunicativo',r:'0–10',c:'#9333EA',age:'0–7 años o no comunicativo',
+ F:[
+  {id:'f',l:'😶 Face (Cara)',t:'r',o:[
+   {l:'Sin expresión particular o sonríe',v:0},
+   {l:'Gestos ocasionales, ceño fruncido, desinteresado',v:1},
+   {l:'Mentón tembloroso frecuente, mandíbula apretada',v:2},
+  ]},
+  {id:'l',l:'🦵 Legs (Piernas)',t:'r',o:[
+   {l:'Posición normal o relajadas',v:0},
+   {l:'Inquietas, tensas',v:1},
+   {l:'Patalea, piernas estiradas y en tensión',v:2},
+  ]},
+  {id:'a',l:'🏃 Activity (Actividad)',t:'r',o:[
+   {l:'Quieto, posición normal, mueve fácilmente',v:0},
+   {l:'Se retuerce, se mueve de un lado a otro, tenso',v:1},
+   {l:'Arqueado, rígido o convulso',v:2},
+  ]},
+  {id:'c',l:'😭 Cry (Llanto)',t:'r',o:[
+   {l:'Sin llanto (dormido o despierto)',v:0},
+   {l:'Gemidos, quejidos, llanto ocasional',v:1},
+   {l:'Llanto continuo, gritos, sollozos frecuentes',v:2},
+  ]},
+  {id:'co',l:'🤗 Consolability (Consolabilidad)',t:'r',o:[
+   {l:'Satisfecho y relajado',v:0},
+   {l:'Se tranquiliza con el tacto o voz ocasionalmente',v:1},
+   {l:'Difícil de consolar o confortar',v:2},
+  ]},
+ ],
+ sc:v=>(v.f||0)+(v.l||0)+(v.a||0)+(v.c||0)+(v.co||0),
+ in:s=>{
+  if(s===0)return{lv:'low',sc:s,lb:'Sin dolor',dt:'No precisa analgesia de rescate.'};
+  if(s<=3)return{lv:'low',sc:s,lb:'Dolor leve',dt:'Medidas no farmacológicas + paracetamol 15 mg/kg. Reevaluar en 30 min.'};
+  if(s<=6)return{lv:'medium',sc:s,lb:'Dolor moderado',dt:'Ibuprofeno 7–10 mg/kg por toma cada 6–8 h (máx. 30 mg/kg/día; no en <3 meses) + medidas confort. Valorar opioide si no respuesta.'};
+  return{lv:'high',sc:s,lb:'Dolor intenso',dt:'Analgesia urgente: morfina 0.1 mg/kg IV/SC o fentanilo intranasal 1–2 µg/kg (>10 kg; máx. 100 µg o 3 µg/kg). Reevaluar.'};
+ },
+ info:'FLACC ≥4 = umbral de intervención analgésica en la mayoría de protocolos. Usar siempre en niños no verbales o con discapacidad. Pautas analgésicas: paracetamol e ibuprofeno según AGAPap 2022 (60 mg/kg/día cada 6 h; 20–30 mg/kg/día cada 6–8 h). Bandas (0 / 1–3 / 4–6 / 7–10) y morfina IV/SC 0,1 mg/kg coinciden con el algoritmo SEUP «Manejo del dolor agudo en SUP» (PDF aportado). Hasta v2.3.17 el texto de dolor intenso daba morfina intranasal 0,1–0,2 mg/kg, que SEUP no incluye; desde v2.3.18 da fentanilo intranasal 1–2 µg/kg (>10 kg; máx. 100 µg o 3 µg/kg), según SEUP.'
+},
+
+{id:'wongbaker',name:'Wong-Baker FACES',cat:'dolor',e:'😊',d:'Dolor por expresión facial (niño verbal)',r:'0–10',c:'#9333EA',age:'3–12 años',
+ F:[{id:'wb',l:'Señala la cara que mejor describe cómo te duele ahora mismo',t:'faces'}],
+ sc:v=>v.wb!==undefined?v.wb:-1,
+ in:s=>{
+  if(s<0)return null;
+  if(s<=0)return{lv:'low',sc:s,lb:'Sin dolor — Cara '+s,dt:'No precisa analgesia.'};
+  if(s<=3)return{lv:'low',sc:s,lb:'Dolor leve',dt:'Paracetamol 15 mg/kg o ibuprofeno 7–10 mg/kg por toma cada 6–8 h (máx. 30 mg/kg/día; no en <3 meses). Medidas confort.'};
+  if(s<=7)return{lv:'medium',sc:s,lb:'Dolor moderado',dt:'Ibuprofeno 7–10 mg/kg por toma cada 6–8 h (máx. 30 mg/kg/día; no en <3 meses). Si trauma: valorar opioide suave.'};
+  return{lv:'high',sc:s,lb:'Dolor intenso-máximo',dt:'Morfina 0.1 mg/kg IV o fentanilo intranasal 1.5 µg/kg. Reevaluar en 15 min.'};
+ },
+ info:'Mostrar las 6 caras al niño y que señale. Escala validada a partir de 3 años. Orientar que la cara 0 = "no te duele nada" y la cara 5/10 = "peor dolor posible". Bandas de intensidad (desde v2.3.18) según el algoritmo SEUP «Manejo del dolor agudo en SUP» (PDF aportado), que las da para estas caras: 0 sin dolor, 2 leve, 4–6 moderado, 8–10 intenso. De v2.3.14 a v2.3.17 se usaron las de Tsze 2018 (Pediatr Emerg Care 34:537; FPS-R: 0 y 2 sin dolor, 4 leve, 6 moderado, 8 y 10 intenso), que no son de estas caras y daban «sin dolor» a la cara 2. Pautas analgésicas: paracetamol 15 mg/kg coincide con AGAPap 2022 (guía de dosificación en pediatría de AP; 60 mg/kg/día, 1 toma cada 6 h). Ibuprofeno (desde v2.3.16): 7–10 mg/kg por toma cada 6–8 h, máximo 30 mg/kg/día, según AGAPap (20–30 mg/kg/día; no en menores de 3 meses); hasta v2.3.15 la app daba 10 mg/kg sin intervalo ni máximo. Morfina 0,1 mg/kg IV/SC y fentanilo intranasal 1,5 µg/kg están dentro de los rangos del algoritmo SEUP «Manejo del dolor agudo en SUP» (PDF aportado): morfina IV 0,05–0,1 y SC 0,1–0,2 mg/kg; fentanilo intranasal 1–2 µg/kg en >10 kg, máx. 100 µg o 3 µg/kg. Las instrucciones oficiales de Wong-Baker (PDF aportado) describen la cara 2 como «duele un poco» y no dan bandas. Original abierto (Wong y Baker 1988, Pediatr Nurs 14:9): 6 caras puntuadas de 0 a 5; la app las muestra como 0, 2, 4, 6, 8 y 10 (conversión a 0–10 que usan las instrucciones oficiales de Wong-Baker Foundation, PDF aportado, y estudios posteriores, p. ej. Miró 2016, Eur J Pain 20:130). El estudio original incluyó niños de 3 a 18 años; el límite de 12 de esta pantalla no figura en la fuente. Miró 2016 (jóvenes con discapacidad física, 8–20 años) halló peor rendimiento de la FACES que de la escala numérica 0–10, y señala que las tres primeras caras reflejan más el estado de ánimo que la intensidad.'
+},
+
+{id:'eva_ped',name:'EVA/NRS Pediátrico',cat:'dolor',e:'🔢',d:'Escala numérica de dolor',r:'0–10',c:'#9333EA',age:'≥8 años',
+ F:[{id:'n',l:'Dolor (0 = sin dolor · 10 = peor dolor imaginable)',t:'s',min:0,max:10,step:1}],
+ sc:v=>v.n!==undefined?v.n:-1,
+ in:s=>{
+  if(s<0)return null;
+  if(s<=1)return{lv:'low',sc:s,lb:'Sin dolor',dt:'No precisa analgesia.'};
+  if(s<=5)return{lv:'low',sc:s,lb:'Dolor leve',dt:'Paracetamol 15 mg/kg o ibuprofeno 7–10 mg/kg por toma cada 6–8 h (máx. 30 mg/kg/día; no en <3 meses). Medidas no farmacológicas.'};
+  if(s<=7)return{lv:'medium',sc:s,lb:'Dolor moderado',dt:'AINE + coadyuvante. Valorar morfina si fracaso.'};
+  return{lv:'high',sc:s,lb:'Dolor intenso',dt:'Opioides: morfina 0.1 mg/kg IV o fentanilo intranasal. Reevaluar en 15 min.'};
+ },
+ info:'Bandas de intensidad (desde v2.3.14) según Tsze 2022 (J Pediatr 240:192; escala numérica verbal, 548 niños de 6 a 17 años en urgencias; PDF aportado): 0–1 sin dolor, 2–5 leve, 6–7 moderado, 8–10 intenso; hasta v2.3.13 eran las convencionales 0 / 1–3 / 4–6 / 7–10, que esos autores señalan como asignadas de forma arbitraria. Los autores no apoyan decidir el tratamiento analgésico con la puntuación aislada. Pautas analgésicas: paracetamol 15 mg/kg coincide con AGAPap 2022 (guía de dosificación en pediatría de AP; 60 mg/kg/día, 1 toma cada 6 h). Ibuprofeno (desde v2.3.16): 7–10 mg/kg por toma cada 6–8 h, máximo 30 mg/kg/día, según AGAPap (20–30 mg/kg/día; no en menores de 3 meses); hasta v2.3.15 la app daba 10 mg/kg sin intervalo ni máximo. Morfina 0,1 mg/kg IV/SC y fentanilo intranasal 1,5 µg/kg están dentro de los rangos del algoritmo SEUP «Manejo del dolor agudo en SUP» (PDF aportado): morfina IV 0,05–0,1 y SC 0,1–0,2 mg/kg; fentanilo intranasal 1–2 µg/kg en >10 kg, máx. 100 µg o 3 µg/kg. El algoritmo SEUP interpreta la escala numérica como 0 sin dolor, 2 leve, 4–6 moderado, 8–10 intenso (y la visual analógica 1–3 / 4–6 / 7–10), distinto de Tsze 2022; la app mantiene Tsze.'
+},
+
+// ═══════════════════════════════════════════
+// CRÓNICO / COMPLEJO
+// ═══════════════════════════════════════════
+{id:'pedcom',name:'PedCom',cat:'cronico',e:'⭐',d:'Paciente Pediátrico Crónico Complejo',r:'Corte ≥ 6,5',c:'#059669',age:'0–18 años',
+ src:'Godoy-Molina E et al. An Pediatr (Barc) 2022;97(3):155-160 (piloto, DOI 10.1016/j.anpede.2021.10.004) y An Pediatr 2023;99(4):271-275 (validación, DOI 10.1016/j.anpede.2023.06.020). Escala PedCom © de sus autores.',
+ F:[
+  {id:'esp',l:'1) Atención especializada (≥1 revisión al año)',t:'r',nv:true,o:[{l:'Ninguna / sin seguimiento',v:0},{l:'Menos de 4 especialidades',v:1},{l:'4 o más especialidades y/o seguimiento por Unidad de Crónico Complejo / Paliativos',v:2}]},
+  {id:'med',l:'2) Medicación de uso crónico (prescrita por especialista de atención primaria u hospitalaria)',t:'r',nv:true,o:[{l:'Ninguna',v:0},{l:'Menos de 5 medicamentos',v:1},{l:'5 o más medicamentos',v:2}]},
+  {id:'m1',l:'2) Bomba de infusión subcutánea',t:'c',p:1},
+  {id:'m2',l:'2) Bomba intratecal',t:'c',p:1},
+  {id:'m3',l:'2) Medicación de dispensación exclusivamente hospitalaria',t:'c',p:1},
+  {id:'m4',l:'2) Medicación intravenosa domiciliaria (transfusiones periódicas, antibioterapia ≥2 ciclos/12 meses)',t:'c',p:2},
+  {id:'ali',l:'3) Alimentación (≥6 meses)',t:'r',nv:true,o:[{l:'Normal',v:0},{l:'Dieta adaptada o de exclusión extensa',v:1},{l:'Enteral por dispositivo, con posibilidad de fraccionar',v:2},{l:'Enteral por dispositivo, sin posibilidad de fraccionar',v:3}]},
+  {id:'npt',l:'3) Nutrición parenteral',t:'c',p:4},
+  {id:'r1',l:'4) Monitorización no invasiva continua o durante el sueño (≥6 meses)',t:'c',p:1},
+  {id:'r2',l:'4) Aspiración diaria de secreciones (≥6 meses)',t:'c',p:1},
+  {id:'r3',l:'4) Oxígeno dependencia (continuo o durante el sueño)',t:'c',p:1},
+  {id:'tq',l:'4) Portador de traqueostomía (≥6 meses)',t:'c',p:3},
+   {id:'vent',l:'4) Ventilación domiciliaria, invasiva o no (≥6 meses)',t:'r',nv:true,o:[{l:'Ninguna',v:0},{l:'Permite desconexiones',v:3},{l:'No permite desconexiones (uso >16 h/día)',v:4}]},
+  {id:'des',l:'5) Desarrollo psicomotor, movilidad y limitaciones funcionales',t:'r',nv:true,o:[{l:'Sin limitación',v:0},{l:'Leve (excluye paraplejia)',v:1},{l:'Moderada (incluye paraplejia)',v:2},{l:'Grave, con dependencia completa del cuidador',v:3}]},
+  {id:'vis',l:'6) Patología visual con repercusión en la vida diaria (no si las lentes la corrigen)',t:'c',p:1},
+  {id:'aud',l:'6) Prótesis auditiva o implante coclear',t:'c',p:1},
+  {id:'d1',l:'7) Marcapasos y/o desfibrilador implantable',t:'c',p:1},
+  {id:'d2',l:'7) Válvula de derivación ventrículo-peritoneal o lumbo-peritoneal',t:'c',p:1},
+  {id:'d3',l:'7) Estimulador implantado',t:'c',p:1},
+  {id:'d4',l:'7) Reservorio o catéter central',t:'c',p:1},
+  {id:'d5',l:'7) Catéter de diálisis peritoneal',t:'c',p:1},
+  {id:'d6',l:'7) Vesicostomía / ureterostomía / sondaje vesical (≥6 meses)',t:'c',p:1},
+  {id:'d7',l:'7) Colostomía / ileostomía (≥6 meses)',t:'c',p:1},
+  {id:'d8',l:'7) Irrigación rectal o Malone (≥3 veces/semana)',t:'c',p:1},
+  {id:'d9',l:'7) Cura de heridas profesionalizada',t:'c',p:1},
+  {id:'d10',l:'7) Hemodiálisis (≥6 meses o en espera de trasplante). Suma además el punto de tratamiento hospitalario (nota a)',t:'c',p:3},
+   {id:'d10b',l:'7) Diálisis peritoneal (≥6 meses o en espera de trasplante)',t:'c',p:3},
+  {id:'t1',l:'8) Fisioterapia motora, estimulación psicomotriz y/o terapia ocupacional',t:'c',p:1},
+  {id:'t2',l:'8) Logopedia de deglución o lenguaje',t:'c',p:1},
+  {id:'t3',l:'8) Fisioterapia respiratoria y/o cough assist',t:'c',p:1},
+  {id:'t4',l:'8) Terapia psicológica mantenida o seguimiento por Salud Mental',t:'c',p:1},
+  {id:'edu',l:'9) Necesidades educativas (elegir una)',t:'r',nv:true,o:[{l:'Ninguna',v:0},{l:'Adaptación curricular significativa',v:0.5},{l:'Aula específica o centro de educación especial',v:1},{l:'No puede acudir a la escuela / educación a domicilio',v:2},{l:'No puede acudir a guardería o requiere formación específica del personal',v:2}]},
+  {id:'vida',l:'10) Esperanza de vida < 1 año o fallecimiento previsible en 12 meses',t:'c',p:4},
+ ],
+ sc:(v,F)=>{
+  const adj=[];
+  let a=v.ali||0;
+  if(v.npt&&a===1){adj.push('punto de dieta especial no sumado (nutrición parenteral, nota d)');a=0;}
+  let s=(v.esp||0)+(v.med||0)+a+(v.des||0)+(v.edu||0)+(v.vent||0);
+  F.forEach(f=>{if(f.t!=='c'||!v[f.id])return;
+    if(f.id==='d10b'&&v.d10)return;
+    s+=f.p;});
+  if(v.d10&&!v.m3){s+=1;adj.push('+1 tratamiento hospitalario (hemodiálisis, nota a)');}
+  PedAdj=adj;return s;
+ },
+ in:s=>{const sc=String(s).replace('.',',');const a=PedAdj.length?' Ajustes: '+PedAdj.join('; ')+'.':'';
+  if(s>=6.5)return{lv:'high',sc:sc,lb:'PCC: paciente crónico complejo (≥ 6,5)',dt:'Cumple el punto de corte de la escala. Coordinar con su equipo habitual / enfermera gestora.'+a};
+  return{lv:'low',sc:sc,lb:'No cumple criterio de PCC (< 6,5)',dt:'Por debajo del punto de corte.'+a};},
+ info:'Versión validada (2023). Cada ítem debe haber durado o preverse que dure ≥12 meses (≥6 meses en los apartados que lo indican), salvo esperanza de vida <1 año. No aplicar durante una descompensación aguda. Los ítems y pesos de esta pantalla están transcritos de la Tabla 1 de 2023 y contrastados con ella en esta versión (ver autotest); persisten diferencias menores de redacción en algunos ítems; el Apéndice del piloto (2022) tenía 11 apartados e incluía hospitalizaciones. Sensibilidad/especificidad en validación: 96% / 97%.'
+},
+
+{id:'ross',name:'Ross (IC en lactantes)',cat:'cronico',e:'💔',d:'Insuficiencia cardíaca en lactantes',r:'0–12',c:'#059669',age:'Lactantes',
+ F:[
+  {id:'ro1',l:'🍼 Volumen por toma (oz; 1 oz ≈ 30 mL)',t:'r',o:[
+   {l:'>3,5 oz (>105 mL)',v:0},{l:'2,5–3,5 oz (75–105 mL)',v:1},{l:'<2,5 oz (<75 mL)',v:2},
+  ]},
+  {id:'ro2',l:'⏱ Tiempo por toma',t:'r',o:[
+   {l:'<40 min',v:0},{l:'>40 min',v:1},
+  ]},
+  {id:'ro3',l:'🌬️ Frecuencia respiratoria (rpm)',t:'r',o:[
+   {l:'<50',v:0},{l:'50–60',v:1},{l:'>60',v:2},
+  ]},
+  {id:'ro4',l:'💓 Frecuencia cardíaca (lpm)',t:'r',o:[
+   {l:'<160',v:0},{l:'160–170',v:1},{l:'>170',v:2},
+  ]},
+  {id:'ro5',l:'💨 Patrón respiratorio',t:'r',o:[
+   {l:'Normal',v:0},{l:'Anormal',v:1},
+  ]},
+  {id:'ro6',l:'🩸 Perfusión periférica',t:'r',o:[
+   {l:'Normal',v:0},{l:'Disminuida',v:1},
+  ]},
+  {id:'ro7',l:'🩺 Tercer ruido (S3) o retumbo diastólico',t:'r',o:[
+   {l:'Ausente',v:0},{l:'Presente',v:1},
+  ]},
+  {id:'ro8',l:'🫀 Borde hepático bajo el reborde costal derecho',t:'r',o:[
+   {l:'<2 cm',v:0},{l:'2–3 cm',v:1},{l:'>3 cm',v:2},
+  ]},
+ ],
+ sc:v=>(v.ro1||0)+(v.ro2||0)+(v.ro3||0)+(v.ro4||0)+(v.ro5||0)+(v.ro6||0)+(v.ro7||0)+(v.ro8||0),
+ in:s=>{
+  if(s<=2)return{lv:'low',sc:s,lb:'Sin IC o IC mínima',dt:'NYHA funcional I. Seguimiento cardiología pediátrica.'};
+  if(s<=6)return{lv:'medium',sc:s,lb:'IC leve',dt:'NYHA II-III. Ajuste de tratamiento diurético/IECA. Ingreso si descompensación.'};
+  if(s<=9)return{lv:'medium',sc:s,lb:'IC moderada',dt:'Valorar ingreso y ajuste del tratamiento con cardiología pediátrica.'};
+  return{lv:'high',sc:s,lb:'IC grave',dt:'NYHA III-IV. Ingreso urgente. Cardiología pediátrica urgente. Valorar UCI.'};
+ },
+ info:'Sistema de puntuación de Ross para IC en lactantes (Ross, Pediatr Cardiol 2012;33:1295, tabla 2; derivado de 41 lactantes, mediana 2,5 meses). Ítems y umbrales tomados de la tabla del artículo; solo aplica a lactantes. Bandas del artículo: 0–2 sin IC, 3–6 leve, 7–9 moderada, 10–12 grave. Los textos de actuación de cada banda no figuran en el artículo.'
+},
+
+];
+
+// ═══════════════════════════════════════════════════════════
+// MOTOR DE CÁLCULO — sin DOM. La interfaz (bloque «ui») solo llama
+// a Engine.missing / Engine.compute / Engine.summary.
+// Las funciones sc/in de cada escala (arriba) no se han modificado.
+// Acoplamiento heredado: PedCom lee `selIdx` (índice de la opción elegida, estado de la interfaz)
+// y comparte `PedAdj` entre sc e in. Engine.compute acepta `sel` para poder probarla sin interfaz.
+// ═══════════════════════════════════════════════════════════
+const N=x=>parseFloat(String(x).replace(',','.'));
+const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/^[^A-Za-z0-9ÁÉÍÓÚáéíóúñÑ¿¡(]+/,'').trim();
+let PedAdj=[];
+const UNITS=[]; // PedURG no convierte unidades
+
+const mkEngine=(N)=>({
+  missing(scale,vals){
+    const m=[];
+    scale.F.forEach(f=>{
+      if(f.opt||f.t==='c'||f.t==='s')return;
+      const v=vals[f.id];
+      if(f.t==='n'){
+        const x=N(v);
+        if(!isFinite(x)||(f.min!==undefined&&x<f.min)||(f.max!==undefined&&x>f.max))m.push(f);
+      }else if(v===undefined)m.push(f);
+    });
+    return m;
+  },
+  compute(scale,vals,sel){
+    const prev=selIdx;
+    if(sel)selIdx=sel;
+    try{
+      let sc_val;
+      if(scale.sc.length>=2) sc_val=scale.sc(vals,scale.F);
+      else sc_val=scale.sc(vals);
+      const r=scale.in.length>=2?scale.in(sc_val,vals):scale.in(sc_val);
+      if(!r)return null;
+      const disp=r.sc!==undefined?r.sc:sc_val;
+      return {sc_val,r,disp};
+    }finally{selIdx=prev;}
+  },
+  summary(scale,vals,selIdx,r,disp,fecha,ver){
+    const L=[scale.name+' — '+fecha];
+    scale.F.forEach(f=>{
+      const v=vals[f.id];
+      if(f.t==='c'){if(v)L.push('• '+plain(f.l));}
+      else if(f.t==='r'){const o=f.o[selIdx[f.id]];if(o)L.push(plain(f.l)+': '+o.l);}
+      else if(f.t==='faces'){if(v!==undefined)L.push(plain(f.l)+': '+v);}
+      else if(v!==undefined&&v!==''){L.push(plain(f.l)+': '+v+(f.unit?' '+f.unit:''));}
+    });
+    L.push('RESULTADO: '+disp+' — '+r.lb);
+    if(r.dt)L.push(r.dt);
+    L.push('(PedURG v'+ver+' · apoyo a la decisión clínica)');
+    return L.join('\n');
+  }
+});
+const Engine=mkEngine(N);
+</script>
+<script id="ui">
+// ─── FACES HANDLER ──────────────────────────────────────
+const FACES=[
+ {v:0,ico:'😊',lbl:'Sin dolor'},
+ {v:2,ico:'🙂',lbl:'Duele poco'},
+ {v:4,ico:'😐',lbl:'Duele algo'},
+ {v:6,ico:'😟',lbl:'Duele bastante'},
+ {v:8,ico:'😢',lbl:'Mucho dolor'},
+ {v:10,ico:'😭',lbl:'Dolor máximo'},
+];
+
+// ─── STATE ────────────────────────────────────────────────
+const VER='2.3.19 · 08/12/2026';
+const DISC='Herramienta de apoyo a la decisión clínica. No sustituye el juicio médico ni los protocolos del servicio. Las pautas farmacológicas (dosis) mostradas son orientativas y NO están verificadas: contrastar con ficha técnica y guía local. Las fuentes por escala se están incorporando: cuando no figura, está pendiente de verificar.';
+let cat='all',q='',scale=null,vals={},selIdx={};
+
+// ─── RENDER GRID ──────────────────────────────────────────
+function render(){
+ const list=SC.filter(s=>{
+  const mc=cat==='all'||s.cat===cat;
+  const ql=q.toLowerCase();
+  return mc&&(!ql||s.name.toLowerCase().includes(ql)||s.d.toLowerCase().includes(ql));
+ });
+ document.getElementById('cb').textContent=list.length+' escala'+(list.length!==1?'s':'');
+ if(!list.length){document.getElementById('grid').innerHTML='<div class="no-res">Sin resultados</div>';return;}
+ document.getElementById('grid').innerHTML=list.map(s=>`
+  <div class="card" onclick="open_('${s.id}')" style="--cc:${s.c}">
+   <div class="c-emoji">${s.e}</div>
+   <div class="c-name">${s.name}</div>
+   <div class="c-desc">${s.d}</div>
+   ${s.age?`<div class="c-age">${s.age}</div>`:''}
+   <div class="c-range">${s.r}</div>
+  </div>`).join('');
+}
+
+// ─── MODAL ────────────────────────────────────────────────
+function open_(id){
+ scale=SC.find(s=>s.id===id);if(!scale)return;
+ vals={};selIdx={};
+ scale.F.forEach(f=>{if(f.t==='s')vals[f.id]=f.min;});
+ document.getElementById('mt').textContent=scale.e+' '+scale.name;
+ document.getElementById('ms').textContent=scale.d;
+ const ma=document.getElementById('ma');
+ if(scale.age){ma.textContent='👶 '+scale.age;ma.style.display='inline-block';}
+ else ma.style.display='none';
+ buildBody();
+ document.getElementById('ov').classList.add('on');
+ document.body.style.overflow='hidden';
+ document.getElementById('sh').scrollTop=0;
+}
+function close_(){document.getElementById('ov').classList.remove('on');document.body.style.overflow='';scale=null;}
+document.getElementById('mc').onclick=close_;
+document.getElementById('ov').onclick=e=>{if(e.target===document.getElementById('ov'))close_();};
+
+// ─── BUILD BODY ───────────────────────────────────────────
+function buildBody(){
+ const b=document.getElementById('mb');let h='';
+ scale.F.forEach(f=>{
+  h+=`<div class="fgrp" data-f="${f.id}"><label class="flbl">${f.l}</label>`;
+  if(f.t==='r'){
+   h+=`<div class="fopts">`;
+   f.o.forEach((op,i)=>{
+    const sel=selIdx[f.id]===i?'sel':'';
+    h+=`<div class="fopt ${sel}" onclick="pick('${f.id}',${op.v},this,${i})">
+     <div class="odot"></div><span class="otxt">${op.l}</span>
+     ${f.nv?'':`<span class="oval">${op.v>0?'+'+op.v:op.v}</span>`}</div>`;
+   });
+   h+=`</div>`;
+  }else if(f.t==='c'){
+   const on=vals[f.id]?'on':'';
+   const pts=f.p>0?'+'+f.p:(f.p===0?'info':''+f.p);
+   h+=`<div class="fchk ${on}" onclick="tick('${f.id}',this)">
+    <div class="cbox">${vals[f.id]?'✓':''}</div>
+    <span class="ctxt">Sí / Presente</span>
+    ${f.nv?'':`<span class="cpts">${pts} pt</span>`}</div>`;
+  }else if(f.t==='s'){
+   const v=vals[f.id]!==undefined?vals[f.id]:f.min;
+   h+=`<div><div class="sv" id="sv_${f.id}">${v}</div>
+    <input type="range" min="${f.min}" max="${f.max}" step="${f.step||1}" value="${v}" oninput="slid('${f.id}',this.value)">
+    <div class="slbls"><span>0 – Sin dolor</span><span>10 – Máximo</span></div></div>`;
+  }else if(f.t==='n'){
+   h+=`<div class="numgrp"><input class="numinp" type="text" inputmode="decimal" autocomplete="off" placeholder="${f.ph||''}"
+    value="${vals[f.id]===undefined?'':vals[f.id]}" oninput="num('${f.id}',this.value)">
+    <span class="numunit">${f.unit||''}</span></div>`;
+  }else if(f.t==='faces'){
+   h+=`<div class="faces">`;
+   FACES.forEach(face=>{
+    const sel=vals[f.id]===face.v?'sel':'';
+    h+=`<div class="face ${sel}" onclick="pickFace('${f.id}',${face.v},this)">
+     <div class="face-ico">${face.ico}</div>
+     <div class="face-lbl">${face.lbl}</div>
+     <div class="face-val">${face.v}</div>
+    </div>`;
+   });
+   h+=`</div>`;
+  }
+  h+=`</div>`;
+ });
+ h+=`<button class="cbtn" onclick="calc()">📊 Calcular</button>`;
+ h+=`<button class="resetbtn" onclick="reset_()">↺ Reiniciar campos</button>`;
+ h+=`<div class="rbox" id="rb"></div>`;
+ if(scale.info)h+=`<div class="minfo"><p>ℹ️ ${scale.info}</p></div>`;
+ if(scale.src)h+=`<div class="src">📚 ${scale.src}</div>`;
+ h+=`<div class="disc">${DISC}<br>PedURG v${VER}</div>`;
+ b.innerHTML=h;
+}
+
+function unmiss(id){const g=document.querySelector('.fgrp[data-f="'+id+'"]');if(g)g.classList.remove('miss');}
+function pick(id,v,el,i){vals[id]=v;selIdx[id]=i;unmiss(id);el.closest('.fopts').querySelectorAll('.fopt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');clrR();}
+function tick(id,el){vals[id]=!vals[id];el.classList.toggle('on',vals[id]);el.querySelector('.cbox').textContent=vals[id]?'✓':'';clrR();}
+function slid(id,v){vals[id]=parseFloat(v);document.getElementById('sv_'+id).textContent=v;}
+function num(id,v){vals[id]=v;unmiss(id);clrR();}
+function pickFace(id,v,el){vals[id]=v;unmiss(id);el.closest('.faces').querySelectorAll('.face').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');clrR();}
+function clrR(){const r=document.getElementById('rb');if(r){r.className='rbox';r.innerHTML='';}}
+function reset_(){vals={};selIdx={};scale.F.forEach(f=>{if(f.t==='s')vals[f.id]=f.min;});buildBody();}
+
+function missing(){return Engine.missing(scale,vals);}
+function summary(r,disp){return Engine.summary(scale,vals,selIdx,r,disp,new Date().toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'}),VER);}
+let lastTxt='';
+function copyRes(btn){
+ const done=()=>{btn.textContent='✓ Copiado';setTimeout(()=>btn.textContent='📋 Copiar resultado',1800);};
+ function fb(){const t=document.createElement('textarea');t.value=lastTxt;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='No se pudo copiar';}t.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastTxt).then(done).catch(fb);}else fb();
+}
+function calc(){
+ const rb=document.getElementById('rb');
+ const miss=missing();
+ document.querySelectorAll('.fgrp.miss').forEach(g=>g.classList.remove('miss'));
+ if(miss.length){
+  miss.forEach(f=>{const g=document.querySelector('.fgrp[data-f="'+f.id+'"]');if(g)g.classList.add('miss');});
+  rb.className='rbox warn show';
+  rb.innerHTML='<div class="rlabel">⚠️ Faltan datos ('+miss.length+')</div><div class="rdetail">'+miss.map(f=>'• '+plain(f.l)).join('<br>')+'</div>';
+  const g=document.querySelector('.fgrp.miss');if(g)g.scrollIntoView({behavior:'smooth',block:'center'});
+  return;
+ }
+ const out=Engine.compute(scale,vals);
+ if(!out){rb.className='rbox warn show';rb.innerHTML='<div class="rlabel">⚠️ No se pudo calcular</div>';return;}
+ const r=out.r;
+ rb.className='rbox '+r.lv+' show';
+ const disp=out.disp;
+ lastTxt=summary(r,disp);
+ rb.innerHTML='<div class="rscore">'+disp+'</div><div class="rlabel">'+r.lb+'</div>'+(r.dt?'<div class="rdetail">'+r.dt+'</div>':'')+'<button class="copybtn" onclick="copyRes(this)">📋 Copiar resultado</button>';
+ setTimeout(()=>rb.scrollIntoView({behavior:'smooth',block:'nearest'}),120);
+}
+
+// ─── TABS & SEARCH ────────────────────────────────────────
+document.getElementById('tabs').onclick=e=>{
+ const t=e.target.closest('.tab');if(!t)return;
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+ t.classList.add('on');cat=t.dataset.c;render();
+};
+document.getElementById('si').oninput=e=>{q=e.target.value;render();};
+
+// ─── PWA ─────────────────────────────────────────────────
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js').then(reg=>{
+  reg.addEventListener('updatefound',()=>{
+   const nw=reg.installing;
+   nw.addEventListener('statechange',()=>{
+    if(nw.state==='installed'&&navigator.serviceWorker.controller){
+     const b=document.createElement('div');
+     b.style.cssText='position:fixed;bottom:calc(env(safe-area-inset-bottom)+12px);left:50%;transform:translateX(-50%);background:#064E3B;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:999;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3);white-space:nowrap';
+     b.textContent='🔄 Nueva versión disponible — Toca para actualizar';
+     b.onclick=()=>window.location.reload();
+     document.body.appendChild(b);
+    }
+   });
+  });
+ }).catch(()=>{});
+}
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault();deferredPrompt=e;
+ const btn=document.createElement('div');
+ btn.style.cssText='position:fixed;bottom:calc(env(safe-area-inset-bottom)+12px);right:14px;background:#10B981;color:#fff;padding:10px 16px;border-radius:20px;font-size:12px;font-weight:700;z-index:999;cursor:pointer;box-shadow:0 4px 16px rgba(16,185,129,.4)';
+ btn.innerHTML='📲 Instalar app';
+ btn.onclick=async()=>{deferredPrompt.prompt();const{outcome}=await deferredPrompt.userChoice;btn.remove();deferredPrompt=null;};
+ document.body.appendChild(btn);
+ window.addEventListener('appinstalled',()=>btn.remove(),{once:true});
+});
+
+// ─── INIT ─────────────────────────────────────────────────
+document.getElementById('dsc').innerHTML=DISC+'<br>PedURG v'+VER;
+render();
+</script>
+<script id="autotest">
+// ═══════════════════════════════════════════════════════════
+// AUTOTEST PedURG — casos a mano, propiedades, mutantes, referencias, semáforo.
+// No modifica SC ni Engine: los lee. Los mutantes se construyen en copias.
+// ═══════════════════════════════════════════════════════════
+const AT=(function(){
+'use strict';
+
+// ── T(nombre, ok, detalle): registra un resultado en el sumidero activo ──
+function T(nombre,ok,detalle){T.sink.push({n:nombre,ok:!!ok,d:detalle===undefined?'':String(detalle)});}
+T.sink=[];
+
+// ── Tabla de valores de referencia ─────────────────────────
+// ids: identificadores de escala de la app que cubre la fila, cuando difieren de k
+// est: 'c' = contrastado con una fuente abierta en esta verificación (la nota dice cuál y hasta dónde);
+//      'd' = derivado por cálculo propio; 's' = sin contrastar.
+// Fuentes abiertas por búsqueda web: solo se leyó el fragmento que devolvió el buscador, no el artículo completo.
+const REF=[
+ {k:'pat',esc:'TEP / PAT',val:'Normal/normal/normal = estable; solo trabajo respiratorio anormal = distrés respiratorio; apariencia + trabajo respiratorio anormales con circulación normal = fallo respiratorio; circulación anormal con trabajo respiratorio normal = shock', f:'Dieckmann RA, Brownstein D, Gausche-Hill M. Pediatr Emerg Care 2010;26(4):312-315 (PDF aportado), tabla 4', est:'c', nota:'v2.3: original abierto. La app sigue la tabla 4 completa; la combinación apariencia normal + trabajo respiratorio y circulación anormales no figura en la tabla y la app la declara «no contemplada». Los textos de actuación por patrón siguen sin fuente (ref. tep)'},
+ {k:'pat_b',esc:'TEP / PAT',val:'Combinaciones con trabajo respiratorio + circulación anormales (apariencia normal) y apariencia + trabajo respiratorio con circulación normal, y su rótulo en la app', f:'Dieckmann 2010, tabla 4 (PDF aportado)', est:'c', nota:'v2.3: corregido. Apariencia + respiratorio anormales con circulación normal = fallo respiratorio; los tres anormales = fallo cardiopulmonar; apariencia normal + respiratorio y circulación anormales = no contemplado'},
+ {k:'pews',esc:'PEWS',val:'Brighton PEWS (Monaghan 2005): comportamiento 0–3, cardiovascular 0–3, respiratorio 0–3, +2 por nebulizaciones cada 15 min, +2 por vómitos persistentes postoperatorios; máximo 13', f:'Monaghan A. Paediatr Nurs 2005;17(1):32-35 (PDF aportado), figura 1; resúmenes secundarios', est:'c', nota:'v2.3.1: original abierto: ítems y niveles 0–3 coinciden; falta en la app el flujo de O₂ de los niveles respiratorios. El artículo no da bandas de riesgo: solo «mayor de 4 o columna roja = llamar al equipo completo». v2.3.5: 5–6 pasan a nivel alto (umbral «mayor de 4» del original); las bandas ≤2 / 3–4 son propias. v2.3.6: columna roja (ítem en 3, figura 1 confirmada en el PDF) sube a nivel alto. Sin DOI en el PDF'},
+ {k:'westley',esc:'Westley (croup)',val:'Estridor 0/1/2; retracciones 0–3; entrada de aire 0–2; cianosis 0/4/5; consciencia 0 normal / 5 desorientado; total 0–17', f:'Westley CR, Cotton EK, Brooks JG. Am J Dis Child 1978;132(5):484-487 (PDF aportado), tabla 2', est:'c', nota:'v2.3: original abierto (PDF aportado): ítems y puntos coinciden. El artículo no define bandas de gravedad. Bandas ≤2 / 3–7 / ≥8: MSD 0–2, 3–7, 8–11, 12–17; PMC7149681 da 1–2, 3–8, >8; la app sigue a MSD'},
+ {k:'vesikari',esc:'Vesikari',val:'Duración de la diarrea 1–4 d:1, 5 d:2, ≥6 d:3; deposiciones máx/día 1–3:1, 4–5:2, ≥6:3; duración de vómitos 1/2/≥3 d; vómitos/día 1/2–4/≥5; temperatura ≤37,0:0, 37,1–38,4:1, 38,5–38,9:2, ≥39,0:3; deshidratación 1–5 %:2, ≥6 %:3; tratamiento rehidratación 1, hospitalización 2; máximo 20; leve <7, moderada 7–10, grave ≥11', f:'Ruuska T, Vesikari T. Scand J Infect Dis 1990;22(3):259-267 (PDF aportado), tabla II, columna de 20 puntos; anexos NCT03483116 y NCT05281094 para las bandas', est:'c', nota:'v2.3.1: original abierto: ítems y niveles de la columna de 20 puntos coinciden (la duración de los vómitos salió ilegible en la extracción del PDF). El artículo no define leve/moderada/grave: leve <7, moderada 7–10 y grave ≥11 vienen de los anexos de ensayos. Deshidratación: tabla ≥6 %, texto «≥5 %»; la app usa ≥6 %. PMID 2371542; sin DOI en el PDF'},
+ {k:'pecarn',ids:['pecarn_lt2', 'pecarn_gt2'],esc:'PECARN',val:'<2 años: alto riesgo = GCS ≤14, estado mental alterado, fractura craneal palpable; intermedio = hematoma no frontal, pérdida de consciencia ≥5 s, mecanismo grave, «no actúa con normalidad según los padres». ≥2 años: alto = GCS ≤14, estado mental alterado, signos de fractura de base; intermedio = pérdida de consciencia, vómitos, mecanismo grave, cefalea intensa', f:'Kuppermann N et al., Lancet 2009;374:1160-1170 (PDF aportado)', est:'c', nota:'v2.2: «no actúa con normalidad según los padres» pasa a riesgo intermedio; mecanismo grave y población de aplicación según la fuente'},
+ {k:'rochester',esc:'Rochester',val:'Lactante febril ≤60 días; buen aspecto; previamente sano; sin foco cutáneo, de partes blandas, óseo, articular o de oído; leucocitos >5.000 y <15.000; cayados ≤1.500; orina ≤10 leucocitos/campo; heces ≤5 leucocitos/campo si hay diarrea', f:'Dagan R et al., J Pediatr 1985;107:855-860 (PDF aportado); Jaskiewicz et al., Pediatrics 1994;94:390 (resumen); Emerg Med Clin North Am 2016 Tabla 5 (PMC5082707)', est:'c', nota:'v2.2: orina ≤10 leucocitos/campo. Dagan 1985 (<3 meses, 144/233 bajo riesgo, 1 con IBG = 0,7 %): cayados <1.500, leucocitos 5.000–15.000, orina anormal si >10/campo; no incluye criterio de heces ni de buen aspecto. La app rotula «<3 meses» (la fuente, ≤60 días) y exige solo 6 de sus 7 casillas: la de diarrea no afecta al resultado'},
+ {k:'yale',esc:'Yale (YOS)',val:'6 ítems con 1/3/5 puntos; total 6–30; normal ≤10', f:'Nigrovic et al., Pediatrics 2017;140:e20170695 (PMC5495524); descripción de ítems en fpnotebook y medicalalgorithms', est:'c', nota:'Los porcentajes del texto de la app (<3 %, ~26 %, ~92 %) y las bandas 11–15 y ≥16 no se encontraron en las fuentes abiertas'},
+ {k:'yale_b',esc:'Yale (YOS)',val:'Bandas ≤10 → riesgo <3 % y ≥16 → ~92 %', f:'McCarthy PL et al. Pediatrics 1982;70(5):802-809, doi 10.1542/peds.70.5.802, PMID 7133831 (DOI y PMID comprobados por el responsable; solo resumen); Baker 1990, Pediatrics 85:1040', est:'c', nota:'Solo el resumen: respalda ≤10 (2,7 %) y ≥16 (92,3 %). La banda 11–15 (~26 %) solo figura en la guía AEPap, que dice «11–15» y «entre 10 y 15»: límite inferior sin confirmar. PDF del artículo no disponible (acceso cerrado)'},
+ {k:'yale_m',esc:'Yale (YOS)',val:'Banda 11–15 con riesgo ~26 %', f:'fpnotebook.com (Yale Scale for Febrile Child 3 to 36 months), mdapp.co y cliniborg.com, que citan McCarthy 1982 (Pediatrics 70:802)', est:'c', nota:'Solo fuentes secundarias de calculadoras; el artículo de McCarthy no se abrió. Coinciden en 2,7 % / 26 % / 92,3 %'},
+ {k:'cds',esc:'CDS',val:'4 ítems (apariencia, ojos, mucosas, lágrimas) 0/1/2; 0 sin deshidratación; 1–4 algo; 5–8 moderada/grave', f:'Friedman JN et al. J Pediatr 2004;145(2):201-207 (PDF aportado), tabla de ítems; BMJ 2013 (PMC5776699) para las bandas', est:'c', nota:'v2.3: original abierto: los 4 ítems 0/1/2 coinciden. Las bandas 0 / 1–4 / 5–8 no figuran en Friedman 2004; vienen del BMJ 2013. La app rotula 5–8 como «grave»; la fuente, «moderada/grave». Decisión v2.2: se mantiene y se anota en pantalla'},
+ {k:'gorelick',esc:'Gorelick',val:'10 signos; ≥3 → déficit ≥5 % (S 0,87, E 0,82); ≥7 → ≥10 % (S 0,82, E 0,90); mediana de signos 1 / 5 / 8 en <5 %, 5–9 % y ≥10 %', f:'Gorelick MH, Shaw KN, Murphy KO. Pediatrics 1997;99(5):E6 (PDF aportado)', est:'c', nota:'Primaria. v2.2: la app es una versión ADAPTADA y lo declara en pantalla (signos distintos, umbral de FC, respiración por frecuencia, rótulos de banda). Las diferencias siguen existiendo respecto a la fuente'},
+ {k:'flacc',esc:'FLACC',val:'5 ítems 0–2; total 0–10; 0 relajado; 1–3 leve; 4–6 moderado; 7–10 intenso', f:'Merkel 1997 reproducido en PMC6302518 y health.gov.au (Triage QRG); SEUP, Manejo del dolor agudo en SUP (PDF aportado)', est:'c', nota:'Bandas confirmadas por SEUP. Morfina IV/SC 0,1 mg/kg dentro del rango de SEUP; v2.3.18: el texto de intenso da fentanilo intranasal 1–2 µg/kg (SEUP) en lugar de morfina intranasal'},
+ {k:'pulm',ids:['pulmscore'],esc:'Pulmonary Score',val:'3 ítems (FR por edad, sibilancias, esternocleidomastoideo), cada uno 0–3; total 0–9; leve 0–3 (SpO₂ >94 %), moderada 4–6 (91–94 %), grave 7–9 (<91 %), manda la más grave', f:'Smith SR, Baty JD, Hodge D. Acad Emerg Med 2002;9(2):99-104 (PDF aportado), tabla 2; GEMA 5.0 tablas I y II en Pellegrini J. Pediatr Integral 2021;XXV(2):67-75 (PDF aportado)', est:'c', nota:'v2.3.4: ítems y FR de Smith 2002; bandas y SpO₂ de GEMA 5.0 (Pellegrini). Errata del artículo de Pellegrini («31-35» en <6 años, puntuación 1); se mantiene 31–45 de Smith. La app no pide SpO₂ ni aplica sola la regla sibilancias=3 con ECM aumentado'},
+ {k:'tal',ids:['tal'],esc:'Tal modificada (bronquiolitis)',val:'FR por edad, sibilancias, retracciones y SpO₂, cada uno 0–3; total 0–12; la app usa leve ≤4, moderada 5–8, grave ≥9', f:'Ridao Redondo M. Pediatr Integral 2021;XXV(1):21-28 (PDF aportado), tabla IV y algoritmo; escala de Golan-Tripto I et al. Pediatr Pulmonol 2018 (original no abierto)', est:'c', nota:'v2.3.4: nueva. Fuente incoherente: tabla IV leve <5 / moderada 6–8 / grave >8 (5 sin banda), algoritmo 0–3 / 4–7 / >8 (8 sin banda). Decisión de la app: 5 y 8 como moderada. FR 70 y 60 aparecen en dos categorías: se asignan a la más alta'},
+ {k:'wdf',ids:['wooddownes'],esc:'Wood-Downes-Ferrés',val:'Total 0–14; leve 1–3; moderada 4–7; grave 8–14', f:'Ferrés Mataró J et al. An Esp Pediatr 1987;27(1):37-40, PMID 3662253 (original no abierto; tabla vista en Rivas-Juesas 2018, Allergol Immunopathol, PDF aportado; Crit Care Sci 2025;37:e20250161, suplemento 1S, que cita el original; González Caballero 2001, An Esp Pediatr; diapositiva docente); Wood DW, Downes JJ, Lecks HI. Am J Dis Child 1972;123(3):227-228, doi 10.1001/archpedi.1972.02110090097011', est:'c', nota:'v2.3.3: la app se alinea con la tabla que reproducen tres fuentes independientes y que una de ellas atribuye a Ferrés 1987: sibilancias 0–3, tiraje 0–3, entrada de aire 0–3 (tórax silente = 3), cianosis 0–1, FC 0–1 (>120 lpm), FR 0–3; total 0–14; leve 1–3, moderada 4–7, grave 8–14. Se retiran el nivel de consciencia, la cianosis de valor 4, la banda «muy grave» y el rango 0–16. El original de 1987 sigue sin abrirse. Ferrés lo publicó en crisis asmática; Rivas-Juesas lo describe como diseñado para insuficiencia respiratoria en asma grave. Pautas por banda sin fuente'},
+ {k:'ross',esc:'Ross (lactantes)',val:'8 ítems de la tabla 2: volumen por toma 0–2, tiempo por toma 0–1, FR 0–2, FC 0–2, patrón respiratorio 0–1, perfusión 0–1, S3/retumbo 0–1, hígado 0–2; 0–2 sin IC; 3–6 leve; 7–9 moderada; 10–12 grave', f:'Ross RD. Pediatr Cardiol 2012;33(8):1295-1300 (PDF aportado), tabla 2', est:'c', nota:'v2.3: ítems y umbrales de la tabla 2 del original (los de v2.2 no figuraban en ninguna tabla del artículo). Los símbolos de comparación del PDF salen corruptos al extraer el texto: «<» y «>» se leyeron por contexto numérico. Aplica a lactantes (derivado de 41, mediana 2,5 meses)'},
+ {k:'phoenix',esc:'Phoenix 2024',val:'Respiratorio 0–3; cardiovascular 0–6 (PAM por edad, vasoactivos, lactato); coagulación 0–2; neurológico 0–2; sepsis ≥2; shock = sepsis con ≥1 punto cardiovascular', f:'Schlapbach LJ et al. JAMA 2024;331(8):665-674 (PDF aportado), tabla', est:'c', nota:'v2.3: tabla comprobada contra el PDF maquetado: respiratorio, PAM por edad, vasoactivos, lactato, coagulación (máx. 2), neurológico, sepsis ≥2 y shock coinciden. El redondeo de la PAM al entero es regla de la app'},
+ {k:'gcs',ids:['gcs_ped'],esc:'GCS pediátrico',val:'Apertura ocular 4 niveles y respuesta verbal 5 niveles', f:'Teasdale G, Jennett B. Lancet 1974;2(7872):81-4, doi 10.1016/s0140-6736(74)91639-0 (PDF aportado, p. 82-83 y gráfica)', est:'c', nota:'v2.3.7: abierto. Ojos (espontánea, a la voz, al dolor, ninguna) y verbal (orientada, confusa, inapropiada, incomprensible, ninguna) coinciden. La adaptación verbal pediátrica (<5 años) no figura en el artículo'},
+ {k:'gcs_m',ids:['gcs_ped'],esc:'GCS pediátrico',val:'Motor con 6 niveles numerados 6–1 (retirada 4 y flexión anormal 3 separadas), ojos 4–1, verbal 5–1; total 3–15', f:'Teasdale G, Jennett B. Acta Neurochir 1976;34(1-4):45-55 (PDF aportado), figura 1', est:'c', nota:'v2.3.8: abierto. La numeración y el total 3–15 coinciden con la figura 1. Hay que saber que el artículo es de adultos con traumatismo craneal y no incluye la adaptación pediátrica. En 1974 el motor tenía 5 niveles y no había números'},
+ {k:'gcs_p',ids:['gcs_ped'],esc:'GCS pediátrico',val:'Verbal (arrullos/balbuceo 5, irritable/llora 4, llora al dolor 3, gime al dolor 2) y motor (movimiento espontáneo normal 6, retirada al tacto 5) para niños sin lenguaje', f:'Holmes JF et al. Acad Emerg Med 2005;12(9):814-819 (PDF aportado), tabla 2, que reproduce James HE, Pediatr Ann 1986;15:16-22; capítulo de James y Trauner 1985 (no abierto)', est:'c', nota:'v2.3.13: opciones alineadas con la tabla 2 de Holmes (aplicada a ≤2 años). Corregidas las etiquetas «llanto consolable» y «llanto persistente por dolor» y la regla «llanto fuerte = verbal 5», que contradecía la fuente. La aplicación a <5 años no tiene fuente (Reilly 1988 usa otra escala)'},
+ {k:'gcs_b',esc:'GCS pediátrico',val:'Bandas 13–15 leve, 9–12 moderado, ≤8 grave', f:'NICE NG232, Head injury: assessment and early management, 2023 (PDF aportado), definiciones de la escala', est:'c', nota:'v2.3.15: contrastado. NICE define el TCE leve 13–15, moderado 9–12 y grave ≤8 y recomienda la versión pediátrica en niños sin lenguaje. Aplicarlas fuera del trauma no tiene fuente. Hasta v2.3.13 eran 14–15 / 9–13 / ≤8'},
+ {k:'nexus',ids:['nexus_ped'],esc:'NEXUS pediátrico',val:'5 criterios: sensibilidad en línea media, intoxicación, alerta, déficit neurológico focal, lesión distractora dolorosa; criterio no evaluable = no bajo riesgo', f:'Viccellio P et al., Pediatrics 2001;108(2) (PDF aportado); Hoffman JR et al., N Engl J Med 2000', est:'c', nota:'v2.2: rango de edad y sensibilidad corregidos en el texto (100 %, IC95 % 87,8–100; sin lesiones en <2 años). La app añade un 6.º ítem, coherente con tratar lo no evaluable como positivo'},
+ {k:'tep',esc:'TEP',val:'Texto de acciones por patrón', f:'Fernández Arribas JL. SEUP, Protocolos de urgencias de pediatría, 4.ª ed., 2024: «Aproximación y estabilización inicial… TEP. ABCDE»; Velasco Zúñiga R. «Shock» (PDF aportados); Topjian AA et al. Circulation 2020;142(suppl 2):S469-S523 (AHA); ERC 2021 Paediatric Life Support (PDF aportados)', est:'c', nota:'v2.3.17: contrastado. Los textos son coherentes con SEUP 2024, aunque más escuetos. v2.3.18: el texto de shock descompensado se amplió con acceso IV/IO ≤5 min, bolos 10–20 mL/kg ≤20 min e inotrópico precoz (SEUP 2024) y RCP con FC <60/min y mala perfusión (ERC 2021). Dificultad respiratoria: SEUP indica oxígeno a alta concentración con reservorio y titular a SpO₂ 94–98%'},
+ {k:'avpu',esc:'AVPU',val:'Equivalencia AVPU–GCS en niños: <5 años V 14, P 8; ≥5 años V 13, P 11 (medianas)', f:'Nuttall AGL, Paton KM, Kemp AM. BMJ Open 2018;8:e023216, doi 10.1136/bmjopen-2018-023216 (PDF aportado, texto completo, tabla 4)', est:'c', nota:'v2.3.12: texto completo abierto. Medianas coinciden con la app. «V ≈13, P ≈8» procede de adultos (Kelly, intoxicaciones; McNarry, neurocirugía): en niños depende de la edad. Hoffmann 2016 (V 12, P 8,5) y Raman (V 11, P 6) solo por la tabla 4 de Nuttall. Las pautas de actuación por nivel no tienen fuente'},
+ {k:'wongbaker',esc:'Wong-Baker',val:'6 caras 0,2,4,6,8,10 (conversión a 0–10); bandas: 0 sin dolor, 2 leve, 4–6 moderado, 8–10 intenso', f:'Wong DL, Baker CM. Pediatr Nurs 1988;14(1):9-17, PMID 3344163 (PDF aportado); Miró J et al. Eur J Pain 2016;20:130; instrucciones oficiales Wong-Baker FACES Foundation (PDF aportado); bandas: SEUP, algoritmo «Manejo del dolor agudo en SUP» (PDF aportado)', est:'c', nota:'v2.3.18: contrastado. Bandas de SEUP para estas caras (0 sin dolor, 2 leve, 4–6 moderado, 8–10 intenso). De v2.3.14 a v2.3.17 se usaron las de Tsze 2018 (FPS-R), que daban «sin dolor» a la cara 2. Las instrucciones oficiales de Wong-Baker confirman la conversión 0–10 y describen la cara 2 como «duele un poco». Original abierto: 6 caras de 0 a 5; la app usa la conversión 0–10 (la usa Miró 2016). Estudio con niños de 3 a 18 años; el límite de 12 de la app no figura. Sin DOI en el original'},
+ {k:'eva_ped',esc:'EVA/NRS',val:'0–10; bandas 0–1 sin dolor, 2–5 leve, 6–7 moderado, 8–10 intenso', f:'Tsze DS, Hirschfeld G, Dayan PS. J Pediatr 2022;240:192-198, doi 10.1016/j.jpeds.2021.08.071 (PDF aportado)', est:'c', nota:'v2.3.14: bandas de Tsze 2022 (escala numérica verbal, 6–17 años, n=548, un centro); la app las aplica sin límite de edad inferior (≥8 años). Hasta v2.3.13 eran las convencionales 0 / 1–3 / 4–6 / 7–10, asignadas arbitrariamente según los propios autores'},
+ {k:'analg_pcm',ids:['wongbaker','eva_ped'],esc:'Wong-Baker y EVA',val:'Paracetamol 15 mg/kg', f:'Lalana Josa MP et al. Guía de dosificación y recomendaciones en pediatría para atención primaria, AGAPap/SPAR, 2022 (PDF aportado), pág. 38', est:'c', nota:'Contrastado: 60 mg/kg/día, 1 toma cada 6 h = 15 mg/kg por toma (10 kg: 150 mg)'},
+ {k:'analg_ibu',ids:['wongbaker','eva_ped'],esc:'Wong-Baker y EVA',val:'Ibuprofeno 7–10 mg/kg por toma cada 6–8 h (máx. 30 mg/kg/día)', f:'AGAPap/SPAR 2022 (PDF aportado), pág. 36', est:'c', nota:'v2.3.16: contrastado. La guía da 20–30 mg/kg/día cada 6–8 h y no en <3 meses. Hasta v2.3.15: 10 mg/kg sin intervalo ni máximo'},
+ {k:'analg_op',ids:['wongbaker','eva_ped','flacc'],esc:'Dolor intenso',val:'Morfina 0,1 mg/kg IV/SC y fentanilo intranasal 1,5 µg/kg', f:'SEUP, Manejo del dolor agudo en SUP (PDF aportado), tabla de analgésicos para dolor intenso', est:'c', nota:'Dentro de rango: morfina IV 0,05–0,1 y SC 0,1–0,2 mg/kg; fentanilo IN 1–2 µg/kg en >10 kg (máx. 100 µg o 3 µg/kg). La app no da dosis máximas'},
+ {k:'analg_fent_in',ids:['flacc'],esc:'FLACC',val:'Fentanilo intranasal 1–2 µg/kg (>10 kg; máx. 100 µg o 3 µg/kg)', f:'SEUP, Manejo del dolor agudo en SUP (PDF aportado)', est:'c', nota:'v2.3.18: sustituye a la morfina intranasal 0,1–0,2 mg/kg, que SEUP no incluye'},
+ {k:'pedcom',esc:'PedCom',val:'Ítems y pesos de la Tabla 1 (2023); corte ≥6,5', f:'Godoy-Molina E et al., An Pediatr 2023;99(4):271-275, Tabla 1 (PDF español e inglés aportados)', est:'c', nota:'Puntos y corte coinciden en todos los ítems. v2.2: aplicadas las reglas de la Tabla 1 (filas separadas en el apartado 4, notas a y d) y tres textos. Persisten diferencias menores de redacción en otros ítems (p. ej. estimuladores, sondaje vesical)'}
+];
+
+// ── Utilidades ─────────────────────────────────────────────
+const close=(a,b,t)=>Math.abs(a-b)<=(t===undefined?1e-9:t);
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const RK={low:0,medium:1,high:2,info:1};
+const fmt=x=>typeof x==='number'?String(Math.round(x*1e6)/1e6):String(x);
+
+// sel: índice de la opción elegida en cada radio (PedCom lo lee). Se guarda como propiedad no enumerable
+// para no contaminar Object.values(vals), que usan varias escalas.
+const FACEV=[0,2,4,6,8,10];
+function withSel(v,sel){Object.defineProperty(v,'__s',{value:sel,enumerable:false,configurable:true});return v;}
+function AS(s,v){ // índices de opción para un conjunto de entradas
+  const base=v&&v.__s?v.__s:{},out={};
+  s.F.forEach(f=>{
+    if(f.t!=='r'||v[f.id]===undefined)return;
+    const b=base[f.id];
+    if(b!==undefined&&f.o[b]&&f.o[b].v===v[f.id])out[f.id]=b;
+    else{const i=f.o.findIndex(o=>o.v===v[f.id]);if(i>=0)out[f.id]=i;}
+  });
+  return out;
+}
+const WE=e=>({missing:e.missing,summary:e.summary,compute:(s,v,sel)=>e.compute(s,v,sel||AS(s,v))});
+function randVals(s,R){
+  const v={},sel={};
+  s.F.forEach(f=>{
+    if(f.t==='r'){const i=Math.floor(R()*f.o.length);v[f.id]=f.o[i].v;sel[f.id]=i;}
+    else if(f.t==='c')v[f.id]=R()<0.5;
+    else if(f.t==='n'){const lo=f.min!==undefined?f.min:0,hi=f.max!==undefined?f.max:300;v[f.id]=String(Math.round((lo+R()*(hi-lo))*10)/10);}
+    else if(f.t==='s'){const lo=f.min||0,hi=f.max||10;v[f.id]=Math.round(lo+R()*(hi-lo));}
+    else if(f.t==='faces'){v[f.id]=FACEV[Math.floor(R()*FACEV.length)];}
+  });
+  return withSel(v,sel);
+}
+function extremeVals(s,dir){ // dir=+1: cada campo en su valor que más suma; -1: el que menos
+  const v={},sel={};
+  s.F.forEach(f=>{
+    if(f.t==='r'){const vs=f.o.map(o=>o.v),t=dir>0?Math.max.apply(null,vs):Math.min.apply(null,vs);v[f.id]=t;sel[f.id]=vs.lastIndexOf(t);}
+    else if(f.t==='c'){const p=f.p===undefined?1:f.p;v[f.id]=dir>0?p>0:p<0;}
+    else if(f.t==='n'){const lo=f.min!==undefined?f.min:0,hi=f.max!==undefined?f.max:300,nd=dir*(NDIR[s.id+'.'+f.id]||1);v[f.id]=String(nd>0?hi:lo);}
+    else if(f.t==='s'){v[f.id]=dir>0?f.max:f.min;}
+    else if(f.t==='faces'){v[f.id]=dir>0?10:0;}
+  });
+  return withSel(v,sel);
+}
+
+// Dirección esperada por campo numérico (PedURG no tiene campos numéricos de tipo 'n')
+const NDIR={'phoenix.map':-1}; // más PAM = menos puntos
+// Campos 'r' cuyo valor no ordena la puntuación
+const RSKIP={'tep.t1':'patrón (se interpreta por combinación)','tep.t2':'patrón','tep.t3':'patrón','phoenix.ageg':'grupo de edad: elige la fila de la tabla de PAM, no puntúa por sí mismo'};
+// Escalas cuyo nivel de riesgo tiene forma de U (ninguna en PedURG)
+const USHAPE={};
+// Escalas cuyo sc/in comparten variables que no son entradas (PedAdj) y leen selIdx
+const COUPLED={pedcom:1};
+// Hallazgos conocidos: las pruebas con estas claves comparan la app con la fuente y hoy NO coinciden.
+// Se muestran como «H» (hallazgo abierto), no como fallo de cálculo.
+const KN={}; // sin entradas: los niveles y rangos alineados con la fuente ya coinciden; los hallazgos abiertos restantes son pruebas X/H propias
+
+// ── Valores por opción (radio) y puntos por casilla (checkbox) copiados de la fuente, en el orden de la app ──
+const OVT=[],CPT=[],MXT=[];
+function OV(id,f,vs,ref){OVT.push({id:id,f:f,vs:vs,ref:ref});}
+function CP(id,o,ref){CPT.push({id:id,o:o,ref:ref});}
+function MX(id,o,ref){MXT.push({id:id,o:o,ref:ref});}
+// PEWS Brighton (Monaghan 2005): 0–3 por categoría
+['beh','cv','resp'].forEach(f=>OV('pews',f,[0,1,2,3],'pews'));
+// Westley 1978
+OV('westley','str',[0,1,2],'westley');OV('westley','ret',[0,1,2,3],'westley');OV('westley','air',[0,1,2],'westley');OV('westley','cya',[0,4,5],'westley');OV('westley','con',[0,5],'westley');
+// Vesikari (anexos NCT): v1 diarrea días, v2 deposiciones/día, v4 vómitos días, v5 vómitos/día, v6 temperatura, v7 deshidratación (0,2,3), v8 tratamiento (0,1,2); v3 (carácter) no existe en la fuente y se quitó en v2.2
+OV('vesikari','v1',[1,2,3],'vesikari');OV('vesikari','v2',[1,2,3],'vesikari');OV('vesikari','v4',[0,1,2,3],'vesikari');OV('vesikari','v5',[0,1,2,3],'vesikari');OV('vesikari','v6',[0,1,2,3],'vesikari');OV('vesikari','v7',[0,2,3],'vesikari');OV('vesikari','v8',[0,1,2],'vesikari');
+// CDS, FLACC, Yale, Ross (lactantes), Pulmonary Score
+['c1','c2','c3','c4'].forEach(f=>OV('cds',f,[0,1,2],'cds'));
+['f','l','a','c','co'].forEach(f=>OV('flacc',f,[0,1,2],'flacc'));
+['y1','y2','y3','y4','y5','y6'].forEach(f=>OV('yale',f,[1,3,5],'yale'));
+// Ross, lactantes (Ross 2012, tabla 2): volumen/toma 0-2, tiempo/toma 0-1, FR 0-2, FC 0-2, patrón respiratorio 0-1, perfusión 0-1, S3 0-1, hígado 0-2
+[['ro1',[0,1,2]],['ro2',[0,1]],['ro3',[0,1,2]],['ro4',[0,1,2]],['ro5',[0,1]],['ro6',[0,1]],['ro7',[0,1]],['ro8',[0,1,2]]].forEach(p=>OV('ross',p[0],p[1],'ross'));
+OV('tal','fr',[0,1,2,3],'tal');OV('tal','sib',[0,1,2,3],'tal');OV('tal','ret',[0,1,2,3],'tal');OV('tal','sat',[0,1,2,3],'tal');
+OV('tep','t1',[0,1],'pat');OV('tep','t2',[0,1],'pat');OV('tep','t3',[0,1],'pat');
+OV('avpu','av',[4,3,2,1],'avpu');
+OV('phoenix','ageg',[0,1,2,3,4,5],'phoenix');
+OV('pulmscore','fr',[0,1,2,3],'pulm');OV('pulmscore','sib',[0,1,2,3],'pulm');OV('pulmscore','mus',[0,1,2,3],'pulm');
+// GCS (Teasdale 1974)
+OV('gcs_ped','eye',[4,3,2,1],'gcs');OV('gcs_ped','vrb',[5,4,3,2,1],'gcs');OV('gcs_ped','mot',[6,5,4,3,2,1],'gcs');
+OV('pedcom','esp',[0,1,2],'pedcom');OV('pedcom','med',[0,1,2],'pedcom');OV('pedcom','ali',[0,1,2,3],'pedcom');OV('pedcom','vent',[0,3,4],'pedcom');OV('pedcom','des',[0,1,2,3],'pedcom');OV('pedcom','edu',[0,0.5,1,2,2],'pedcom');
+CP('pedcom',{m1:1,m2:1,m3:1,m4:2,npt:4,r1:1,r2:1,r3:1,tq:3,vis:1,aud:1,d1:1,d2:1,d3:1,d4:1,d5:1,d6:1,d7:1,d8:1,d9:1,d10:3,d10b:3,t1:1,t2:1,t3:1,t4:1,vida:4},'pedcom');
+// Phoenix 2024: puntos por opción y por casilla (Tabla del consenso, JAMA 2024)
+OV('phoenix','res',[0,1,2,3],'phoenix');OV('phoenix','vaso',[0,1,2],'phoenix');OV('phoenix','neu',[0,1,2],'phoenix');
+CP('phoenix',{co1:1,co2:1,co3:1,co4:1},'phoenix');
+
+// ── Casos resueltos a mano ─────────────────────────────────
+// H(escala, entradas, esperado, cálculo escrito, clave REF, índices elegidos (sel), conocido)
+const HAND=[];
+const TXT=[]; // pruebas de texto/estructura contra la fuente: [nombre, fn(by)→{ok,d}]; las 'H' son hallazgos
+function X(n,fn){TXT.push([n,fn]);}
+function H(id,vals,exp,calc,ref,sel,known){HAND.push({id,vals,exp,calc,ref:ref||null,sel:sel||null,known:!!known});}
+const ALLT=(ids)=>{const o={};ids.forEach(i=>o[i]=true);return o;};
+const BP=a=>({bp1:a[0],bp2:a[1],bp3:a[2],bp4:a[3],bp5:a[4],bp6:a[5],bp7:a[6],bp8:a[7],bp9:a[8],bp10:a[9]});
+
+// TEP / PAT (apariencia t1, trabajo respiratorio t2, circulación t3; 1 = anormal)
+H('tep',{t1:0,t2:0,t3:0},{xb:0,sc:'ESTABLE',lv:'low'},'normal / normal / normal = estable','pat');
+H('tep',{t1:0,t2:1,t3:0},{xb:2,sc:'DIF. RESPIRATORIA',lv:'medium'},'solo trabajo respiratorio anormal = distrés respiratorio','pat');
+H('tep',{t1:1,t2:1,t3:0},{xb:6,sc:'FALLO RESP.',lv:'high'},'apariencia + trabajo respiratorio anormales, circulación normal = fallo respiratorio (tabla 4)','pat');
+H('tep',{t1:0,t2:0,t3:1},{xb:1,sc:'SHOCK COMP.',lv:'high'},'solo circulación anormal = shock compensado (tabla 4)','pat');
+H('tep',{t1:1,t2:0,t3:1},{xb:5,sc:'SHOCK DESCOMP.',lv:'high'},'apariencia + circulación anormales, trabajo respiratorio normal = shock descompensado (tabla 4)','pat');
+H('tep',{t1:1,t2:0,t3:0},{xb:4,sc:'DISFUNCIÓN SNC',lv:'medium'},'solo apariencia anormal = disfunción SNC / metabólica','pat');
+H('tep',{t1:1,t2:1,t3:1},{xb:7,sc:'FALLO CARD.-PULM.',lv:'high'},'los tres anormales = fallo cardiopulmonar (tabla 4)','pat');
+H('tep',{t1:0,t2:1,t3:1},{xb:3,sc:'NO CONTEMPLADO',lv:'high'},'apariencia normal + trabajo respiratorio y circulación anormales: combinación ausente de la tabla 4; la app la declara no contemplada','pat');
+// PEWS Brighton (Monaghan 2005): el original no da bandas; solo «mayor de 4 o columna roja = llamar al equipo completo». La app rotula 5–6 como riesgo elevado (no máximo): se deja abierto.
+H('pews',{beh:2,cv:2,resp:1},{sc:5,lv:'high'},'5 puntos (>4) = llamar al equipo médico completo en el original; la app lo muestra en nivel alto (desde v2.3.5)','pews');
+X('A · PEWS declara que las bandas son propias y recoge la regla del original (>4)',by=>{const s=by('pews');const r=s.in(5,{});const ok=/propias de la app/.test(s.info)&&/mayor de 4/.test(r.dt)&&/v2\.3\.5/.test(s.info)&&/v2\.3\.6/.test(s.info);return{ok:ok,d:ok?'':'falta el aviso de bandas propias o la regla del original'};});
+// PEWS
+H('pews',{beh:0,cv:0,resp:0},{sc:0,lv:'low'},'0+0+0 = 0','pews');
+H('pews',{beh:3,cv:3,resp:3,neb:true,vom:true},{sc:13,lv:'high'},'máximo de la fuente: 3+3+3+2+2 = 13 (nebulizaciones cada 15 min y vómitos postoperatorios)','pews');
+H('pews',{beh:2,cv:0,resp:0},{sc:2,lv:'low'},'2 = bajo riesgo (la fuente MDCalc escala desde ≥3)','pews');
+H('pews',{beh:3,cv:0,resp:0},{sc:3,lv:'high',lb:'Columna roja — Actuar'},'3 en comportamiento = columna roja → llamar al equipo completo (Monaghan 2005, fig. 1)','pews');
+H('pews',{beh:1,cv:1,resp:1},{sc:3,lv:'medium',lb:'Riesgo moderado — Vigilar'},'1+1+1 = 3 sin columna roja → moderado','pews');
+H('pews',{beh:0,cv:3,resp:0},{sc:3,lv:'high'},'3 en cardiovascular = columna roja','pews');
+H('pews',{beh:0,cv:0,resp:3},{sc:3,lv:'high'},'3 en respiratorio = columna roja','pews');
+H('pews',{beh:3,cv:0,resp:0,neb:true},{sc:5,lv:'high',lb:'Riesgo elevado — Actuar'},'columna roja con total 5: sin rótulo añadido (ya es alto por >4)','pews');
+H('pews',{beh:2,cv:2,resp:0},{sc:4,lv:'medium',lb:'Riesgo moderado — Vigilar'},'2+2 = 4 (límite de «vigilar»)','pews');
+H('pews',{beh:1,cv:1,resp:1,neb:true},{sc:5,lv:'high',lb:'Riesgo elevado — Actuar'},'1+1+1+2 (nebulizaciones) = 5','pews');
+H('pews',{beh:2,cv:2,resp:2},{sc:6,lv:'high',lb:'Riesgo elevado — Actuar'},'2+2+2 = 6 (límite de «actuar»)','pews');
+H('pews',{beh:3,cv:2,resp:2},{sc:7,lv:'high',lb:'Riesgo ALTO — Urgencia'},'3+2+2 = 7 (primer valor ALTO de la app)','pews');
+H('pews',{beh:2,cv:2,resp:2,vom:true},{sc:8,lv:'high'},'2+2+2+2 = 8','pews');
+// GCS pediátrico (sumas; bandas sin contrastar)
+H('gcs_ped',{eye:4,vrb:5,mot:6},{sc:15,lv:'low'},'4+5+6 = 15','gcs');
+H('gcs_ped',{eye:3,vrb:5,mot:6},{sc:14,lv:'low'},'3+5+6 = 14 → leve (13–15)','gcs_b');
+H('gcs_ped',{eye:3,vrb:4,mot:6},{sc:13,lv:'low',lb:'TCE Leve / Alerta'},'3+4+6 = 13 → leve (Holmes 2005: leve ≥13)','gcs_b');
+H('gcs_ped',{eye:3,vrb:3,mot:6},{sc:12,lv:'medium',lb:'TCE Moderado'},'3+3+6 = 12 → moderado (9–12)','gcs_b');
+H('gcs_ped',{eye:2,vrb:2,mot:5},{sc:9,lv:'medium'},'2+2+5 = 9 (límite inferior moderado de la app)','gcs_b');
+H('gcs_ped',{eye:2,vrb:2,mot:4},{sc:8,lv:'high'},'2+2+4 = 8','gcs_b');
+H('gcs_ped',{eye:1,vrb:1,mot:1},{sc:3,lv:'high'},'1+1+1 = 3','gcs');
+// AVPU
+H('avpu',{av:4},{sc:'A',lv:'low'},'A','avpu');H('avpu',{av:3},{sc:'V',lv:'medium'},'V','avpu');H('avpu',{av:2},{sc:'P',lv:'high'},'P','avpu');H('avpu',{av:1},{sc:'U',lv:'high'},'U','avpu');
+// Phoenix 2024 (sepsis pediátrica). Puntos de la Tabla del consenso (JAMA 2024;331:665): respiratorio 0–3, cardiovascular 0–6 (PAM por edad 0–2, vasoactivos 0–2, lactato 0–2), coagulación 0–2, neurológico 0–2; sepsis ≥2; shock = sepsis con ≥1 punto cardiovascular
+const PHX_MAP=[[17,30],[25,38],[31,43],[32,44],[36,48],[38,51]];
+const PHX0={res:0,ageg:3,vaso:0,neu:0};
+H('phoenix',{...PHX0},{sc:0,lv:'low',lb:'No cumple criterios Phoenix (<2 puntos)'},'todo 0 = 0 puntos','phoenix');
+H('phoenix',{...PHX0,res:1},{sc:1,lv:'low'},'solo respiratorio 1 = 1 (<2: no cumple)','phoenix');
+H('phoenix',{...PHX0,res:1,neu:1},{sc:2,lv:'high',lb:'Criterios Phoenix: SEPSIS PEDIÁTRICA'},'respiratorio 1 + GCS ≤10 (1) = 2 → sepsis, sin punto cardiovascular','phoenix');
+H('phoenix',{...PHX0,map:'40',vaso:1},{sc:2,lv:'high',lb:'Criterios Phoenix: SHOCK SÉPTICO'},'2–<5 años, PAM 40 (32–44 → 1) + un vasoactivo (1) = 2 con punto cardiovascular → shock','phoenix');
+H('phoenix',{...PHX0,co1:true,co2:true},{sc:2,lv:'high',lb:'Criterios Phoenix: SEPSIS PEDIÁTRICA'},'plaquetas <100 + INR >1,3 = 2 de coagulación, sin cardiovascular → sepsis, no shock','phoenix');
+H('phoenix',{...PHX0,res:1,lac:'5'},{sc:2,lv:'high',lb:'Criterios Phoenix: SHOCK SÉPTICO'},'respiratorio 1 + lactato 5 (1) = 2 con punto cardiovascular → shock','phoenix');
+H('phoenix',{...PHX0,co1:true,co2:true,co3:true,co4:true},{sc:2,lv:'high'},'cuatro alteraciones de coagulación: máximo 2 puntos','phoenix');
+H('phoenix',{...PHX0,co3:true},{sc:1,lv:'low'},'una alteración de coagulación = 1','phoenix');
+H('phoenix',{...PHX0,co1:true},{sc:1,lv:'low'},'plaquetas <100 sola = 1','phoenix');
+H('phoenix',{...PHX0,co2:true},{sc:1,lv:'low'},'INR >1,3 solo = 1','phoenix');
+H('phoenix',{...PHX0,co4:true},{sc:1,lv:'low'},'una alteración de coagulación (cuarta casilla) sola = 1','phoenix');
+H('phoenix',{...PHX0,neu:2},{sc:2,lv:'high'},'pupilas fijas bilaterales = 2','phoenix');
+H('phoenix',{...PHX0,vaso:2},{sc:2,lv:'high',lb:'Criterios Phoenix: SHOCK SÉPTICO'},'dos o más vasoactivos = 2 → shock','phoenix');
+H('phoenix',{res:3,ageg:0,map:'10',vaso:2,lac:'11',co1:true,co2:true,neu:2},{sc:13,lv:'high',lb:'Criterios Phoenix: SHOCK SÉPTICO'},'máximo: 3 + (2+2+2) + 2 + 2 = 13','phoenix');
+H('phoenix',{...PHX0,lac:'4,9'},{sc:0,lv:'low'},'lactato 4,9 (coma decimal) = 0','phoenix');
+H('phoenix',{...PHX0,lac:'10,9'},{sc:1,lv:'low'},'lactato 10,9 = 1','phoenix');
+H('phoenix',{...PHX0,lac:'11'},{sc:2,lv:'high'},'lactato 11 = 2','phoenix');
+H('phoenix',{...PHX0,map:'30,4',ageg:0},{sc:1,lv:'low'},'PAM 30,4 en <1 mes → se redondea a 30 (17–30 → 1) · el redondeo es regla de la app','phoenix (redondeo: regla de la app)');
+H('phoenix',{...PHX0,map:'30,6',ageg:0},{sc:0,lv:'low'},'PAM 30,6 en <1 mes → se redondea a 31 (fuera de 17–30 → 0) · el redondeo es regla de la app','phoenix (redondeo: regla de la app)');
+H('phoenix',{...PHX0,map:'',lac:''},{sc:0,lv:'low'},'PAM y lactato vacíos = no puntúan (variable no medida)','phoenix');
+H('phoenix',{...PHX0,res:1,neu:1,lac:'4,9'},{sc:2,lv:'high',lb:'Criterios Phoenix: SEPSIS PEDIÁTRICA'},'lactato 4,9 no da punto cardiovascular: 2 puntos respiratorio+neurológico → sepsis, no shock','phoenix');
+H('phoenix',{...PHX0,res:1,neu:1,lac:'11'},{sc:4,lv:'high',lb:'Criterios Phoenix: SHOCK SÉPTICO'},'lactato 11 (2) + respiratorio 1 + GCS ≤10 1 = 4 con punto cardiovascular → shock','phoenix');
+PHX_MAP.forEach((r,g)=>{
+  const names=['<1 mes','1–11 meses','1 a <2 años','2 a <5 años','5 a <12 años','12–17 años'];
+  // con 2 puntos ya aportados por respiratorio y neurológico, el punto de PAM decide entre sepsis y shock
+  [[r[0]-1,'SHOCK'],[r[0],'SHOCK'],[r[1],'SHOCK'],[r[1]+1,'SEPSIS']].forEach(p=>H('phoenix',{...PHX0,res:1,neu:1,ageg:g,map:String(p[0])},{lb:'Criterios Phoenix: '+(p[1]==='SHOCK'?'SHOCK SÉPTICO':'SEPSIS PEDIÁTRICA')},names[g]+': PAM '+p[0]+' con 2 puntos de otro origen → '+p[1].toLowerCase()+(p[1]==='SHOCK'?' (PAM puntúa)':' (PAM fuera de rango, no puntúa)'),'phoenix'));
+});
+PHX_MAP.forEach((r,g)=>{
+  const names=['<1 mes','1–11 meses','1 a <2 años','2 a <5 años','5 a <12 años','12–17 años'];
+  H('phoenix',{...PHX0,ageg:g,map:String(r[0]-1)},{sc:2},names[g]+': PAM '+(r[0]-1)+' < '+r[0]+' = 2','phoenix');
+  H('phoenix',{...PHX0,ageg:g,map:String(r[0])},{sc:1},names[g]+': PAM '+r[0]+' (límite inferior del tramo '+r[0]+'–'+r[1]+') = 1','phoenix');
+  H('phoenix',{...PHX0,ageg:g,map:String(r[1])},{sc:1},names[g]+': PAM '+r[1]+' (límite superior del tramo) = 1','phoenix');
+  H('phoenix',{...PHX0,ageg:g,map:String(r[1]+1)},{sc:0},names[g]+': PAM '+(r[1]+1)+' > '+r[1]+' = 0','phoenix');
+});
+// Rochester
+H('rochester',ALLT(['r1','r2','r3','r4','r5','r6']),{sc:'BAJO RIESGO',lv:'low'},'las seis primeras casillas = bajo riesgo','rochester');
+H('rochester',ALLT(['r1','r2','r3','r4','r5']),{sc:'ALTO RIESGO',lv:'high'},'falta la sexta (orina) = alto riesgo','rochester');
+H('rochester',ALLT(['r2','r3','r4','r5','r6']),{sc:'ALTO RIESGO',lv:'high'},'falta la primera (buen estado) = alto riesgo','rochester');
+H('rochester',ALLT(['r1','r2','r3','r4','r5','r6','r7']),{sc:'BAJO RIESGO',lv:'low'},'las siete = bajo riesgo','rochester');
+// Yale (suma de seis ítems impares: siempre par)
+H('yale',{y1:1,y2:1,y3:1,y4:1,y5:1,y6:1},{sc:6,lv:'low'},'6×1 = 6','yale');
+H('yale',{y1:3,y2:3,y3:1,y4:1,y5:1,y6:1},{sc:10,lv:'low'},'3+3+1+1+1+1 = 10 (normal ≤10, Nigrovic 2017)','yale');
+H('yale',{y1:3,y2:3,y3:3,y4:1,y5:1,y6:1},{sc:12,lv:'medium'},'3+3+3+1+1+1 = 12 (banda 11–15 sin fuente)','yale_m');
+H('yale',{y1:5,y2:5,y3:1,y4:1,y5:3,y6:1},{sc:16,lv:'high'},'5+5+1+1+3+1 = 16 → alto (≥16; McCarthy 1982, solo resumen)','yale_b');
+H('yale',{y1:5,y2:5,y3:5,y4:5,y5:5,y6:5},{sc:30,lv:'high'},'6×5 = 30','yale');
+// Gorelick (cuenta de casillas)
+H('gorelick',ALLT(['g1','g2']),{sc:2,lv:'low'},'2 signos = <5 % (Gorelick)','gorelick');
+H('gorelick',ALLT(['g1','g2','g3']),{sc:3,lv:'medium'},'3 signos = 5–9 %','gorelick');
+H('gorelick',ALLT(['g1','g2','g3','g4','g5','g6']),{sc:6,lv:'medium'},'6 signos = 5–9 %','gorelick');
+H('gorelick',ALLT(['g1','g2','g3','g4','g5','g6','g7']),{sc:7,lv:'high'},'7 signos = grave (≥7 de 10: deficiencia ≥10 %, Gorelick 1997)','gorelick');
+H('gorelick',ALLT(['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10']),{sc:10,lv:'high'},'10 signos = 10','gorelick');
+// Vesikari (v1 diarrea días 1/2/3, v2 deposiciones/día 1/2/3, v4 vómitos días, v5 vómitos/día, v6 temperatura, v7 deshidratación 0/2/3, v8 tratamiento 0/1/2)
+H('vesikari',{v1:3,v2:3,v4:3,v5:3,v6:3,v7:3,v8:2},{sc:20,lv:'high'},'máximo de la fuente: 3+3+3+3+3+3+2 = 20','vesikari');
+H('vesikari',{v1:1,v2:1,v4:0,v5:0,v6:0,v7:0,v8:0},{sc:2,lb:'GEA leve',lv:'low'},'1+1 = 2 → leve','vesikari');
+H('vesikari',{v1:3,v2:3,v4:0,v5:0,v6:0,v7:0,v8:0},{sc:6,lb:'GEA leve',lv:'low'},'3+3 = 6 → leve (<7 en la fuente)','vesikari');
+H('vesikari',{v1:3,v2:3,v4:1,v5:0,v6:0,v7:0,v8:0},{sc:7,lb:'GEA moderada',lv:'medium'},'3+3+1 = 7 → moderada (7–10)','vesikari');
+H('vesikari',{v1:3,v2:3,v4:3,v5:1,v6:0,v7:0,v8:0},{sc:10,lb:'GEA moderada',lv:'medium'},'3+3+3+1 = 10 → moderada (7–10)','vesikari');
+H('vesikari',{v1:3,v2:3,v4:3,v5:2,v6:0,v7:0,v8:0},{sc:11,lv:'high'},'3+3+3+2 = 11 → grave (≥11)','vesikari');
+H('vesikari',{v1:1,v2:1,v4:0,v5:0,v6:1,v7:2,v8:1},{sc:6,lv:'low'},'1+1+1+2+1 = 6 (deshidratación 1–5 % = 2; rehidratación = 1) → leve','vesikari');
+// Pulmonary Score (bandas de la app: ≤3, 4–6, ≥7; la fuente abierta no las da)
+H('pulmscore',{fr:0,sib:0,mus:0},{sc:0,lv:'low'},'0','pulm');
+H('pulmscore',{fr:1,sib:1,mus:1},{sc:3,lv:'low'},'1+1+1 = 3 (límite leve de la app)','pulm');
+H('pulmscore',{fr:1,sib:2,mus:1},{sc:4,lv:'medium'},'1+2+1 = 4','pulm');
+H('pulmscore',{fr:2,sib:2,mus:2},{sc:6,lv:'medium'},'2+2+2 = 6 (límite moderado de la app)','pulm');
+H('pulmscore',{fr:2,sib:2,mus:3},{sc:7,lv:'high'},'2+2+3 = 7 (primer valor grave de la app)','pulm');
+H('pulmscore',{fr:2,sib:3,mus:3},{sc:8,lv:'high'},'2+3+3 = 8','pulm');
+H('pulmscore',{fr:3,sib:3,mus:3},{sc:9,lv:'high'},'máximo de la fuente: 3+3+3 = 9','pulm');
+H('pulmscore',{fr:1,sib:1,mus:1},{sc:3,lv:'low',lb:'Crisis leve'},'GEMA 5.0: 0–3 leve','pulm');
+H('pulmscore',{fr:2,sib:1,mus:1},{sc:4,lv:'medium',lb:'Crisis moderada'},'GEMA 5.0: 4 = primera moderada','pulm');
+// Tal modificada (Ridao 2021, tabla IV)
+H('tal',{fr:0,sib:0,ret:0,sat:0},{sc:0,lv:'low'},'0','tal');
+H('tal',{fr:1,sib:1,ret:1,sat:1},{sc:4,lv:'low',lb:'Bronquiolitis leve'},'1+1+1+1 = 4 → leve (<5 de la tabla IV)','tal');
+H('tal',{fr:2,sib:1,ret:1,sat:1},{sc:5,lv:'medium',lb:'Bronquiolitis moderada'},'5 = hueco de la fuente; decisión de la app: moderada','tal');
+H('tal',{fr:2,sib:2,ret:1,sat:1},{sc:6,lv:'medium'},'6 → moderada (tabla IV)','tal');
+H('tal',{fr:2,sib:2,ret:2,sat:2},{sc:8,lv:'medium'},'8 = moderada (la tabla dice 6–8)','tal');
+H('tal',{fr:3,sib:2,ret:2,sat:2},{sc:9,lv:'high',lb:'Bronquiolitis grave'},'9 → grave (>8)','tal');
+H('tal',{fr:3,sib:3,ret:3,sat:3},{sc:12,lv:'high'},'máximo 12','tal');
+// Westley
+H('westley',{str:0,ret:0,air:0,cya:0,con:0},{sc:0,lv:'low'},'0','westley');
+H('westley',{str:2,ret:0,air:0,cya:0,con:0},{sc:2,lv:'low'},'estridor en reposo = 2 → leve (MSD 0–2)','westley');
+H('westley',{str:1,ret:2,air:0,cya:0,con:0},{sc:3,lv:'medium'},'1+2 = 3 → moderado (MSD 3–7)','westley');
+H('westley',{str:2,ret:3,air:2,cya:0,con:0},{sc:7,lv:'medium'},'2+3+2 = 7 → moderado','westley');
+H('westley',{str:0,ret:3,air:1,cya:4,con:0},{sc:8,lv:'high'},'3+1+4 = 8 → grave (MSD 8–11)','westley');
+H('westley',{str:2,ret:3,air:2,cya:5,con:5},{sc:17,lv:'high'},'máximo: 2+3+2+5+5 = 17','westley');
+H('westley',{str:0,ret:0,air:0,cya:0,con:5},{sc:5,lv:'medium'},'solo consciencia alterada (5) = 5; la banda leve de la app (≤2) no la contempla: 5 → moderado','westley');
+// Wood-Downes-Ferrés (bandas de la fuente secundaria: 1–3 leve, 4–7 moderada, 8–14 grave)
+// Wood-Downes-Ferrés (Ferrés 1987 vía Rivas-Juesas 2018, Crit Care Sci 2025 y González Caballero 2001): 1–3 leve, 4–7 moderada, 8–14 grave
+[['sib',[0,1,2,3]],['ret',[0,1,2,3]],['ent',[0,1,2,3]],['cya',[0,1]],['fc',[0,1]],['fr',[0,1,2,3]]].forEach(p=>OV('wooddownes',p[0],p[1],'wdf'));
+H('wooddownes',{sib:0,ret:0,ent:0,cya:0,fc:0,fr:0},{sc:0,lv:'low'},'0','wdf');
+H('wooddownes',{sib:1,ret:1,ent:1,cya:0,fc:0,fr:0},{sc:3,lv:'low',lb:'Leve'},'1+1+1 = 3 → leve','wdf');
+H('wooddownes',{sib:1,ret:1,ent:1,cya:0,fc:0,fr:1},{sc:4,lv:'medium',lb:'Moderado'},'4 → moderada','wdf');
+H('wooddownes',{sib:3,ret:3,ent:0,cya:0,fc:0,fr:0},{sc:6,lv:'medium'},'3+3 = 6 → moderada','wdf');
+H('wooddownes',{sib:3,ret:3,ent:1,cya:0,fc:0,fr:0},{sc:7,lv:'medium',lb:'Moderado'},'3+3+1 = 7 → moderada (4–7)','wdf');
+H('wooddownes',{sib:3,ret:3,ent:2,cya:0,fc:0,fr:0},{sc:8,lv:'high',lb:'Grave'},'3+3+2 = 8 → grave (8–14)','wdf');
+H('wooddownes',{sib:3,ret:3,ent:3,cya:1,fc:1,fr:3},{sc:14,lv:'high',lb:'Grave'},'máximo: 3+3+3+1+1+3 = 14 → grave','wdf');
+H('wooddownes',{sib:0,ret:0,ent:0,cya:1,fc:1,fr:0},{sc:2,lv:'low'},'cianosis + FC>120 = 2 (ambos puntúan 1)','wdf');
+// PECARN
+H('pecarn_lt2',{},{sc:'TC no indicada',lv:'low'},'ninguna casilla = bajo riesgo','pecarn');
+H('pecarn_lt2',{ph3:true},{sc:'TC indicada',lv:'high'},'fractura palpable = alto riesgo','pecarn');
+H('pecarn_lt2',{pm1:true},{sc:'Observar',lv:'medium'},'hematoma no frontal = intermedio','pecarn');
+H('pecarn_lt2',{pm2:true},{sc:'Observar',lv:'medium'},'pérdida de consciencia ≥5 s = intermedio','pecarn');
+H('pecarn_lt2',{pm4:true},{sc:'Observar',lv:'medium'},'no actúa con normalidad según los padres = intermedio (Kuppermann 2009)','pecarn');
+H('pecarn_lt2',{ph1:true},{sc:'TC indicada',lv:'high'},'GCS <15 = alto riesgo','pecarn');
+H('pecarn_lt2',{pm3:true,ph2:true},{sc:'TC indicada',lv:'high'},'alto riesgo + intermedio = alto (prevalece)','pecarn');
+H('pecarn_gt2',{},{sc:'TC no indicada',lv:'low'},'ninguna casilla = bajo riesgo','pecarn');
+H('pecarn_gt2',{ph3:true},{sc:'TC indicada',lv:'high'},'signos de fractura de base = alto riesgo','pecarn');
+H('pecarn_gt2',{pm2:true},{sc:'Observar',lv:'medium'},'vómitos = intermedio','pecarn');
+H('pecarn_gt2',{pm4:true},{sc:'Observar',lv:'medium'},'cefalea intensa = intermedio','pecarn');
+// NEXUS
+H('nexus_ped',{},{sc:'Clearance',lv:'low'},'0 criterios = clearance','nexus');
+H('nexus_ped',{n1:true},{sc:'1 criterio',lv:'high'},'1 criterio = imagen','nexus');
+H('nexus_ped',{n1:true,n2:true},{sc:'2 criterios',lv:'high'},'2 criterios = «2 criterios»','nexus');
+// CDS
+H('cds',{c1:0,c2:0,c3:0,c4:0},{sc:0,lv:'low'},'0 = sin deshidratación','cds');
+H('cds',{c1:1,c2:0,c3:0,c4:0},{sc:1,lv:'medium'},'1 = algo de deshidratación','cds');
+H('cds',{c1:1,c2:1,c3:1,c4:1},{sc:4,lv:'medium'},'4 = algo de deshidratación (1–4)','cds');
+H('cds',{c1:2,c2:1,c3:1,c4:1},{sc:5,lv:'high'},'5 = moderada/grave (5–8)','cds');
+H('cds',{c1:2,c2:2,c3:2,c4:2},{sc:8,lv:'high'},'8','cds');
+// FLACC
+H('flacc',{f:0,l:0,a:0,c:0,co:0},{sc:0,lv:'low',lb:'Sin dolor'},'0 relajado','flacc');
+H('flacc',{f:1,l:1,a:1,c:0,co:0},{sc:3,lv:'low',lb:'Dolor leve'},'3 = leve (1–3)','flacc');
+H('flacc',{f:1,l:1,a:1,c:1,co:0},{sc:4,lv:'medium'},'4 = moderado (4–6)','flacc');
+H('flacc',{f:2,l:2,a:2,c:0,co:0},{sc:6,lv:'medium'},'6 = moderado','flacc');
+H('flacc',{f:2,l:2,a:2,c:1,co:0},{sc:7,lv:'high'},'7 = intenso (7–10)','flacc');
+H('flacc',{f:2,l:2,a:2,c:2,co:2},{sc:10,lv:'high'},'10','flacc');
+// Wong-Baker y EVA (bandas sin contrastar)
+[[0,'low','Sin dolor — Cara 0'],[2,'low','Dolor leve'],[4,'medium','Dolor moderado'],[6,'medium','Dolor moderado'],[8,'high','Dolor intenso-máximo'],[10,'high','Dolor intenso-máximo']].forEach(p=>H('wongbaker',{wb:p[0]},{sc:p[0],lv:p[1],lb:p[2]},'cara '+p[0]+' (SEUP: 0 sin dolor, 2 leve, 4–6 moderado, 8–10 intenso)','wongbaker'));
+[[0,'low','Sin dolor'],[1,'low','Sin dolor'],[2,'low','Dolor leve'],[5,'low','Dolor leve'],[6,'medium','Dolor moderado'],[7,'medium','Dolor moderado'],[8,'high','Dolor intenso'],[10,'high','Dolor intenso']].forEach(p=>H('eva_ped',{n:p[0]},{sc:p[0],lv:p[1],lb:p[2]},'valor '+p[0]+' (Tsze 2022: 0–1 / 2–5 / 6–7 / 8–10)','eva_ped'));
+// PedCom — Tabla 1 de Godoy-Molina 2023 (PDF aportado). Casos a mano con la tabla. «sel» ya no influye en el cálculo (v2.2); se conserva en la firma de H
+const PC0={esp:0,med:0,ali:0,des:0,edu:0,vent:0},PS0={esp:0,med:0,ali:0,des:0,edu:0,vent:0};
+H('pedcom',{...PC0},{xb:0,sc:'0',lv:'low'},'todo 0 = 0','pedcom',PS0);
+H('pedcom',{...PC0,esp:2,med:2,ali:2},{xb:6,sc:'6',lv:'low'},'2+2+2 = 6 < 6,5','pedcom',{...PS0,esp:2,med:2,ali:2});
+H('pedcom',{...PC0,esp:2,med:2,ali:2,edu:0.5},{xb:6.5,sc:'6,5',lv:'high',lb:'PCC: paciente crónico complejo (≥ 6,5)'},'2+2+2+0,5 = 6,5 ≥ 6,5 (coma decimal en pantalla)','pedcom',{...PS0,esp:2,med:2,ali:2,edu:1});
+H('pedcom',{...PC0,npt:true,vida:true},{xb:8,lv:'high'},'nutrición parenteral 4 + esperanza de vida <1 año 4 = 8','pedcom',PS0);
+H('pedcom',{...PC0,esp:1,med:1,ali:1,des:1,t1:true,t2:true},{xb:6,lv:'low'},'Tabla 1: 1+1+1+1+1+1 = 6 < 6,5','pedcom',{...PS0,esp:1,med:1,ali:1,des:1});
+H('pedcom',{...PC0,esp:1,med:1,ali:1,des:1,t1:true,t2:true,edu:0.5},{xb:6.5,lv:'high'},'Tabla 1: 6 + adaptación curricular 0,5 = 6,5 → PCC','pedcom',{...PS0,esp:1,med:1,ali:1,des:1,edu:1});
+H('pedcom',{...PC0,m1:true,m2:true,m3:true,m4:true,vis:true},{xb:6,lv:'low'},'Tabla 1: bomba sc 1 + intratecal 1 + hospitalaria 1 + IV domiciliaria 2 + visual 1 = 6','pedcom',PS0);
+H('pedcom',{...PC0,m1:true,m2:true,m3:true,m4:true,vis:true,aud:true},{xb:7,lv:'high'},'Tabla 1: 6 + prótesis auditiva 1 = 7 → PCC','pedcom',PS0);
+H('pedcom',{...PC0,esp:2,des:3,edu:2},{xb:7,lv:'high'},'Tabla 1: 2+3+2 (educación a domicilio) = 7 → PCC','pedcom',{...PS0,esp:2,des:3,edu:3});
+H('pedcom',{...PC0,d1:true,d2:true,d3:true,d4:true,d5:true,d6:true,d7:true,d8:true,d9:true},{xb:9,lv:'high'},'Tabla 1: nueve dispositivos de 1 punto = 9','pedcom',PS0);
+H('pedcom',{...PC0,d10:true,m3:true,t1:true,t2:true,t3:true},{xb:7,lv:'high'},'Tabla 1: hemodiálisis 3 + hospitalaria 1 (ya marcada, no se duplica) + tres terapias de 1 = 7','pedcom',PS0);
+// Respiratorio (apartado 4): filas separadas, sin exclusiones salvo las que declara la tabla (v2.2)
+H('pedcom',{...PC0,tq:true,r1:true,r2:true},{xb:5},'Tabla 1: traqueostomía 3 + monitorización 1 + aspiración 1 = 5','pedcom',PS0);
+H('pedcom',{...PC0,vent:3,r1:true,r2:true},{xb:5},'Tabla 1: ventilación que permite desconexiones 3 + monitorización 1 + aspiración 1 = 5','pedcom',{...PS0,vent:1});
+H('pedcom',{...PC0,vent:4,r1:true,r2:true},{xb:6},'Tabla 1: ventilación que no permite desconexiones 4 + monitorización 1 + aspiración 1 = 6','pedcom',{...PS0,vent:2});
+H('pedcom',{...PC0,tq:true,vent:3},{xb:6},'Tabla 1, lectura literal: traqueostomía 3 + ventilación con desconexiones 3 = 6 (la tabla no declara excluyentes estas filas)','pedcom',{...PS0,vent:1});
+H('pedcom',{...PC0,r3:true},{xb:1,lv:'low'},'oxígeno-dependencia = 1','pedcom',PS0);
+// Notas a y d
+H('pedcom',{...PC0,d10:true},{xb:4,dtHas:['+1 tratamiento hospitalario (hemodiálisis, nota a)']},'Tabla 1, nota a: hemodiálisis 3 + tratamiento hospitalario 1 = 4','pedcom',PS0);
+H('pedcom',{...PC0,d10b:true},{xb:3},'diálisis peritoneal = 3 (la nota a nombra solo la hemodiálisis)','pedcom',PS0);
+H('pedcom',{...PC0,d10:true,d10b:true},{xb:4},'hemodiálisis y diálisis peritoneal marcadas a la vez: una sola fila de 3 (+1 hospitalaria) = 4','pedcom (regla de la app: una sola fila en la fuente)',PS0);
+H('pedcom',{...PC0,ali:1,npt:true},{xb:4,dtHas:['dieta especial no sumado']},'Tabla 1, nota d: con nutrición parenteral no se suma el punto de alimentación especial → 4','pedcom',{...PS0,ali:1});
+H('pedcom',{...PC0,ali:2,npt:true},{xb:6},'Tabla 1, nota d: nutrición parenteral 4 + enteral con posibilidad de fraccionar 2 (nutrición mixta) = 6','pedcom',{...PS0,ali:2});
+H('pedcom',{...PC0,ali:1},{xb:1},'dieta adaptada sin parenteral = 1','pedcom',{...PS0,ali:1});
+X('A · pedcom · d1 · texto = fuente (marcapasos y/o desfibrilador implantable)',by=>{const f=by('pedcom').F.find(x=>x.id==='d1');return{ok:!/valvular/i.test(f.l)&&/desfibrilador/i.test(f.l),d:'Tabla 1 de 2023: «Marcapasos y/o desfibrilador implantable»; la app: «'+f.l+'»'};});
+X('A · pedcom · med · definición de uso crónico = fuente (sin «≥3 días/semana»)',by=>{const f=by('pedcom').F.find(x=>x.id==='med');return{ok:!/3 días/.test(f.l),d:'la Tabla 1 no define «≥3 días/semana»: «'+f.l+'»'};});
+X('A · pedcom · t1 · texto = fuente (fisioterapia motora, estimulación psicomotriz, TO)',by=>{const f=by('pedcom').F.find(x=>x.id==='t1');return{ok:!/atención temprana/i.test(f.l)&&/estimulación psicomotriz/i.test(f.l),d:'la fuente dice «estimulación psicomotriz»; la app: «'+f.l+'»'};});
+X('A · pedcom · traqueostomía y ventilación puntúan por separado (filas separadas en la Tabla 1)',by=>{const s=by('pedcom'),tq=s.F.find(x=>x.id==='tq'),v=s.F.find(x=>x.id==='vent');return{ok:!!tq&&tq.t==='c'&&tq.p===3&&!!v&&!v.o.some(o=>/traqueostom/i.test(o.l)),d:'la Tabla 1 lista traqueostomía y ventilación en filas separadas; la app debe tener casilla propia para la traqueostomía (3) y la ventilación sin esa opción'};});
+X('A · pedcom · las etiquetas de monitorización y aspiración no declaran exclusiones que la tabla no tiene',by=>{const s=by('pedcom'),a=s.F.find(x=>x.id==='r1').l,b=s.F.find(x=>x.id==='r2').l;return{ok:!/no se suma/i.test(a)&&!/no se suma/i.test(b),d:'«'+a+'» / «'+b+'»'};});
+// NEXUS pediátrico — Viccellio 2001 (PDF aportado)
+X('A · nexus_ped · rango de edad = fuente (cautela <9 años, lactantes <2 años sin lesiones)',by=>{const s=by('nexus_ped');return{ok:!/cualquier edad/i.test(s.age),d:'la app declara «'+s.age+'»; Viccellio 2001: 0–8 años solo 4 lesiones, ninguna en <2 años (88 niños); IC95 % de la sensibilidad 87,8–100 %'};});
+X('A · nexus_ped · sensibilidad en el texto = fuente pediátrica (100 %, IC95 % 87,8–100 %)',by=>{const s=by('nexus_ped');return{ok:!/~99\s*%/.test(s.info),d:'la app dice «Sensibilidad ~99%» (la cifra de la población general, 99,02 %); en niños fue 100 % con IC95 % 87,8–100 %'};});
+
+// ── Documentos originales aportados (08/12/2026): Dagan 1985, Kuppermann 2009, Rodríguez-Martínez 2018, Jauregui 2014
+X('A · pecarn_lt2 · «no actúa con normalidad según los padres» = riesgo intermedio en la fuente',by=>{const s=by('pecarn_lt2'),f=s.F.find(x=>x.id==='ph1'),g=s.F.find(x=>x.id==='pm4');return{ok:!/familiares|padres/i.test(f.l)&&!!g&&/padres/i.test(g.l)&&/INTERMEDIO/.test(g.l),d:'la app lo incluye en ALTO riesgo (TC urgente); Kuppermann 2009 lo clasifica con el riesgo intermedio (observación o TC): «'+f.l+'»'};});
+X('A · pecarn_lt2/gt2 · población de aplicación = fuente (TCE <24 h, GCS 14–15, sin mecanismo trivial)',by=>{const a=by('pecarn_lt2').info,b=by('pecarn_gt2').info;return{ok:!/pérdida de consciencia, amnesia o desorientación/i.test(a),d:'la app restringe a TCE «con pérdida de consciencia, amnesia o desorientación»; Kuppermann 2009 incluyó a todos los menores de 18 años con TCE en <24 h y GCS 14–15, salvo mecanismo trivial (caída a nivel del suelo o choque con objeto fijo) sin otros signos que abrasiones/laceraciones'};});
+X('A · pecarn_lt2/gt2 · definición de mecanismo grave = fuente',by=>{const a=by('pecarn_lt2').F.find(x=>x.id==='pm3').l,b=by('pecarn_gt2').F.find(x=>x.id==='pm3').l;return{ok:/eyecci|vuelco/i.test(a)&&/eyecci|vuelco/i.test(b)&&/peat|ciclista/i.test(a),d:'Kuppermann 2009: accidente de tráfico con eyección, muerte de otro pasajero o vuelco; peatón o ciclista sin casco atropellado; caída >0,9 m (<2 años) o >1,5 m (≥2); objeto de alto impacto. La app escribe «MVC» sin esas condiciones y en <2 años no menciona peatón/ciclista: «'+a+'» / «'+b+'»'};});
+X('A · rochester · r6 · umbral de leucocitos en orina = fuente (anormal si >10 por campo)',by=>{const f=by('rochester').F.find(x=>x.id==='r6');return{ok:/≤\s*10/.test(f.l)&&!/<\s*10/.test(f.l),d:'Dagan 1985: anormal si >10 leucocitos/campo (10 es normal); la app: «'+f.l+'»'};});
+// Gorelick: la app es una versión ADAPTADA y lo declara en pantalla; las pruebas comprueban que cada diferencia con la fuente (Gorelick 1997) consta en el texto
+X('A · gorelick · la pantalla declara que es una versión adaptada',by=>{const s=by('gorelick');return{ok:/ADAPTADA/.test(s.info)&&/ADAPTADA/.test(s.d),d:'d: «'+s.d+'»'};});
+X('A · gorelick · diferencia declarada: fontanela (la app) y pulso radial (la fuente)',by=>{const s=by('gorelick');const l=s.F.map(f=>f.l).join(' | ');return{ok:/fontanela/i.test(l)&&!/puls/i.test(l)&&/fontanela/i.test(s.info)&&/pulso/i.test(s.info),d:'la app tiene fontanela y no tiene pulso: debe constar en el texto'};});
+X('A · gorelick · diferencia declarada: respiración por frecuencia (la app) y por patrón (la fuente)',by=>{const s=by('gorelick'),f=s.F.find(x=>x.id==='g6');return{ok:/taquipnea|rpm/i.test(f.l)&&/patrón|calidad de la respiración/i.test(s.info),d:'«'+f.l+'»'};});
+X('A · gorelick · diferencia declarada: umbral de frecuencia cardiaca (150 y 120 en la app; 150 en la fuente)',by=>{const s=by('gorelick'),f=s.F.find(x=>x.id==='g5');return{ok:/120/.test(f.l)&&/150/.test(s.info)&&/120/.test(s.info),d:'«'+f.l+'»'};});
+X('A · gorelick · diferencia declarada: rótulos de banda (5–10 % y >10 % en la app; 5–9 % y ≥10 % en la fuente)',by=>{const s=by('gorelick');return{ok:/5–10 %/.test(s.info)&&/≥10 %/.test(s.info),d:'info: «'+s.info.slice(0,120)+'…»'};});
+// Anotaciones de límites de la fuente en el propio texto de pantalla
+X('A · cds · la nota sobre «moderada/grave» de la fuente consta en el texto',by=>{const s=by('cds');return{ok:/moderada\/grave/.test(s.info),d:'info: «'+s.info+'»'};});
+X('A · wooddownes · declara que el original de 1987 no se abrió y rango 0–14',by=>{const s=by('wooddownes');return{ok:/no se ha abierto/.test(s.info)&&s.r==='0–14',d:'r: «'+s.r+'»'};});
+X('A · Tal modificada declara la incoherencia de la fuente y la decisión de la app',by=>{const i=by('tal').info||'';const ok=/la puntuación 5 queda sin banda/.test(i)&&/queda sin banda el 8/.test(i)&&/Decisión de la app/.test(i);return{ok:ok,d:ok?'':'falta el aviso de bandas incoherentes'};});
+X('A · Pulmonary Score cita GEMA 5.0 con SpO₂ y no dice que las bandas sean propias',by=>{const i=by('pulmscore').info||'';const ok=/GEMA 5\.0/.test(i)&&/91–94%/.test(i)&&!/son de la app/.test(i);return{ok:ok,d:ok?'':'nota desactualizada'};});
+X('A · Yale · bandas en los límites ≤10 / 11–15 / ≥16 (in directa)',by=>{const s=by('yale');const l=[10,11,15,16].map(n=>s.in(n,{}).lv).join(',');return{ok:l==='low,medium,medium,high',d:'niveles en 10,11,15,16: '+l+' (esperado low,medium,medium,high)'};});
+X('A · Wong-Baker · bandas en los límites 0/1, 3/4 y 7/8 (in directa; SEUP)',by=>{const s=by('wongbaker');const l=[0,1,3,4,5,7,8].map(n=>s.in(n,{}).lb).join('|');return{ok:l==='Sin dolor — Cara 0|Dolor leve|Dolor leve|Dolor moderado|Dolor moderado|Dolor moderado|Dolor intenso-máximo',d:l};});
+X('A · TEP · shock compensado y fallo cardiopulmonar siguen la AHA 2020 (bolos 10–20 mL/kg con reevaluación; RCP si FC <60 con mala perfusión)',by=>{const s=by('tep');const a=s.in(0,{t1:0,t2:0,t3:1}).dt,b=s.in(0,{t1:1,t2:1,t3:1}).dt;const ok=/10–20 mL\/kg/.test(a)&&/reevaluando/.test(a)&&!/20 mL\/kg\. /.test(a.replace('10–20 mL/kg',''))&&/FC es <60/.test(b)&&/mala perfusión/.test(b);return{ok:ok,d:ok?'':'textos de actuación no alineados con la AHA 2020'};});
+X('A · AVPU declara la equivalencia con GCS por edad y su origen adulto',by=>{const s=by('avpu');const v=s.in(3,{}).dt,p=s.in(2,{}).dt,i=s.info||'';const ok=/14 \(<5 años\) o 13/.test(v)&&/8 \(<5 años\) u 11/.test(p)&&/adultos/.test(i)&&/texto completo/.test(i)&&/RIC 13–15/.test(i);return{ok:ok,d:ok?'':'texto de AVPU desactualizado'};});
+X('A · Wong-Baker declara que 0–10 es conversión del original 0–5',by=>{const i=by('wongbaker').info||'';const ok=/0 a 5/.test(i)&&/conversión a 0–10/.test(i)&&/3 a 18/.test(i);return{ok:ok,d:ok?'':'falta el aviso de la conversión 0–5 → 0–10 o de la edad'};});
+X('A · sin fuente · TEP, GCS (bandas), AVPU, Wong-Baker y EVA lo declaran en pantalla',by=>{const bad=['gcs_ped','avpu'].filter(id=>!/no están contrastad|Sin fuente contrastada|no se han verificado/i.test(by(id).info||''));return{ok:!bad.length,d:'sin aviso: '+bad.join(', ')};});
+X('A · GCS cita NICE NG232 para las bandas y declara la extensión a <5 años sin fuente',by=>{const i=by('gcs_ped').info||'';const ok=/NICE NG232/.test(i)&&/13–15/.test(i)&&/9–12/.test(i)&&/menores de 5 años/.test(i);return{ok:ok,d:ok?'':'falta la cita de NICE o el aviso de <5 años'};});
+X('A · dolor: pautas declaran paracetamol e ibuprofeno AGAPap y opioides dentro del rango SEUP',by=>{const bad=['wongbaker','eva_ped'].filter(id=>{const i=by(id).info||'';return !(/AGAPap/.test(i)&&/60 mg\/kg\/día/.test(i)&&/20–30 mg\/kg\/día/.test(i)&&/SEUP/.test(i)&&/1–2 µg\/kg/.test(i));});return{ok:!bad.length,d:'faltan notas en: '+bad.join(', ')};});
+X('A · TEP cita SEUP 2024 y ERC 2021 para los demás textos',by=>{const i=by('tep').info||'';const ok=/SEUP 2024/.test(i)&&/ERC 2021/.test(i)&&/ y, en el shock sin respuesta a líquidos, inotrópicos/.test(i);return{ok:ok,d:ok?'':'falta la cita de SEUP o ERC'};});
+X('A · ibuprofeno 7–10 mg/kg por toma cada 6–8 h con máximo 30 mg/kg/día (AGAPap) en las pantallas de dolor',by=>{const re=/7–10 mg\/kg por toma cada 6–8 h \(máx\. 30 mg\/kg\/día/;const d=[by('wongbaker').in(4).dt,by('wongbaker').in(6).dt,by('eva_ped').in(3).dt,by('flacc').in(5).dt];const bad=d.filter(x=>!re.test(x)||/ibuprofeno 10 mg\/kg/i.test(x));return{ok:!bad.length,d:'sin la pauta nueva: '+bad.join(' | ')};});
+X('A · TEP shock descompensado: acceso IV/IO, bolos 10–20 mL/kg, inotrópico precoz y RCP con FC <60 (SEUP 2024, ERC 2021)',by=>{const d=by('tep').in(0,{t1:1,t2:0,t3:1}).dt;const ok=/IV\/IO/.test(d)&&/10–20 mL\/kg/.test(d)&&/adrenalina/.test(d)&&/noradrenalina/.test(d)&&/FC es <60/.test(d);return{ok:ok,d:ok?'':'texto de shock descompensado incompleto'};});
+X('A · FLACC intenso: fentanilo intranasal 1–2 µg/kg y sin morfina intranasal',by=>{const d=by('flacc').in(8,{}).dt;const ok=/fentanilo intranasal 1–2 µg\/kg/.test(d)&&!/intranasal 0.1–0.2/.test(d);return{ok:ok,d:d};});
+X('A · qSOFA pediátrico, Alvarado y Barthel ya no están en la app',by=>{const bad=['qsofa_ped','bishop','barthel_ped'].filter(id=>by(id));return{ok:!bad.length,d:'siguen: '+bad.join(', ')};});
+// Ross, lactantes (Ross 2012, tabla 2; bandas 0–2, 3–6, 7–9, 10–12)
+H('ross',{ro1:0,ro2:0,ro3:0,ro4:0,ro5:0,ro6:0,ro7:0,ro8:0},{sc:0,lv:'low'},'0 = sin IC','ross');
+H('ross',{ro1:1,ro2:1,ro3:0,ro4:0,ro5:0,ro6:0,ro7:0,ro8:0},{sc:2,lv:'low'},'2 = sin IC','ross');
+H('ross',{ro1:1,ro2:1,ro3:1,ro4:0,ro5:0,ro6:0,ro7:0,ro8:0},{sc:3,lv:'medium',lb:'IC leve'},'3 = leve','ross');
+H('ross',{ro1:2,ro2:0,ro3:2,ro4:2,ro5:0,ro6:0,ro7:0,ro8:0},{sc:6,lv:'medium',lb:'IC leve'},'6 = leve','ross');
+H('ross',{ro1:2,ro2:0,ro3:2,ro4:2,ro5:1,ro6:0,ro7:0,ro8:0},{sc:7,lv:'medium',lb:'IC moderada'},'7 = moderada (7–9)','ross');
+H('ross',{ro1:2,ro2:0,ro3:2,ro4:2,ro5:1,ro6:1,ro7:1,ro8:0},{sc:9,lv:'medium',lb:'IC moderada'},'9 = moderada (7–9)','ross');
+H('ross',{ro1:2,ro2:0,ro3:2,ro4:2,ro5:1,ro6:1,ro7:0,ro8:2},{sc:10,lv:'high',lb:'IC grave'},'10 = grave (10–12)','ross');
+H('ross',{ro1:2,ro2:1,ro3:2,ro4:2,ro5:1,ro6:1,ro7:1,ro8:2},{sc:12,lv:'high',lb:'IC grave'},'12 = máximo, grave','ross');
+// Entradas fuera de rango / datos faltantes (Engine.missing)
+const MISS=[
+ ['gcs_ped',{eye:4,vrb:5},'mot','motor sin elegir'],
+ ['gcs_ped',{eye:4,vrb:5,mot:6},null,'completo'],
+ ['pews',{beh:0,cv:0},'resp','respiratorio sin elegir'],
+ ['pews',{beh:0,cv:0,resp:0},null,'las casillas no son obligatorias'],
+ ['tep',{t1:0,t2:0},'t3','circulación sin elegir'],
+ ['wongbaker',{},'wb','cara sin elegir'],
+ ['wongbaker',{wb:0},null,'cara 0 = válida (no se confunde con «sin elegir»)'],
+ ['vesikari',{},'v1,v2,v4,v5,v6,v7,v8','ningún ítem elegido'],
+ ['eva_ped',{},null,'el deslizador (tipo s) no se exige: la interfaz lo inicializa a 0'],
+ ['phoenix',{res:0,ageg:0,vaso:0,neu:0},null,'PAM, lactato y coagulación son opcionales (variable no medida = 0)'],
+ ['phoenix',{res:0,ageg:0,vaso:0},'neu','neurológico sin elegir'],
+ ['phoenix',{ageg:0,vaso:0,neu:0},'res','respiratorio sin elegir'],
+ ['avpu',{},'av','estado de consciencia sin elegir'],
+ ['pedcom',{},'esp,med,ali,vent,des,edu','seis radios sin elegir']
+];
+
+// ── Instantánea de comportamiento (NO es validación) ───────
+// Hash de las salidas de cada escala sobre un conjunto fijo de entradas, calculado con v2.12 (= v2.13).
+// Detecta cualquier cambio de comportamiento; un cambio intencionado obliga a regenerar el hash.
+function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16);}
+function snapHash(ctx,s){
+  const R=rng(424242+s.F.length*31+s.id.length),parts=[];
+  const rep=(k,v)=>typeof v==='number'?Math.round(v*1e9)/1e9:v;
+  const vs=[];for(let i=0;i<250;i++)vs.push(randVals(s,R));vs.push(extremeVals(s,1),extremeVals(s,-1));
+  vs.forEach(v=>{if(WE(ctx.Engine).missing(s,v).length)return;let o;try{o=WE(ctx.Engine).compute(s,v);}catch(e){o='E';}parts.push(JSON.stringify(o,rep));});
+  if(s.in.length===1)for(let x=-10;x<=130;x+=0.5){let r;try{r=s.in(x);}catch(e){r='E';}parts.push(JSON.stringify(r,rep));}
+  return fnv(parts.join('|'));
+}
+const GOLD={"tep":"6437ffe8","pews":"9c979971","gcs_ped":"83eb3819","avpu":"7b0e4933","phoenix":"495f9012","rochester":"a2dad2d2","yale":"650b368d","gorelick":"66fe3ab","vesikari":"d694a4c3","pulmscore":"62d21715","westley":"3aed523b","tal":"f2e6c01a","wooddownes":"ade6152e","pecarn_lt2":"5387d79e","pecarn_gt2":"bbac1439","nexus_ped":"a960b8ef","cds":"5a054a1a","flacc":"48e0ce30","wongbaker":"43fa7501","eva_ped":"b9e4f941","pedcom":"1a716d43","ross":"d1f87f33"};
+
+// ── Suite ──────────────────────────────────────────────────
+// ctx={SC,Engine,N,UNITS}; opt.ids restringe a ciertas escalas (mutantes); opt.nrand muestras
+function suite(ctx,opt){
+  opt=opt||{};
+  const res=[];T.sink=res;
+  const ids=opt.ids||null;
+  const sel=s=>!ids||ids.indexOf(s.id)>=0;
+  const by=id=>ctx.SC.find(s=>s.id===id);
+  const E=WE(ctx.Engine);
+  const nrand=opt.nrand||300;
+
+  // A. casos a mano
+  HAND.forEach((h,i)=>{
+    const s=by(h.id);if(!s||!sel(s))return;
+    const nm=(h.known?'H · ':'A · ')+h.id+' · '+h.calc;
+    try{
+      const miss=E.missing(s,h.vals);
+      if(miss.length){T(nm,false,'faltan datos: '+miss.map(f=>f.id).join(','));return;}
+      const o=E.compute(s,h.vals,h.sel||undefined);
+      if(!o){T(nm,false,'compute devolvió null');return;}
+      const bad=[];
+      if(h.exp.xb!==undefined&&!close(o.sc_val,h.exp.xb,1e-4))bad.push('xb='+fmt(o.sc_val)+' esperado '+h.exp.xb);
+      if(h.exp.sc!==undefined&&(typeof h.exp.sc==='number'?!close(Number(o.disp),h.exp.sc):o.disp!==h.exp.sc))bad.push('sc='+fmt(o.disp)+' esperado '+h.exp.sc);
+      if(h.exp.lv&&o.r.lv!==h.exp.lv)bad.push('lv='+o.r.lv+' esperado '+h.exp.lv);
+      if(h.exp.lb&&o.r.lb!==h.exp.lb)bad.push('lb='+o.r.lb+' esperado '+h.exp.lb);
+      if(h.exp.lbHas&&String(o.r.lb).indexOf(h.exp.lbHas)<0)bad.push('lb «'+o.r.lb+'» no contiene «'+h.exp.lbHas+'»');
+      if(h.exp.dtHas)h.exp.dtHas.forEach(t=>{if(String(o.r.dt||'').indexOf(t)<0)bad.push('dt no contiene «'+t+'»');});
+      T(nm,!bad.length,bad.length?(bad.join('; ')+(h.known?' · app ≠ fuente':'')):('ref: '+(h.ref?h.ref:'sin contrastar')+(h.known?' · coincide':'')));
+    }catch(e){T(nm,false,'excepción: '+e.message);}
+  });
+  TXT.forEach(x=>{if(ids)return;let o;try{o=x[1](by);}catch(e){o={ok:false,d:'excepción: '+e.message};}T(x[0],o.ok,o.ok?'coincide':o.d);});
+  // A2. entradas fuera de rango
+  MISS.forEach(m=>{
+    const s=by(m[0]);if(!s||!sel(s))return;
+    let got;try{got=E.missing(s,m[1]).map(f=>f.id).join(',');}catch(e){got='excepción '+e.message;}
+    const want=m[2]||'';
+    T('A · '+m[0]+' · entrada: '+m[3],got===want,got===want?'':('missing='+got+' esperado '+want));
+  });
+
+  // A3. valores de la fuente, campo a campo
+  OVT.forEach(t=>{
+    const sc=by(t.id);if(!sc||!sel(sc))return;
+    const f=sc.F.find(x=>x.id===t.f);
+    const got=f&&f.o?f.o.map(o=>o.v):null;
+    const ok=!!got&&got.length===t.vs.length&&got.every((v,i)=>v===t.vs[i]);
+    const kn=KN['ov:'+t.id+'.'+t.f];
+    T((kn?'H · ':'A · ')+t.id+' · '+t.f+' · valores por opción = fuente ['+t.vs.join(',')+']',ok,ok?('ref: '+t.ref):('app ['+(got?got.join(','):'campo no encontrado')+']'+(kn?' · '+kn:'')));
+  });
+  CPT.forEach(t=>{
+    const sc=by(t.id);if(!sc||!sel(sc))return;
+    const bad=[];
+    Object.keys(t.o).forEach(k=>{const f=sc.F.find(x=>x.id===k);if(!f||f.p!==t.o[k])bad.push(k+'='+(f?f.p:'∅')+' (fuente '+t.o[k]+')');});
+    T('A · '+t.id+' · puntos por casilla = fuente {'+Object.keys(t.o).map(k=>k+':'+t.o[k]).join(', ')+'}',!bad.length,bad.length?bad.join('; '):('ref: '+t.ref));
+  });
+  MXT.forEach(t=>{
+    const sc=by(t.id);if(!sc||!sel(sc))return;
+    const bad=[];
+    Object.keys(t.o).forEach(k=>{const f=sc.F.find(x=>x.id===k);const m=f&&f.o?Math.max.apply(null,f.o.map(o=>o.v)):null;if(m!==t.o[k])bad.push(k+' máx '+m+' (fuente '+t.o[k]+')');});
+    T('A · '+t.id+' · puntos máximos por ítem = fuente {'+Object.keys(t.o).map(k=>k+':'+t.o[k]).join(', ')+'}',!bad.length,bad.length?bad.join('; '):('ref: '+t.ref));
+  });
+  if(!ids){T('B · Engine.missing · ninguna escala tiene campos numéricos obligatorios (los de Phoenix son opcionales y missing() no los comprueba): la rama de mín/máx no tiene uso en PedURG',!ctx.SC.some(s=>s.F.some(f=>f.t==='n'&&!f.opt)),'');}
+  // A4. FACES de la interfaz
+  if(!ids&&typeof FACES!=='undefined'){const fv=FACES.map(x=>x.v);T('A · wongbaker · valores de las caras de la interfaz = [0,2,4,6,8,10]',JSON.stringify(fv)===JSON.stringify(FACEV),fv.join(','));}
+  // S. instantánea
+  ctx.SC.forEach(sc=>{
+    if(!sel(sc))return;
+    const h=snapHash(ctx,sc);
+    T('S · instantánea v2.3.19 · '+sc.id+' (no es validación)',GOLD[sc.id]===undefined||h===GOLD[sc.id],GOLD[sc.id]===undefined?'sin hash':('hash '+h+' esperado '+GOLD[sc.id]));
+  });
+  // B. propiedades globales (unidades, N)
+  if(!ids||opt.units!==false){
+    UNITS_PROPS(ctx,T);
+  }
+
+  // B. propiedades por escala
+  ctx.SC.forEach(s=>{
+    if(!sel(s))return;
+    const R=rng(0xC0FFEE+s.id.length*977+s.F.length);
+    const num=o=>typeof o.sc_val==='number'&&isFinite(o.sc_val);
+    const samples=[];
+    for(let i=0;i<nrand;i++)samples.push(randVals(s,R));
+    [+1,-1].forEach(d=>{
+      const e=extremeVals(s,d),cats=s.F.filter(f=>f.t==='r'&&RSKIP[s.id+'.'+f.id]);
+      let combos=[e];
+      cats.forEach(f=>{const nx=[];combos.forEach(c=>f.o.forEach(o=>nx.push(Object.assign({},c,{[f.id]:o.v}))));combos=nx;});
+      combos.forEach(c=>samples.push(c));
+    });
+    // B1 determinismo y no mutación de las entradas
+    let okDet=true,detMsg='';
+    samples.slice(0,40).forEach(v=>{
+      if(E.missing(s,v).length)return;
+      const before=JSON.stringify(v);
+      const a=E.compute(s,v),b=E.compute(s,v);
+      if(JSON.stringify(a)!==JSON.stringify(b)||JSON.stringify(v)!==before){okDet=false;detMsg=before;}
+    });
+    T('B · '+s.id+' · determinista y no modifica las entradas',okDet,detMsg);
+    // B2 compute devuelve resultado con lv/lb para toda entrada completa
+    let okTot=true,totMsg='';
+    samples.forEach(v=>{
+      if(E.missing(s,v).length)return;
+      let o;try{o=E.compute(s,v);}catch(e){okTot=false;totMsg='excepción '+e.message+' '+JSON.stringify(v);return;}
+      if(!o){ if(!(s.id==='gcs_ped'))okTot=false; if(!okTot)totMsg='null '+JSON.stringify(v);return;}
+      if(!(o.r.lv in RK)||!o.r.lb||o.disp===undefined||(typeof o.disp==='number'&&!isFinite(o.disp))){okTot=false;totMsg='resultado inválido '+JSON.stringify(v);}
+    });
+    T('B · '+s.id+' · resultado válido para toda entrada completa',okTot,totMsg);
+    // B3 límites: el rango declarado se alcanza y no se supera
+    const m=/^\s*([−-]?\d+(?:[.,]\d+)?)\s*(?:–|a|-)\s*\+?([−-]?\d+(?:[.,]\d+)?)/.exec(s.r||'');
+    if(m){
+      const lo=parseFloat(m[1].replace('−','-').replace(',','.')),hi=parseFloat(m[2].replace('−','-').replace(',','.'));
+      let mn=Infinity,mx=-Infinity,outside='';
+      samples.forEach(v=>{
+        if(E.missing(s,v).length)return;
+        const o=E.compute(s,v);if(!o||!num(o))return;
+        const x=o.sc_val;if(x<mn)mn=x;if(x>mx)mx=x;
+        if(x<lo-1e-9||x>hi+1e-9)outside=fmt(x);
+      });
+      const kr=KN['rng:'+s.id];
+      T((kr?'H · ':'B · ')+s.id+' · límites '+lo+'…'+hi+' (rango declarado «'+s.r+'»)',!outside&&close(mn,lo)&&close(mx,hi),(outside?('fuera: '+outside):('mín '+fmt(mn)+' máx '+fmt(mx)))+(kr&&(outside||!close(mx,hi))?' · '+kr:''));
+    }
+    // B4 monotonía por campo
+    let monoBad='',monoN=0;
+    for(let i=0;i<Math.min(nrand,60);i++){
+      const base=samples[i];
+      s.F.forEach(f=>{
+        let seq=null,dir=1;
+        if(f.t==='c'){
+          const a=Object.assign({},base,{[f.id]:false}),b=Object.assign({},base,{[f.id]:true});
+          seq=[a,b];dir=f.p===undefined?1:(f.p>=0?1:-1);
+        }else if(f.t==='r'){
+          const vs=f.o.map(o=>o.v).filter((x,k,arr)=>arr.indexOf(x)===k).sort((x,y)=>x-y);
+          if(RSKIP[s.id+'.'+f.id])return;
+          seq=vs.map(x=>Object.assign({},base,{[f.id]:x}));dir=1;
+        }else if(f.t==='n'&&NDIR[s.id+'.'+f.id]){
+          const lo=f.min,hi=f.max,pts=[0,.25,.5,.75,1].map(t=>String(Math.round((lo+t*(hi-lo))*100)/100));
+          seq=pts.map(x=>Object.assign({},base,{[f.id]:x}));dir=NDIR[s.id+'.'+f.id];
+        }
+        if(!seq)return;
+        let prev=null;
+        seq.forEach(v=>{
+          if(E.missing(s,v).length)return;
+          const o=E.compute(s,v);if(!o||!num(o))return;
+          if(prev!==null){monoN++;if(dir*(o.sc_val-prev)<-1e-12)monoBad=monoBad||(f.id+' '+JSON.stringify(v));}
+          prev=o.sc_val;
+        });
+      });
+    }
+    if(monoN)T('B · '+s.id+' · monotonía por campo ('+monoN+' pares)',!monoBad,monoBad);
+    // B6 coherencia entre el texto de la etiqueta («(5–6)», «(≥3)», «(≤ 70)», «(2)») y el código
+    if(s.in.length===1&&/^\s*[−-]?\d+(?:[.,]\d+)?\s*(?:–|a|-)\s*\+?\d/.test(s.r||'')){
+      const mm=/^\s*([−-]?\d+(?:[.,]\d+)?)\s*(?:–|a|-)\s*\+?([−-]?\d+(?:[.,]\d+)?)/.exec(s.r);
+      const lo=parseFloat(mm[1].replace('−','-').replace(',','.')),hi=parseFloat(mm[2].replace('−','-').replace(',','.'));
+      const step=/[.,]/.test(s.r)?0.5:1;let bad='',nchk=0;
+      for(let x=lo;x<=hi+1e-9;x+=step){
+        let r;try{r=s.in(x);}catch(e){r=null;}if(!r||!r.lb)continue;
+        const re=/\(\s*(?:(≥|≤|>|<)\s*)?(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?))?\s*\)/g;let g;
+        while((g=re.exec(r.lb))){
+          const a=parseFloat(g[2].replace(',','.')),b=g[3]!==undefined?parseFloat(g[3].replace(',','.')):null;
+          let ok=true;
+          if(b!==null)ok=x>=a&&x<=b;else if(g[1]==='≥')ok=x>=a;else if(g[1]==='≤')ok=x<=a;else if(g[1]==='>')ok=x>a;else if(g[1]==='<')ok=x<a;else ok=x===a;
+          nchk++;if(!ok)bad=bad||('puntuación '+x+' → «'+r.lb+'»');
+        }
+      }
+      if(nchk)T('B · '+s.id+' · etiqueta coherente con el código ('+nchk+' comprobaciones)',!bad,bad);
+    }
+    // B5 nivel de riesgo monótono con la puntuación (escalas de entrada entera y in(s) solo de s)
+    if(s.in.length===1&&/^\s*[−-]?\d+\s*(?:–|a|-)\s*\+?\d+/.test(s.r||'')){
+      const mm=/^\s*([−-]?\d+)\s*(?:–|a|-)\s*\+?([−-]?\d+)/.exec(s.r);
+      const lo=parseInt(mm[1].replace('−','-'),10),hi=parseInt(mm[2].replace('−','-'),10);
+      const seq=[];let nul=false;
+      for(let x=lo;x<=hi;x++){let r;try{r=s.in(x);}catch(e){r=null;}if(!r){nul=true;continue;}seq.push(RK[r.lv]);}
+      let up=true,dn=true;for(let i=1;i<seq.length;i++){if(seq[i]<seq[i-1])up=false;if(seq[i]>seq[i-1])dn=false;}
+      let okS=up||dn;
+      if(USHAPE[s.id]){ // forma de valle: no creciente y luego no decreciente
+        let i=1;while(i<seq.length&&seq[i]<=seq[i-1])i++;while(i<seq.length&&seq[i]>=seq[i-1])i++;okS=i>=seq.length;
+      }
+      T('B · '+s.id+' · nivel de riesgo '+(USHAPE[s.id]?'con forma de valle (U por diseño)':'monótono')+' en '+lo+'…'+hi,okS&&(!nul||s.id==='gcs_ped'),'secuencia '+seq.join(''));
+    }
+  });
+  return res;
+}
+
+// Propiedades de N (única conversión de entrada: coma decimal)
+function UNITS_PROPS(ctx,T){
+  const N=ctx.N;
+  T('B · N · «1,2» = «1.2» = 1,2',close(N('1,2'),1.2)&&close(N('1.2'),1.2),fmt(N('1,2')));
+  T('B · N · «12» = 12 y «0,5» = 0,5',N('12')===12&&close(N('0,5'),0.5),'');
+  T('B · N · vacío y texto no numérico → NaN',isNaN(N(''))&&isNaN(N('abc')),'');
+}
+
+// ── Mutantes ───────────────────────────────────────────────
+// Tokeniza código ignorando cadenas, plantillas y comentarios; devuelve literales numéricos y operadores.
+function tokens(src){
+  const out=[];let i=0;const n=src.length;
+  while(i<n){
+    const c=src[i];
+    if(c==="'"||c==='"'){const q=c;i++;while(i<n&&src[i]!==q){if(src[i]==='\\')i++;i++;}i++;continue;}
+    if(c==='`'){i++;let d=0;while(i<n){if(src[i]==='\\'){i+=2;continue;}if(src[i]==='$'&&src[i+1]==='{'){d++;i+=2;continue;}if(src[i]==='}'&&d>0){d--;i++;continue;}if(src[i]==='`'&&d===0)break;i++;}i++;continue;}
+    if(c==='/'&&src[i+1]==='/'){while(i<n&&src[i]!=='\n')i++;continue;}
+    if(c==='/'&&src[i+1]==='*'){i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/'))i++;i+=2;continue;}
+    if(/[0-9]/.test(c)||(c==='.'&&/[0-9]/.test(src[i+1]||''))){
+      const prev=src[i-1]||'';
+      if(/[A-Za-z_$0-9]/.test(prev)){i++;continue;}
+      let j=i;while(j<n&&/[0-9.]/.test(src[j]))j++;
+      if(src[j]==='e'||src[j]==='E'){j++;if(src[j]==='+'||src[j]==='-')j++;while(j<n&&/[0-9]/.test(src[j]))j++;}
+      out.push({t:'num',s:i,e:j,v:src.slice(i,j)});i=j;continue;
+    }
+    if(c==='<'||c==='>'){
+      if(src[i+1]==='='){out.push({t:'op',s:i,e:i+2,v:c+'='});i+=2;continue;}
+      if(src[i+1]==='<'||src[i+1]==='>'||src[i-1]==='='||src[i-1]==='-'){i++;continue;} // =>, shifts
+      out.push({t:'op',s:i,e:i+1,v:c});i++;continue;
+    }
+    if(/[A-Za-z_$]/.test(c)){let j=i;while(j<n&&/[A-Za-z0-9_$]/.test(src[j]))j++;const w=src.slice(i,j);
+      if(w==='toFixed'||w==='round'||w==='floor'||w==='ceil')out.push({t:'rd',s:i,e:j,v:w});
+      i=j;continue;}
+    i++;
+  }
+  return out;
+}
+function mutate(src){
+  const T_=tokens(src),muts=[];
+  T_.forEach((t,idx)=>{
+    if(t.t==='num'){
+      const x=parseFloat(t.v),before=src.slice(Math.max(0,t.s-3),t.s);
+      const cmp=/[<>=!]\s*$/.test(src.slice(Math.max(0,t.s-4),t.s));
+      const isDec=t.v.indexOf('.')>=0;
+      if(isDec){muts.push({k:'factor',d:t.v+'→'+(Math.round(x*1.1*1e6)/1e6),src:src.slice(0,t.s)+(Math.round(x*1.1*1e6)/1e6)+src.slice(t.e)});}
+      else{
+        const nv=x+1;
+        muts.push({k:cmp?'umbral':'factor',d:t.v+'→'+nv,src:src.slice(0,t.s)+nv+src.slice(t.e)});
+      }
+    }else if(t.t==='op'){
+      const m={'<=':'<','<':'<=','>=':'>','>':'>='}[t.v];
+      muts.push({k:'umbral',d:t.v+'→'+m,src:src.slice(0,t.s)+m+src.slice(t.e)});
+    }else if(t.t==='rd'){
+      if(t.v==='toFixed'){const mm=/^\((\d+)\)/.exec(src.slice(t.e));if(mm){const nd=parseInt(mm[1],10)+1;muts.push({k:'redondeo',d:'toFixed('+mm[1]+')→toFixed('+nd+')',src:src.slice(0,t.e)+'('+nd+')'+src.slice(t.e+mm[0].length)});}}
+      else{const to={'round':'floor','floor':'ceil','ceil':'floor'}[t.v];muts.push({k:'redondeo',d:'Math.'+t.v+'→Math.'+to,src:src.slice(0,t.s)+to+src.slice(t.e)});}
+    }
+  });
+  return muts;
+}
+// reconstruye una función con N inyectado y un entorno (with) donde viven selIdx y PedAdj
+const ENVS={};
+function envFor(id){
+  if(!ENVS[id]){const e={PedAdj:[]};Object.defineProperty(e,'selIdx',{get:function(){return selIdx;},enumerable:true});ENVS[id]=e;}
+  return ENVS[id];
+}
+function rebuild(src,Nfn,env){return new Function('N','__e','with(__e){return ('+src+')}')(Nfn,env||{});}
+
+function allMutants(base){
+  const L=[];
+  base.SC.forEach((s,si)=>{
+    ['sc','in'].forEach(fk=>{
+      const src=s[fk].toString();
+      mutate(src).forEach(m=>L.push({scale:s.id,fn:fk,k:m.k,d:m.d,src:m.src,si}));
+    });
+  });
+  // datos de las tablas (puntos por opción / por casilla)
+  base.SC.forEach((s,si)=>s.F.forEach((f,fi)=>{
+    if(f.t==='r')f.o.forEach((o,oi)=>{if(typeof o.v==='number')L.push({scale:s.id,fn:'F',k:'factor',d:f.id+'['+oi+'].v '+o.v+'→'+(o.v+1),si:si,fdata:{fi:fi,oi:oi}});});
+    else if(f.t==='c'&&typeof f.p==='number')L.push({scale:s.id,fn:'F',k:'factor',d:f.id+'.p '+f.p+'→'+(f.p+1),si:si,fdata:{fi:fi}});
+  }));
+  // Engine.missing (umbrales de rango de entrada)
+  const msrc=base.Engine.missing.toString();
+  mutate(msrc).forEach(m=>L.push({scale:'(Engine)',fn:'missing',k:m.k,d:m.d,src:m.src,si:-1}));
+  // Engine.compute: umbral ≥2 de la rama de ventilación no existe aquí; se mutan solo las escalas
+  return L;
+}
+function runMutant(base,m){
+  try{
+    let SC=base.SC,Nf=base.N,Eng=base.Engine,ids=null;
+    if(m.fdata){
+      SC=base.SC.slice();const s=base.SC[m.si];
+      const F=s.F.map((f,i)=>{
+        if(i!==m.fdata.fi)return f;
+        if(m.fdata.oi!==undefined)return Object.assign({},f,{o:f.o.map((o,j)=>j===m.fdata.oi?Object.assign({},o,{v:o.v+1}):o)});
+        return Object.assign({},f,{p:f.p+1});
+      });
+      SC[m.si]=Object.assign({},s,{F:F});ids=[s.id];
+    }else if(m.si>=0){
+      SC=base.SC.slice();const s=base.SC[m.si];
+      const env=envFor(s.id);env.PedAdj=[];
+      const other=m.fn==='sc'?'in':'sc';
+      const f=rebuild(m.src,base.N,env);
+      const patch={[m.fn==='sc'?'sc':'in']:f};
+      if(COUPLED[s.id])patch[other]=rebuild(s[other].toString(),base.N,env); // sc e in comparten PedAdj
+      SC[m.si]=Object.assign({},s,patch);ids=[s.id];
+    }else if(m.fn==='missing'){
+      const mf=rebuild(m.src.replace(/^missing\s*\(/,'function missing('),base.N);
+      Eng=Object.assign({},base.Engine,{missing:mf});ids=base.SC.map(s=>s.id);
+    }
+    const res=suite({SC:SC,Engine:Eng,N:Nf,UNITS:base.UNITS},{ids:ids,nrand:120,units:false});
+    const killer=res.find(r=>!r.ok&&r.n[0]!=='S'&&r.n[0]!=='H'),snapk=res.find(r=>!r.ok&&r.n[0]==='S');
+    if(killer)return {killed:true,by:killer.n,via:'ab'};
+    // un caso H (hallazgo) que cambia de estado respecto al original también lo delata
+    const baseRes=base.__baseRes||(base.__baseRes=suite(base,{nrand:120,units:false}));
+    const hk=res.find(r=>r.n[0]==='H'&&(baseRes.find(b=>b.n===r.n)||{ok:r.ok}).ok!==r.ok);
+    if(hk)return {killed:true,by:hk.n,via:'ab'};
+    if(snapk)return {killed:true,by:snapk.n,via:'S'};
+    // superviviente: ¿es indistinguible del original en entradas alcanzables? (equivalente probable)
+    let eq=true;
+    if(m.si>=0){
+      const sids=ids||[];
+      const BE=WE(base.Engine),ME=WE(Eng);
+      sids.forEach(id=>{
+        const so=base.SC.find(x=>x.id===id),sm=SC.find(x=>x.id===id),R=rng(777+id.length);
+        const tryv=[];for(let i=0;i<1500;i++)tryv.push(randVals(so,R));tryv.push(extremeVals(so,1),extremeVals(so,-1));
+        tryv.forEach(v=>{
+          if(BE.missing(so,v).length)return;
+          let a,b;try{a=JSON.stringify(BE.compute(so,v));}catch(e){a='E';}
+          try{b=JSON.stringify(ME.compute(sm,v));}catch(e){b='E';}
+          if(a!==b)eq=false;
+        });
+        if(so.in.length===1&&eq){
+          for(let x=-10;x<=130;x+=0.5){let a,b;try{a=JSON.stringify(so.in(x));}catch(e){a='E';}try{b=JSON.stringify(sm.in(x));}catch(e){b='E';}if(a!==b)eq=false;}
+        }
+      });
+    }else if(m.fn==='missing'){eq=!base.SC.some(s=>s.F.some(f=>f.t==='n'&&!f.opt));}else eq=false;
+    return {killed:false,by:null,eq:eq};
+  }catch(e){return {killed:true,by:'excepción: '+e.message,via:'ab'};}
+}
+
+// ── Orquestación ───────────────────────────────────────────
+const state={res:null,mut:null,ref:null,running:false,t0:0};
+function refSummary(base){
+  const rows=REF.slice();
+  const covered={};REF.forEach(r=>{covered[r.k]=1;covered[r.k.replace(/_[bn]$/,'')]=1;(r.ids||[]).forEach(i=>{covered[i]=1;});});
+  base.SC.forEach(s=>{if(!covered[s.id])rows.push({k:s.id,esc:s.name,val:'(sin entrada en la tabla)',f:s.src,est:'s',nota:'No abierta en esta verificación'});});
+  const cnt={c:0,d:0,s:0};rows.forEach(r=>cnt[r.est]++);
+  return {rows:rows,cnt:cnt};
+}
+function runTests(base){
+  const res=suite(base,{nrand:400});
+  state.res=res;return res;
+}
+function runMutants(base,done,onprogress){
+  const L=allMutants(base);const out=[];let i=0;state.running=true;
+  function step(){
+    const t=Date.now();
+    while(i<L.length&&Date.now()-t<30){const r=runMutant(base,L[i]);out.push(Object.assign({},L[i],{src:undefined,killed:r.killed,by:r.by,via:r.via,eq:!!r.eq}));i++;}
+    if(onprogress)onprogress(i,L.length);
+    if(i<L.length)setTimeout(step,0);else{state.mut=out;state.running=false;done&&done(out);}
+  }
+  step();
+}
+function mutSummary(out){
+  const by={};let k=0;
+  out.forEach(m=>{const b=by[m.k]||(by[m.k]={n:0,k:0});b.n++;if(m.killed){b.k++;k++;}});
+  const surv=out.filter(m=>!m.killed);
+  const viaS=out.filter(m=>m.killed&&m.via==='S').length;
+  return {total:out.length,killed:k,viaS:viaS,viaAB:k-viaS,by:by,survivors:surv,equiv:surv.filter(m=>m.eq),real:surv.filter(m=>!m.eq)};
+}
+function verdict(res,mut,refs){
+  const fail=res?res.filter(r=>!r.ok&&r.n[0]!=='H').length:0;
+  const hall=res?res.filter(r=>!r.ok&&r.n[0]==='H').length:0;
+  if(fail)return {c:'red',t:'ROJO',why:fail+' prueba(s) fallan'};
+  if(!mut)return {c:'gray',t:'…',why:'mutantes en curso'};
+  const ms=mutSummary(mut);
+  const reasons=[];
+  if(hall)reasons.push(hall+' hallazgo(s) abiertos (la app no coincide con la fuente)');
+  if(ms.real.length)reasons.push(ms.real.length+' mutante(s) no equivalente(s) sin detectar');
+  if(refs.cnt.s)reasons.push(refs.cnt.s+' referencia(s) sin contrastar');
+  if(reasons.length)return {c:'yellow',t:'AMARILLO',why:reasons.join(' · ')};
+  return {c:'green',t:'VERDE',why:'todo pasa'};
+}
+
+return {snap:snapHash,withSel:withSel,AS:AS,WE:WE,rng:rng,randVals:randVals,T:T,REF:REF,HAND:HAND,MISS:MISS,suite:suite,allMutants:allMutants,runMutant:runMutant,mutate:mutate,tokens:tokens,
+  state:state,refSummary:refSummary,runTests:runTests,runMutants:runMutants,mutSummary:mutSummary,verdict:verdict};
+})();
+
+
+// ═══ Semáforo visible + panel (única parte de autotest que toca el DOM) ═══
+(function(){
+  const B={SC:SC,Engine:Engine,N:N,UNITS:UNITS};
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let prog='';
+  function refs(){return AT.refSummary(B);}
+  function paint(){
+    const res=AT.state.res,mut=AT.state.mut,rf=refs();
+    const v=AT.verdict(res,mut,rf);
+    const sem=$('sem');if(!sem)return;
+    sem.className='sem '+v.c;
+    const ok=res?res.filter(r=>r.ok).length:0;
+    sem.querySelector('b').textContent=res?(ok+'/'+res.length):'…';
+    sem.title='Autotest: '+v.t+' — '+v.why;
+    const ms=mut?AT.mutSummary(mut):null;
+    window.__AT={verdict:v,tests:res?{total:res.length,ok:ok,fail:res.length-ok}:null,
+      mut:ms?{total:ms.total,killed:ms.killed,viaAB:ms.viaAB,viaS:ms.viaS,equivProb:ms.equiv.length,realSurvivors:ms.real.length}:null,
+      ref:rf.cnt};
+    if($('semp')&&$('semp').classList.contains('on'))panel();
+  }
+  function panel(){
+    const res=AT.state.res||[],mut=AT.state.mut,rf=refs(),v=AT.verdict(AT.state.res,mut,rf);
+    const ms=mut?AT.mutSummary(mut):null;
+    const fails=res.filter(r=>!r.ok&&r.n[0]!=='H'),halls=res.filter(r=>!r.ok&&r.n[0]==='H');
+    const grp={A:[0,0],B:[0,0],S:[0,0],H:[0,0]};res.forEach(r=>{const g=r.n[0]==='A'?'A':(r.n[0]==='S'?'S':(r.n[0]==='H'?'H':'B'));grp[g][1]++;if(r.ok)grp[g][0]++;});
+    let h='<div class="sp-v '+v.c+'"><i></i><div><b>'+v.t+'</b><span>'+esc(v.why)+'</span></div></div>';
+    h+='<div class="sp-btns"><button onclick="AT_rerun()">↻ Re-ejecutar</button><button onclick="AT_copy()">📋 Copiar informe</button></div>';
+    h+='<h4>1 · Pruebas</h4><p>'+res.length+' pruebas: <b>'+grp.A[0]+'/'+grp.A[1]+'</b> casos resueltos a mano y entradas fuera de rango (A) · <b>'+grp.B[0]+'/'+grp.B[1]+'</b> propiedades (B) · <b>'+grp.S[0]+'/'+grp.S[1]+'</b> instantáneas de comportamiento (S) · <b>'+grp.H[0]+'/'+grp.H[1]+'</b> comparaciones con la fuente que hoy no coinciden en todos los casos (H, hallazgos).</p>';
+    if(halls.length)h+='<div class="sp-fail" style="background:#FFFBEB;color:#92400E;border-color:#FCD34D"><b>Hallazgos abiertos ('+halls.length+'): la app no coincide con la fuente.</b> No se ha corregido nada: son decisiones de contenido clínico.<br>'+halls.map(r=>esc(r.n)+' — '+esc(r.d)).join('<br>')+'</div>';
+    if(fails.length)h+='<div class="sp-fail"><b>Fallan '+fails.length+':</b><br>'+fails.slice(0,40).map(r=>esc(r.n)+' — '+esc(r.d)).join('<br>')+'</div>';
+    h+='<details><summary>Ver las '+res.length+' pruebas (cálculo o fuente escritos en cada una)</summary><div class="sp-list">'+res.map(r=>'<div class="'+(r.ok?'ok':'ko')+'">'+(r.ok?'✓':'✗')+' '+esc(r.n)+(r.d?' <em>'+esc(r.d)+'</em>':'')+'</div>').join('')+'</div></details>';
+    h+='<h4>2 · Mutantes</h4>';
+    if(!ms)h+='<p>En curso… '+esc(prog)+'</p>';
+    else{
+      h+='<p><b>'+ms.killed+'/'+ms.total+'</b> detectados: <b>'+ms.viaAB+'</b> por casos con fuente o propiedades (A, B) y <b>'+ms.viaS+'</b> solo por la instantánea de comportamiento (S, que no valida: solo avisa de cambios). Sin detectar: <b>'+ms.survivors.length+'</b> → <b>'+ms.equiv.length+'</b> indistinguibles del original en 1.500 entradas alcanzables (equivalentes probables) y <b>'+ms.real.length+'</b> no equivalentes (hueco de pruebas).</p>';
+      h+='<table class="sp-t"><tr><th>Tipo</th><th>Generados</th><th>Detectados</th></tr>'+['factor','umbral','redondeo','unidades'].map(k=>ms.by[k]?'<tr><td>'+k+'</td><td>'+ms.by[k].n+'</td><td>'+ms.by[k].k+'</td></tr>':'').join('')+'</table>';
+      const per={};ms.real.forEach(m=>{(per[m.scale]=per[m.scale]||[]).push(m.fn+' '+m.d);});
+      const keys=Object.keys(per).sort();
+      h+='<details><summary>No equivalentes sin detectar, por escala ('+keys.length+' escalas)</summary><div class="sp-list">'+keys.map(k=>'<div><b>'+esc(k)+'</b> ('+per[k].length+'): '+esc(per[k].join(' · '))+'</div>').join('')+'</div></details>';
+    }
+    h+='<h4>3 · Valores de referencia</h4><p><b>'+rf.cnt.c+'</b> contrastados con la fuente abierta en esta verificación · <b>'+rf.cnt.d+'</b> derivados por cálculo · <b>'+rf.cnt.s+'</b> sin contrastar.</p>';
+    h+='<details><summary>Tabla de referencias ('+rf.rows.length+' filas)</summary><div class="sp-list"><table class="sp-t"><tr><th>Escala</th><th>Valor</th><th>Fuente</th><th>Estado</th></tr>'+rf.rows.map(r=>'<tr class="e'+r.est+'"><td>'+esc(r.esc)+'</td><td>'+esc(r.val)+(r.nota?'<br><em>'+esc(r.nota)+'</em>':'')+'</td><td>'+esc(r.f)+'</td><td>'+({c:'contrastado',d:'derivado',s:'sin contrastar'}[r.est])+'</td></tr>').join('')+'</table></div></details>';
+    h+='<h4>4 · Alcance</h4><p class="sp-sc">Las pruebas comprueban que el código calcula lo que dicen los casos resueltos a mano y las propiedades; no validan la clínica de la escala. «Contrastado» = el valor se comparó con el documento abierto en esta verificación. «Sin contrastar» = no se abrió la fuente aquí. El semáforo no pasa a verde mientras haya mutantes no equivalentes sin detectar o referencias sin contrastar.</p>';
+    $('sp-body').innerHTML=h;
+  }
+  window.AT_rerun=function(){AT.state.mut=null;start();};
+  window.AT_copy=function(){
+    const res=AT.state.res||[],mut=AT.state.mut,rf=refs(),v=AT.verdict(AT.state.res,mut,rf),ms=mut?AT.mutSummary(mut):null;
+    const t=['PedURG '+VER+' — autotest','Semáforo: '+v.t+' ('+v.why+')','Pruebas: '+res.filter(r=>r.ok).length+'/'+res.length,
+      ms?('Mutantes: '+ms.killed+'/'+ms.total+' detectados; '+ms.equiv.length+' equivalentes probables; '+ms.real.length+' no equivalentes sin detectar'):'Mutantes: en curso',
+      'Referencias: '+rf.cnt.c+' contrastadas, '+rf.cnt.d+' derivadas, '+rf.cnt.s+' sin contrastar'].join('\n');
+    if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});
+  };
+  function start(){
+    AT.runTests(B);paint();
+    AT.runMutants(B,()=>{prog='';paint();},(i,n)=>{prog=i+'/'+n;const sem=$('sem');if(sem&&!AT.state.mut)sem.querySelector('b').textContent='mut '+Math.round(100*i/n)+'%';if($('semp')&&$('semp').classList.contains('on')&&!AT.state.mut)panel();});
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    $('sem').onclick=function(){$('semp').classList.add('on');panel();};
+    $('sp-x').onclick=function(){$('semp').classList.remove('on');};
+    $('semp').onclick=function(e){if(e.target===$('semp'))$('semp').classList.remove('on');};
+    setTimeout(start,200);
+  });
+  if(document.readyState!=='loading'){/* si DOMContentLoaded ya pasó */}
+})();
+</script>
+</body>
+</html>
