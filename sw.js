@@ -1,4 +1,4 @@
-const CACHE = 'pedurg-v2319';
+const CACHE = 'pedurg-v2320';
 const CORE = ['./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install', e => {

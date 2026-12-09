@@ -12,6 +12,9 @@
 <title>PedURG · Urgencias Pediátricas HRM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<div id="semp"><div class="sp-card"><div class="sp-hd"><b>Autotest</b><button id="sp-x" aria-label="Cerrar">✕</button></div><div id="sp-body"></div></div></div>
+
+<script>try{var t=localStorage.getItem('pedurg-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
 <style>
 :root{
   --grn:#064E3B;--grn2:#065F46;--eme:#10B981;--eme2:#059669;
@@ -26,7 +29,7 @@
 body{font-family:var(--fb);background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
 
 /* ── HEADER ── */
-.hdr{background:var(--grn);padding:calc(var(--st)+14px) 18px 14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.25)}
+.hdr{background:var(--grn);padding:calc(var(--st) + 14px) 18px 14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.25)}
 .hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo-icon{width:38px;height:38px;background:rgba(16,185,129,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
@@ -66,7 +69,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--txt);min-height:100v
 /* ── MODAL ── */
 .overlay{position:fixed;inset:0;background:rgba(6,78,59,.6);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .25s}
 .overlay.on{opacity:1;pointer-events:all}
-.sheet{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:20px 20px 0 0;max-height:93vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);padding-bottom:calc(var(--sb)+20px)}
+.sheet{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:20px 20px 0 0;max-height:93vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);padding-bottom:calc(var(--sb) + 20px)}
 .overlay.on .sheet{transform:translateY(0)}
 .handle{width:36px;height:4px;background:#D1FAE5;border-radius:2px;margin:12px auto 0}
 .m-hdr{padding:14px 18px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -167,6 +170,57 @@ input[type=range]{width:100%;height:6px;border-radius:3px;background:var(--bg);o
 .sp-t tr.es td:last-child{color:#B45309;font-weight:600}.sp-t tr.ec td:last-child{color:#166534}
 .sp-sc{color:var(--muted);font-size:11px}
 details summary{cursor:pointer;font-weight:600;margin-top:4px}
+/* ── v2.3.20: buscador + botones, tema oscuro, siglas y glosario ── */
+.srch-row{display:flex;gap:8px;align-items:center}
+.srch-row .srch{flex:1;min-width:0}
+.ux-b{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ux-b:hover{background:rgba(255,255,255,.16)}
+.ux-b:focus-visible{outline:2px solid #6EE7B7;outline-offset:2px}
+abbr.ab{text-decoration:none;border-bottom:1px dotted currentColor;cursor:help}
+#ux-tip{position:fixed;z-index:600;max-width:270px;background:#0F172A;color:#F8FAFC;padding:7px 10px;border-radius:8px;font:500 12px/1.4 var(--fb);box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;display:none}
+#ux-tip b{color:#6EE7B7;font-family:var(--fm);font-weight:600}
+#glos{position:fixed;inset:0;background:rgba(6,78,59,.6);backdrop-filter:blur(4px);z-index:450;display:none;align-items:flex-end;justify-content:center}
+#glos.on{display:flex}
+.gl-card{background:var(--card);color:var(--txt);width:100%;max-width:640px;max-height:90vh;display:flex;flex-direction:column;border-radius:20px 20px 0 0;padding:14px 16px calc(14px + var(--sb))}
+.gl-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.gl-hd b{font-family:var(--fd);font-size:18px;font-weight:800}
+.gl-hd button{border:0;background:var(--bg);color:var(--muted);border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
+.gl-q{width:100%;padding:10px 12px;border:1.5px solid var(--brd2);border-radius:var(--rs);background:var(--card);color:var(--txt);font:14px var(--fb);outline:none;margin-bottom:8px}
+.gl-q:focus{border-color:var(--eme2)}
+.gl-list{overflow-y:auto;flex:1;padding-right:2px}
+.gl-g{font-family:var(--fd);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:12px 0 4px}
+.gl-i{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--brd);font-size:13px;line-height:1.4}
+.gl-i b{flex:none;width:84px;font-family:var(--fm);font-size:12px;color:var(--eme2)}
+.gl-n{text-align:center;color:var(--muted);padding:24px 0;font-size:13px}
+/* ── modo oscuro ── */
+html[data-theme=dark]{color-scheme:dark;--bg:#0A1410;--card:#111F19;--txt:#E5F0EA;--muted:#93A8A0;--brd:#1C382D;--brd2:#2B443A;--sh:0 2px 12px rgba(0,0,0,.45);--shl:0 8px 32px rgba(0,0,0,.55)}
+html[data-theme=dark] .hdr,html[data-theme=dark] .tabs-wrap{background:#053B2D}
+html[data-theme=dark] .m-title,html[data-theme=dark] .sv,html[data-theme=dark] .face-val{color:#6EE7B7}
+html[data-theme=dark] .fopt,html[data-theme=dark] .fchk,html[data-theme=dark] .face,html[data-theme=dark] .numinp{background:#14251E}
+html[data-theme=dark] .fopt:hover,html[data-theme=dark] .fchk:hover{background:#17302A}
+html[data-theme=dark] .fopt.sel,html[data-theme=dark] .fchk.on,html[data-theme=dark] .face.sel{background:#0F3A2C}
+html[data-theme=dark] .c-age,html[data-theme=dark] .m-age{background:#0F3A2C;color:#6EE7B7}
+html[data-theme=dark] .handle{background:#2B443A}
+html[data-theme=dark] .rbox.low{background:#0E2A1A;color:#86EFAC;border-color:#166534}
+html[data-theme=dark] .rbox.medium{background:#2A200A;color:#FCD34D;border-color:#92400E}
+html[data-theme=dark] .rbox.high{background:#2D1111;color:#FCA5A5;border-color:#991B1B}
+html[data-theme=dark] .rbox.info{background:#0C2233;color:#7DD3FC;border-color:#075985}
+html[data-theme=dark] .rbox.warn{background:#2D1B0B;color:#FDBA74;border-color:#9A3412}
+html[data-theme=dark] .minfo{background:#0E241C}
+html[data-theme=dark] .minfo p{color:#A7F3D0}
+html[data-theme=dark] .disc,html[data-theme=dark] .src{background:#0E1C16}
+html[data-theme=dark] .copybtn{background:rgba(0,0,0,.28)}
+html[data-theme=dark] .sp-card{background:#111F19;color:var(--txt)}
+html[data-theme=dark] .sp-v{background:#0E1C16}
+html[data-theme=dark] .sp-btns button{background:#14251E;color:var(--txt)}
+html[data-theme=dark] .sp-hd button{background:#1C382D;color:var(--txt)}
+html[data-theme=dark] .sp-fail{background:#2D1111;color:#FCA5A5;border-color:#991B1B}
+html[data-theme=dark] .sp-list .ok{color:#86EFAC}
+html[data-theme=dark] .sp-list .ko{color:#FCA5A5}
+html[data-theme=dark] .sp-t tr.es td:last-child{color:#FCD34D}
+html[data-theme=dark] .sp-t tr.ec td:last-child{color:#86EFAC}
+html[data-theme=dark] .fgrp.miss .fopt,html[data-theme=dark] .fgrp.miss .numinp,html[data-theme=dark] .fgrp.miss .face{border-color:#991B1B}
+html[data-theme=dark] .gl-i b{color:#6EE7B7}
 </style>
 </head>
 <body>
@@ -182,10 +236,10 @@ details summary{cursor:pointer;font-weight:600;margin-top:4px}
     </div>
     <div class="hdr-r"><button class="sem gray" id="sem" aria-label="Autotest"><i></i><b>…</b></button><div class="hdr-badge">Pediatría</div></div>
   </div>
-  <div class="srch">
+  <div class="srch-row"><div class="srch">
     <span class="srch-ic">🔍</span>
     <input class="srch-i" type="search" placeholder="Buscar escala..." id="si" autocomplete="off" autocorrect="off">
-  </div>
+  </div><button class="ux-b" id="ux-g" aria-label="Glosario de siglas">📖</button><button class="ux-b" id="ux-t" aria-label="Cambiar tema">🌙</button></div>
 </header>
 
 <div class="tabs-wrap">
@@ -221,8 +275,6 @@ details summary{cursor:pointer;font-weight:600;margin-top:4px}
     <div class="m-body" id="mb"></div>
   </div>
 </div>
-
-<div id="semp"><div class="sp-card"><div class="sp-hd"><b>Autotest</b><button id="sp-x" aria-label="Cerrar">✕</button></div><div id="sp-body"></div></div></div>
 
 <script id="motor">
 const SC = [
@@ -938,7 +990,7 @@ const FACES=[
 ];
 
 // ─── STATE ────────────────────────────────────────────────
-const VER='2.3.19 · 08/12/2026';
+const VER='2.3.20 · 08/12/2026';
 const DISC='Herramienta de apoyo a la decisión clínica. No sustituye el juicio médico ni los protocolos del servicio. Las pautas farmacológicas (dosis) mostradas son orientativas y NO están verificadas: contrastar con ficha técnica y guía local. Las fuentes por escala se están incorporando: cuando no figura, está pendiente de verificar.';
 let cat='all',q='',scale=null,vals={},selIdx={};
 
@@ -1087,7 +1139,7 @@ if('serviceWorker' in navigator){
    nw.addEventListener('statechange',()=>{
     if(nw.state==='installed'&&navigator.serviceWorker.controller){
      const b=document.createElement('div');
-     b.style.cssText='position:fixed;bottom:calc(env(safe-area-inset-bottom)+12px);left:50%;transform:translateX(-50%);background:#064E3B;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:999;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3);white-space:nowrap';
+     b.style.cssText='position:fixed;bottom:calc(env(safe-area-inset-bottom) + 12px);left:50%;transform:translateX(-50%);background:#064E3B;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:999;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3);white-space:nowrap';
      b.textContent='🔄 Nueva versión disponible — Toca para actualizar';
      b.onclick=()=>window.location.reload();
      document.body.appendChild(b);
@@ -1100,7 +1152,7 @@ let deferredPrompt;
 window.addEventListener('beforeinstallprompt',e=>{
  e.preventDefault();deferredPrompt=e;
  const btn=document.createElement('div');
- btn.style.cssText='position:fixed;bottom:calc(env(safe-area-inset-bottom)+12px);right:14px;background:#10B981;color:#fff;padding:10px 16px;border-radius:20px;font-size:12px;font-weight:700;z-index:999;cursor:pointer;box-shadow:0 4px 16px rgba(16,185,129,.4)';
+ btn.style.cssText='position:fixed;bottom:calc(env(safe-area-inset-bottom) + 12px);right:14px;background:#10B981;color:#fff;padding:10px 16px;border-radius:20px;font-size:12px;font-weight:700;z-index:999;cursor:pointer;box-shadow:0 4px 16px rgba(16,185,129,.4)';
  btn.innerHTML='📲 Instalar app';
  btn.onclick=async()=>{deferredPrompt.prompt();const{outcome}=await deferredPrompt.userChoice;btn.remove();deferredPrompt=null;};
  document.body.appendChild(btn);
@@ -1110,6 +1162,168 @@ window.addEventListener('beforeinstallprompt',e=>{
 // ─── INIT ─────────────────────────────────────────────────
 document.getElementById('dsc').innerHTML=DISC+'<br>PedURG v'+VER;
 render();
+</script>
+<script id="ux">
+// ─── v2.3.20: tema, siglas con globo y glosario ───
+(function(){
+const G=[
+['Escalas y criterios',[
+['TEP','Triángulo de Evaluación Pediátrica (apariencia, trabajo respiratorio y circulación cutánea)'],
+['ABCDE','Vía aérea, ventilación (Breathing), circulación, neurológico (Disability) y exposición'],
+['AVPU','Alerta, responde a la Voz, responde al Dolor (Pain), No responde (Unresponsive)'],
+['GCS','Escala de coma de Glasgow (Glasgow Coma Scale)'],
+['PEWS','Pediatric Early Warning Score: escala pediátrica de alerta temprana'],
+['FLACC','Face, Legs, Activity, Cry, Consolability: cara, piernas, actividad, llanto, consolabilidad'],
+['FPS-R','Faces Pain Scale – Revised: escala de caras de dolor revisada'],
+['EVA','Escala visual analógica'],
+['NRS','Numeric Rating Scale: escala numérica de dolor'],
+['CDS','Clinical Dehydration Scale: escala clínica de deshidratación'],
+['SOFA','Sequential Organ Failure Assessment: valoración secuencial de fallo orgánico'],
+['qSOFA','SOFA rápido (quick SOFA)'],
+['NYHA','New York Heart Association: clase funcional de insuficiencia cardiaca'],
+['PECARN','Pediatric Emergency Care Applied Research Network'],
+['NEXUS','National Emergency X-Radiography Utilization Study'],
+['GEMA','Guía Española para el Manejo del Asma'],
+['PCC','Paciente crónico complejo']]],
+['Mediciones y clínica',[
+['SpO₂','Saturación de oxígeno por pulsioximetría'],
+['FiO₂','Fracción inspirada de oxígeno'],
+['PaO₂','Presión parcial arterial de oxígeno'],
+['O₂','Oxígeno'],
+['FR','Frecuencia respiratoria'],
+['FC','Frecuencia cardiaca'],
+['PAS','Presión arterial sistólica'],
+['PAD','Presión arterial diastólica'],
+['PAM','Presión arterial media'],
+['mmHg','Milímetros de mercurio'],
+['rpm','Respiraciones por minuto'],
+['lpm','Latidos por minuto'],
+['TCE','Traumatismo craneoencefálico'],
+['TC','Tomografía computarizada'],
+['SNC','Sistema nervioso central'],
+['LCR','Líquido cefalorraquídeo'],
+['ECM','Músculo esternocleidomastoideo'],
+['GEA','Gastroenteritis aguda'],
+['IBG','Infección bacteriana grave'],
+['PL','Punción lumbar'],
+['IC','Insuficiencia cardiaca'],
+['RCP','Reanimación cardiopulmonar'],
+['SVA','Soporte vital avanzado'],
+['VMNI','Ventilación mecánica no invasiva'],
+['INR','Razón normalizada internacional (International Normalized Ratio)'],
+['FEU','Fibrinogen Equivalent Units: unidades equivalentes de fibrinógeno'],
+['RIC','Rango intercuartílico'],
+['IC95','Intervalo de confianza del 95 %']]],
+['Vías y fármacos',[
+['IV','Intravenoso'],['IO','Intraóseo'],['IM','Intramuscular'],['SC','Subcutáneo'],
+['NBZ','Nebulización / nebulizado'],
+['SF','Suero fisiológico (NaCl 0,9 %)'],
+['SRO','Solución de rehidratación oral'],
+['SNG','Sonda nasogástrica'],
+['AINE','Antiinflamatorio no esteroideo'],
+['IECA','Inhibidor de la enzima convertidora de angiotensina'],
+['MgSO₄','Sulfato de magnesio']]],
+['Unidades asistenciales',[
+['HVN','Hospital Valle del Nalón'],
+['UCI','Unidad de cuidados intensivos'],
+['UCIP','Unidad de cuidados intensivos pediátricos'],
+['SUP','Servicios de urgencias pediátricas'],
+['AP','Atención primaria']]],
+['Organizaciones y fuentes',[
+['SEUP','Sociedad Española de Urgencias de Pediatría'],
+['AEP','Asociación Española de Pediatría'],
+['AGAPap','Asociación Aragonesa de Pediatría de Atención Primaria'],
+['SPAR','Sociedad de Pediatría de Aragón, La Rioja y Soria'],
+['AHA','American Heart Association'],
+['ERC','European Resuscitation Council: Consejo Europeo de Resucitación'],
+['NICE','National Institute for Health and Care Excellence (Reino Unido)'],
+['JAMA','Journal of the American Medical Association'],
+['BMJ','British Medical Journal'],
+['DOI','Digital Object Identifier']]]];
+const M={};G.forEach(g=>g[1].forEach(p=>M[p[0]]=p[1]));
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
+const keys=Object.keys(M).sort((a,b)=>b.length-a.length);
+let RX=null;try{RX=new RegExp('(?<![\\p{L}\\p{N}_])('+keys.map(esc).join('|')+')(?![\\p{L}\\p{N}_])','gu');}catch(e){RX=null;}
+const SKIP='SCRIPT,STYLE,TEXTAREA,INPUT,SELECT,OPTION,ABBR,CODE';
+const NOGLOS='#semp,#glos,#ux-tip';
+function wrap(root){
+  if(!RX)return;
+  if(!root||root.nodeType!==1&&root.nodeType!==3)return;
+  const base=root.nodeType===3?root.parentNode:root;
+  if(!base||base.closest&&(base.closest(NOGLOS)||base.closest('abbr.ab')))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    const p=n.parentNode;if(!p||p.nodeType!==1)return NodeFilter.FILTER_REJECT;
+    if(p.closest(SKIP)||p.closest(NOGLOS))return NodeFilter.FILTER_REJECT;
+    RX.lastIndex=0;return RX.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  const list=[];let n;while((n=w.nextNode()))list.push(n);
+  list.forEach(t=>{
+    const txt=t.nodeValue,f=document.createDocumentFragment();let last=0,m;RX.lastIndex=0;
+    while((m=RX.exec(txt))){
+      if(m.index>last)f.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      const a=document.createElement('abbr');a.className='ab';a.dataset.k=m[1];a.setAttribute('aria-label',m[1]+': '+M[m[1]]);a.textContent=m[1];f.appendChild(a);last=m.index+m[1].length;}
+    if(last<txt.length)f.appendChild(document.createTextNode(txt.slice(last)));
+    t.parentNode.replaceChild(f,t);});
+}
+let busy=false;
+const mo=new MutationObserver(ms=>{
+  if(busy)return;busy=true;
+  try{ms.forEach(m=>m.addedNodes.forEach(n=>wrap(n)));}finally{busy=false;}
+});
+function start(){wrap(document.body);mo.observe(document.body,{childList:true,subtree:true});}
+// globo
+const tip=document.createElement('div');tip.id='ux-tip';document.body.appendChild(tip);
+let tTimer=null;
+function showTip(el){
+  const k=el.dataset.k;tip.innerHTML='<b></b> '+'<span></span>';tip.firstChild.textContent=k;tip.lastChild.textContent=M[k];
+  tip.style.display='block';
+  const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  let x=r.left+r.width/2-tw/2;x=Math.max(8,Math.min(x,innerWidth-tw-8));
+  let y=r.top-th-8;if(y<8)y=r.bottom+8;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+  clearTimeout(tTimer);tTimer=setTimeout(hideTip,4500);
+}
+function hideTip(){tip.style.display='none';clearTimeout(tTimer);}
+document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){const a=e.target.closest&&e.target.closest('abbr.ab');if(a)showTip(a);}});
+document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&e.target.closest&&e.target.closest('abbr.ab'))hideTip();});
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('abbr.ab');
+  if(a&&!a.closest('.card'))showTip(a);else hideTip();
+},true);
+window.addEventListener('scroll',hideTip,true);
+// glosario
+const gl=document.createElement('div');gl.id='glos';
+gl.innerHTML='<div class="gl-card" role="dialog" aria-label="Glosario de siglas"><div class="gl-hd"><b>Glosario de siglas</b><button id="gl-x" aria-label="Cerrar">✕</button></div><input class="gl-q" id="gl-q" type="search" placeholder="Buscar sigla o significado..." autocomplete="off"><div class="gl-list" id="gl-l"></div></div>';
+document.body.appendChild(gl);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function fill(q){
+  const l=document.getElementById('gl-l');l.innerHTML='';q=norm(q||'');let n=0;
+  G.forEach(g=>{
+    const it=g[1].filter(p=>!q||norm(p[0]).includes(q)||norm(p[1]).includes(q));
+    if(!it.length)return;n+=it.length;
+    const h=document.createElement('div');h.className='gl-g';h.textContent=g[0];l.appendChild(h);
+    it.forEach(p=>{const d=document.createElement('div');d.className='gl-i';const b=document.createElement('b');b.textContent=p[0];const s=document.createElement('span');s.textContent=p[1];d.appendChild(b);d.appendChild(s);l.appendChild(d);});
+  });
+  if(!n){const d=document.createElement('div');d.className='gl-n';d.textContent='Sin resultados';l.appendChild(d);}
+}
+function openG(){fill('');document.getElementById('gl-q').value='';gl.classList.add('on');hideTip();}
+function closeG(){gl.classList.remove('on');}
+gl.addEventListener('click',e=>{if(e.target===gl)closeG();});
+document.getElementById('gl-x').onclick=closeG;
+document.getElementById('gl-q').oninput=e=>fill(e.target.value);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeG();hideTip();}});
+// tema
+const root=document.documentElement,tb=document.getElementById('ux-t'),gb=document.getElementById('ux-g');
+function applyT(t){
+  root.dataset.theme=t;tb.textContent=t==='dark'?'☀️':'🌙';
+  tb.setAttribute('aria-label',t==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro');
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#053B2D':'#064E3B';
+}
+applyT(root.dataset.theme==='dark'?'dark':'light');
+tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';applyT(t);try{localStorage.setItem('pedurg-theme',t);}catch(e){}};
+gb.onclick=openG;
+window.PedUX={glosario:M,wrap:wrap,tema:()=>root.dataset.theme};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 </script>
 <script id="autotest">
 // ═══════════════════════════════════════════════════════════
@@ -1597,7 +1811,7 @@ function suite(ctx,opt){
   ctx.SC.forEach(sc=>{
     if(!sel(sc))return;
     const h=snapHash(ctx,sc);
-    T('S · instantánea v2.3.19 · '+sc.id+' (no es validación)',GOLD[sc.id]===undefined||h===GOLD[sc.id],GOLD[sc.id]===undefined?'sin hash':('hash '+h+' esperado '+GOLD[sc.id]));
+    T('S · instantánea v2.3.20 · '+sc.id+' (no es validación)',GOLD[sc.id]===undefined||h===GOLD[sc.id],GOLD[sc.id]===undefined?'sin hash':('hash '+h+' esperado '+GOLD[sc.id]));
   });
   // B. propiedades globales (unidades, N)
   if(!ids||opt.units!==false){

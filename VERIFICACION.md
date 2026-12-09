@@ -1,3 +1,18 @@
+# Verificación PedURG v2.3.20 (08/12/2026)
+
+Cambios de interfaz; ningún resultado, nivel, rótulo ni texto de actuación cambia (comparación Node v2.3.19 → v2.3.20: idénticos).
+
+- Tema oscuro/claro: botón en la cabecera. Sin elección guardada sigue `prefers-color-scheme`; la elección se guarda en el navegador (`localStorage`, con `try/catch`).
+- Siglas: unas 70 siglas del glosario se subrayan con puntos en tarjetas, formularios, resultados y notas; globo con el significado al pasar el ratón o al tocar (en las tarjetas solo con ratón, para no interferir con abrir la escala). Si el navegador no admite `lookbehind` en expresiones regulares, la función se desactiva y la app sigue igual.
+- Glosario: botón 📖 con buscador y cinco grupos (escalas y criterios; mediciones y clínica; vías y fármacos; unidades asistenciales; organizaciones y fuentes). Las definiciones se redactaron para esta versión y no proceden de una fuente citada.
+- Corrección: `calc(var(--st)+14px)` y otras tres expresiones `calc()` sin espacios alrededor del `+` eran inválidas y se ignoraban; ahora la cabecera respeta el área segura superior en iPhone con muesca y la hoja inferior, la inferior.
+
+## Qué se verificó
+- Autotest 460/460; mutantes 468/541, 0 reales.
+- Chromium con ancho de móvil (390 px), modo claro y oscuro: 18 siglas subrayadas en la pantalla de inicio y 15 en el formulario del PEWS; globo, botón de tema, persistencia y buscador del glosario sin errores de consola. No probado en Safari de iPhone.
+
+---
+
 # Verificación PedURG v2.3.19 (08/12/2026)
 
 Solo cambia el rótulo de la cabecera («H. Regional Málaga» → «HVN») y las menciones en README y manifest. Puntuaciones, niveles, rótulos y textos de actuación idénticos (comparación Node v2.3.18 → v2.3.19). Autotest 460/460; mutantes 468/541, 0 reales.

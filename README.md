@@ -2,6 +2,8 @@
 
 PWA de escalas clínicas para Urgencias Pediátricas (Hospital Valle del Nalón, HVN). 22 escalas en 7 categorías. Funciona offline una vez instalada.
 
+**v2.3.20 (08/12/2026)**: modo oscuro/claro (botón en la cabecera; por defecto sigue el del dispositivo y recuerda la elección), siglas con globo explicativo (al pasar el ratón o al tocar) y glosario de siglas (botón 📖). Se corrigen cuatro `calc()` mal escritos que dejaban sin margen de seguridad la cabecera y la hoja inferior en iPhone con muesca. Sin cambios clínicos.
+
 **v2.3.19 (08/12/2026)**: el rótulo del hospital pasa de «H. Regional Málaga» a «HVN». Sin otros cambios.
 
 **v2.3.18 (08/12/2026)**: decisiones del autor: bandas de Wong-Baker según SEUP (0 sin dolor, 2 leve, 4–6 moderado, 8–10 intenso); en FLACC intenso, fentanilo intranasal 1–2 µg/kg en lugar de morfina intranasal; texto de shock descompensado ampliado con SEUP 2024 y ERC 2021. Todas las referencias de la tabla quedan contrastadas.
